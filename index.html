@@ -1,1784 +1,602 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <meta
-    name="description"
-    content="snarOS — an independent operating system being built from the ground up."
-  >
-
-  <meta
-    name="theme-color"
-    content="#06070b"
-  >
-
-  <title>snarOS — Built From the Ground Up</title>
-  <link rel="icon" type="image/png" href="./favicon.png">
-
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#080d17" />
+  <meta name="description" content="snarOS: a public, interactive engineering journal documenting an independent operating system from BIOS boot to advanced kernel development." />
+  <meta property="og:title" content="snarOS — Building an operating system from scratch" />
+  <meta property="og:description" content="Explore the kernel, architecture, verified milestones, 26-phase roadmap and live engineering journal." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  
+  <title>snarOS — Engineering an Operating System</title>
+<link rel="stylesheet" id="siteStyle" href="styles.css">
+<link rel="stylesheet" id="bookStyle" href="handbook.css" media="not all">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- =========================================================
-       NAVIGATION
-  ========================================================== -->
-
-  <header class="navbar">
-
-    <div class="nav-container">
-
-      <a href="#top" class="logo">
-        snar<span>OS</span>
-      </a>
-
-      <nav class="nav-links">
-
-        <a href="#v1">1.0</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#engineering">Engineering</a>
-        <a href="#devlog">Devlog</a>
-
-      </nav>
-
-      <div class="nav-actions">
-
-        <span class="nav-status">
-          <span class="status-dot"></span>
-          In Development
-        </span>
-
-        <a
-          class="github-btn"
-          href="https://github.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub ↗
-        </a>
-
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="snarOS homepage"><span class="brand-icon">s<span class="brand-cursor">_</span></span><span>snar<span class="brand-os">OS</span></span><small>BUILD LOG / ALPHA</small></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home" data-nav="home">Overview</a><a href="#roadmap" data-nav="roadmap">Roadmap</a><a href="#handbook" data-nav="handbook">Handbook</a><a href="#architecture" data-nav="architecture">Architecture</a><a href="#devlog" data-nav="devlog">Devlog</a><a href="#lab" data-nav="lab">Kernel lab</a><a href="#about" data-nav="about">About</a>
+    </nav>
+    <div class="header-actions"><span class="status-pill"><i></i> IN DEVELOPMENT</span><button id="menu" aria-expanded="false" aria-controls="chapters">Contents</button><button class="icon-btn" id="themeBtn" title="Switch color theme" aria-label="Switch color theme">☾</button><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+<div id="line"></div></header>
+  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#home">Overview</a><a href="#roadmap">Roadmap</a><a href="#handbook" data-nav="handbook">Handbook</a><a href="#architecture">Architecture</a><a href="#devlog">Devlog</a><a href="#lab">Kernel lab</a><a href="#about">About</a></nav>
+  <div id="portal"><div class="page-glow" aria-hidden="true"></div><main id="main">
+    <section id="home" class="hero section">
+      <div class="hero-copy"><div class="eyebrow"><span class="signal-dot"></span> SYSTEM ENGINEERING · OPEN DEVELOPMENT JOURNAL</div>
+        <h1>Building an OS.<br><span class="gradient-text">From zero.</span><br>In public.</h1>
+        <p class="hero-description">Follow <strong>snarOS</strong> from its first 512-byte boot sector to a full operating system. Every milestone, kernel subsystem, failure, architectural decision and verified breakthrough — documented as it happens.</p>
+        <div class="hero-buttons"><a class="btn primary" href="#roadmap">Explore the roadmap <span>↗</span></a><a class="btn secondary" href="#lab">Open kernel lab <span>⌘</span></a></div>
+        <div class="hero-meta"><a href="#handbook">Read the handbook ↗</a><span>◈ &nbsp;x86 / i686</span><span>◈ &nbsp;NASM + C</span><span>◈ &nbsp;BIOS → Protected Mode</span><span>◈ &nbsp;QEMU</span></div>
       </div>
-
-    </div>
-
-  </header>
-
-
-  <main id="top">
-
-
-    <!-- =======================================================
-         HERO
-    ======================================================== -->
-
-    <section class="hero">
-
-      <div class="hero-grid"></div>
-
-      <div class="hero-content">
-
-        <div class="hero-badge">
-          <span class="pulse"></span>
-          Independent operating system project
-        </div>
-
-        <h1>
-          <span class="gradient-text">snarOS</span>
-        </h1>
-
-        <h2>
-          An operating system<br>
-          built from the ground up.
-        </h2>
-
-        <p class="hero-description">
-          A long-term systems engineering project focused on
-          security, isolation, reliability, performance and
-          a foundation designed to evolve.
-        </p>
-
-        <div class="hero-actions">
-
-          <a href="#v1" class="primary-btn">
-            Explore snarOS 1.0
-            <span>↓</span>
-          </a>
-
-          <a href="#roadmap" class="secondary-btn">
-            View roadmap
-          </a>
-
-        </div>
-
-        <div class="hero-meta">
-
-          <div>
-            <span>Current version</span>
-            <strong>0.0.1</strong>
-          </div>
-
-          <div>
-            <span>Target</span>
-            <strong>1.0.0</strong>
-          </div>
-
-          <div>
-            <span>Progress</span>
-            <strong>0%</strong>
-          </div>
-
-          <div>
-            <span>Status</span>
-            <strong>Planning</strong>
-          </div>
-
-        </div>
-
+      <div class="hero-visual"><div class="visual-topline"><span><i class="signal-dot"></i> BOOT CONSOLE</span><span class="mono">snarOS v0.0.1-alpha</span></div>
+        <div class="terminal-window"><div class="terminal-controls"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="terminal-title">qemu-system-i386 · boot session</span></div>
+          <div class="boot-output" id="bootOutput" aria-label="Illustrative OS boot sequence"></div><div class="console-input"><span>snarOS&gt; </span><span class="cursor"></span></div>
+        </div><div class="visual-footer"><span>SIMULATED BOOT VISUALIZATION</span><span>NOT A LIVE KERNEL SESSION</span></div>
+        <div class="visual-corner" aria-hidden="true"></div>
       </div>
-
     </section>
-
-
-    <!-- =======================================================
-         PROJECT STATUS
-    ======================================================== -->
-
-    <section class="section status-section">
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span class="eyebrow">CURRENT STATE</span>
-
-          <h2>
-            The project starts here.
-          </h2>
-
-          <p>
-            snarOS is currently at the foundation stage. This website
-            will evolve together with the operating system and will
-            reflect actual implementation progress.
-          </p>
-
-        </div>
-
-
-        <div class="status-layout">
-
-          <div class="status-main card">
-
-            <div class="status-header">
-
-              <div>
-                <span class="small-label">
-                  RELEASE TARGET
-                </span>
-
-                <h3>snarOS 1.0.0</h3>
-              </div>
-
-              <span class="state-badge">
-                NOT STARTED
-              </span>
-
-            </div>
-
-
-            <div class="progress-area">
-
-              <div class="progress-labels">
-
-                <span>
-                  Overall development
-                </span>
-
-                <strong>
-                  0%
-                </strong>
-
-              </div>
-
-              <div class="progress-bar">
-                <div class="progress-value"></div>
-              </div>
-
-              <div class="progress-foot">
-
-                <span>
-                  0 milestones completed
-                </span>
-
-                <span>
-                  Release gate pending
-                </span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-
-          <div class="status-side card">
-
-            <span class="small-label">
-              CURRENT MILESTONE
-            </span>
-
-            <h3>
-              Project Foundation
-            </h3>
-
-            <p>
-              Define the architecture, development environment,
-              system boundaries and Version 1.0 requirements.
-            </p>
-
-            <span class="mini-state">
-              Planning
-            </span>
-
-          </div>
-
-        </div>
-
-      </div>
-
+    <section class="section metrics-section"><div class="section-caption">PROJECT TELEMETRY <span>///</span> SNAPSHOT</div><div class="metric-grid">
+      <article class="metric"><div class="metric-label">ROADMAP PHASES</div><div id="metricPhases" class="metric-value">26</div><div class="metric-detail">Engineering lifecycle</div></article>
+      <article class="metric"><div class="metric-label">VERIFIED / COMPLETE</div><div id="metricComplete" class="metric-value">04<span class="metric-suffix">/26</span></div><div class="metric-detail">Historically reported phase milestones</div></article>
+      <article class="metric"><div class="metric-label">ACTIVE CHECKPOINT</div><div class="metric-value accent" id="metricActive">04</div><div class="metric-detail">Keyboard and terminal audit</div></article>
+      <article class="metric"><div class="metric-label">PLATFORM</div><div class="metric-value" style="font-size:28px">i686<span class="metric-suffix"> / 32-bit</span></div><div class="metric-detail">QEMU · Legacy BIOS</div></article>
+    </div></section>
+    <section class="section section-boundary" id="progress"><div class="section-head"><div><div class="section-caption">01 / ENGINEERING STATUS</div><h2>What's actually <em>working.</em></h2><p>Clear separation between demonstrated capabilities and code that still needs verification.</p></div><div class="progress-total"><div id="progressPct">15%</div><span>PHASE-LEVEL MILESTONES</span></div></div><div class="progress-bar"><span id="progressFill"></span></div><div id="capabilities" class="capability-grid"></div></section>
+    <section class="section section-boundary roadmap-section" id="roadmap"><div class="section-head"><div><div class="section-caption">02 / PUBLIC DEVELOPMENT ROADMAP</div><h2>One system. <em>26 phases.</em></h2><p>From assembly instructions to processes, storage, networking, security, graphics and release engineering. Open any phase for implementation details, documented work, pending tasks, per-task proof status, and acceptance tests.</p></div><button class="btn tertiary" id="exportBtn">↓ Export progress</button></div>
+      <div class="roadmap-controls"><div class="filter-search"><span>⌕</span><input type="search" id="searchInput" placeholder="Search phases, milestones, subsystems..." aria-label="Search roadmap" /></div><select id="trackSelect" aria-label="Filter by engineering track"><option value="all">All engineering tracks</option></select><div class="segmented" role="group" aria-label="Filter by status"><button class="selected" data-filter="all">All</button><button data-filter="complete">Completed</button><button data-filter="review">Review</button><button data-filter="planned">Planned</button></div></div>
+      <div class="roadmap-header"><span>PHASE / DELIVERABLES</span><span>TRACK</span><span>STATUS</span><span></span></div><div id="roadmapList" class="roadmap-list"></div><div id="emptyRoadmap" class="empty-state" hidden>No phases match your filters. Try a different search.</div>
+      <div class="roadmap-bottom"><span>Phase percentages below measure documented subtask claims, not externally verified proof.</span><span>Last source checkpoint: 17 Dec 2026</span></div>
     </section>
-
-
-    <!-- =======================================================
-         VERSION 1.0
-    ======================================================== -->
-
-    <section id="v1" class="section">
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span class="eyebrow">
-            VERSION 01
-          </span>
-
-          <h2>
-            What must exist<br>
-            before 1.0.
-          </h2>
-
-          <p>
-            Version 1.0 is not a visual milestone. It is a technical
-            release gate. Every major subsystem must be implemented,
-            tested and documented before the release is considered complete.
-          </p>
-
-        </div>
-
-
-        <div class="system-grid">
-
-          <!-- BOOT -->
-
-          <article class="system-card">
-
-            <div class="system-number">01</div>
-
-            <h3>Boot & Kernel</h3>
-
-            <p>
-              Establish the boot path and the fundamental privileged
-              execution environment of snarOS.
-            </p>
-
-            <div class="system-tags">
-              <span>Boot</span>
-              <span>Kernel</span>
-              <span>CPU</span>
-            </div>
-
-          </article>
-
-
-          <!-- MEMORY -->
-
-          <article class="system-card">
-
-            <div class="system-number">02</div>
-
-            <h3>Memory</h3>
-
-            <p>
-              Physical memory, virtual memory, address spaces,
-              allocation and memory protection.
-            </p>
-
-            <div class="system-tags">
-              <span>MMU</span>
-              <span>Paging</span>
-              <span>Isolation</span>
-            </div>
-
-          </article>
-
-
-          <!-- PROCESS -->
-
-          <article class="system-card">
-
-            <div class="system-number">03</div>
-
-            <h3>Processes</h3>
-
-            <p>
-              Processes, threads, scheduling, context switching,
-              synchronization and inter-process communication.
-            </p>
-
-            <div class="system-tags">
-              <span>Scheduler</span>
-              <span>Threads</span>
-              <span>IPC</span>
-            </div>
-
-          </article>
-
-
-          <!-- SECURITY -->
-
-          <article class="system-card featured">
-
-            <div class="system-number">04</div>
-
-            <h3>Security</h3>
-
-            <p>
-              Strong boundaries between components with least privilege,
-              isolation and explicit authorization mechanisms.
-            </p>
-
-            <div class="system-tags">
-              <span>Isolation</span>
-              <span>Capabilities</span>
-              <span>Trust</span>
-            </div>
-
-          </article>
-
-
-          <!-- STORAGE -->
-
-          <article class="system-card">
-
-            <div class="system-number">05</div>
-
-            <h3>Storage</h3>
-
-            <p>
-              Device abstraction, filesystem interfaces, persistent
-              storage and recovery mechanisms.
-            </p>
-
-            <div class="system-tags">
-              <span>VFS</span>
-              <span>Filesystem</span>
-              <span>Storage</span>
-            </div>
-
-          </article>
-
-
-          <!-- NETWORK -->
-
-          <article class="system-card">
-
-            <div class="system-number">06</div>
-
-            <h3>Networking</h3>
-
-            <p>
-              Network devices, protocol stack, sockets and
-              controlled communication between systems.
-            </p>
-
-            <div class="system-tags">
-              <span>IPv4/IPv6</span>
-              <span>TCP/UDP</span>
-              <span>Sockets</span>
-            </div>
-
-          </article>
-
-
-          <!-- USERSPACE -->
-
-          <article class="system-card">
-
-            <div class="system-number">07</div>
-
-            <h3>Userspace</h3>
-
-            <p>
-              System services, shell, utilities, runtime interfaces
-              and the initial application environment.
-            </p>
-
-            <div class="system-tags">
-              <span>Shell</span>
-              <span>Services</span>
-              <span>Runtime</span>
-            </div>
-
-          </article>
-
-
-          <!-- GRAPHICS -->
-
-          <article class="system-card">
-
-            <div class="system-number">08</div>
-
-            <h3>Graphics</h3>
-
-            <p>
-              Display, input, rendering and the foundation for
-              the graphical user environment.
-            </p>
-
-            <div class="system-tags">
-              <span>Display</span>
-              <span>Input</span>
-              <span>Rendering</span>
-            </div>
-
-          </article>
-
-
-          <!-- VERIFICATION -->
-
-          <article class="system-card">
-
-            <div class="system-number">09</div>
-
-            <h3>Verification</h3>
-
-            <p>
-              Automated testing, fuzzing, fault testing, benchmarks
-              and release validation.
-            </p>
-
-            <div class="system-tags">
-              <span>Testing</span>
-              <span>Fuzzing</span>
-              <span>Benchmarks</span>
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
+    <section class="section section-boundary" id="architecture"><div class="section-head"><div><div class="section-caption">03 / SYSTEM DESIGN</div><h2>Inside the <em>kernel.</em></h2><p>An interactive conceptual map of the planned software stack. Click a layer to connect the architecture to its roadmap phase.</p></div><span class="small-tag">ARCHITECTURE V0.1 / EVOLVING</span></div>
+      <div class="architecture-layout"><div class="stack-diagram"><div class="stack-top">APPLICATIONS & USERSPACE <span>FUTURE</span></div><div class="stack-row" id="architectureRows"></div><div class="stack-bottom">HARDWARE · x86 CPU · MEMORY · DISK · I/O</div></div><aside class="architecture-aside"><div class="aside-overline">HOW IT FITS TOGETHER</div><h3>Boot to userland.</h3><p>A real OS is a network of interdependent subsystems. The diagram distinguishes the existing boot foundation from planned kernel layers, avoiding claims that unbuilt features already exist.</p><div class="architecture-note"><span>◉</span><div><b>Current architectural baseline</b><p>BIOS boot → protected mode → freestanding C kernel → VGA output.</p></div></div><a class="inline-link" href="#roadmap">View implementation stages ↗</a></aside></div>
     </section>
-
-
-    <!-- =======================================================
-         DEVELOPMENT TREE
-    ======================================================== -->
-
-    <section class="section tree-section">
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span class="eyebrow">
-            DEVELOPMENT TREE
-          </span>
-
-          <h2>
-            One system.<br>
-            Many engineering domains.
-          </h2>
-
-          <p>
-            The project is divided into technical domains so progress
-            can be understood at a glance without hiding the complexity
-            underneath.
-          </p>
-
-        </div>
-
-
-        <div class="tree">
-
-          <div class="tree-root">
-
-            <div class="tree-root-icon">
-              s
-            </div>
-
-            <div>
-              <strong>snarOS 1.0</strong>
-              <span>Complete system</span>
-            </div>
-
-          </div>
-
-
-          <div class="tree-line"></div>
-
-
-          <div class="tree-grid">
-
-            <div class="tree-node">
-              <span class="node-index">01</span>
-              <strong>Boot</strong>
-              <small>Firmware → Kernel</small>
-            </div>
-
-            <div class="tree-node">
-              <span class="node-index">02</span>
-              <strong>Kernel</strong>
-              <small>Core execution</small>
-            </div>
-
-            <div class="tree-node">
-              <span class="node-index">03</span>
-              <strong>Memory</strong>
-              <small>Address spaces</small>
-            </div>
-
-            <div class="tree-node">
-              <span class="node-index">04</span>
-              <strong>Processes</strong>
-              <small>Execution model</small>
-            </div>
-
-            <div class="tree-node">
-              <span class="node-index">05</span>
-              <strong>Security</strong>
-              <small>Trust boundaries</small>
-            </div>
-
-            <div class="tree-node">
-              <span class="node-index">06</span>
-              <strong>Storage</strong>
-              <small>Persistent data</small>
-            </div>
-
-            <div class="tree-node">
-              <span class="node-index">07</span>
-              <strong>Networking</strong>
-              <small>Communication</small>
-            </div>
-
-            <div class="tree-node">
-              <span class="node-index">08</span>
-              <strong>Userspace</strong>
-              <small>System environment</small>
-            </div>
-
-            <div class="tree-node">
-              <span class="node-index">09</span>
-              <strong>Graphics</strong>
-              <small>Visual environment</small>
-            </div>
-
-            <div class="tree-node">
-              <span class="node-index">10</span>
-              <strong>Verification</strong>
-              <small>Evidence & testing</small>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
+    <section class="section section-boundary" id="devlog"><div class="section-head"><div><div class="section-caption">04 / DEVELOPMENT JOURNAL</div><h2>Every byte has <em>a story.</em></h2><p>Time-stamped engineering notes, tested milestones and unresolved checkpoints. Historical entries are curated, not auto-generated commits.</p></div><span class="small-tag">PUBLIC ENGINEERING LOG</span></div><div class="devlog-layout"><div class="timeline" id="timeline"></div><aside class="log-aside"><span class="log-index">BUILD PRINCIPLES / 001</span><h3>Evidence over claims.</h3><p>The goal isn't to make the dashboard look complete. It's to show what was built, how it was tested, what failed, and what comes next.</p><div class="divider"></div><p class="mono subtle">BUILD → BOOT → VERIFY → DOCUMENT → REPEAT_</p></aside></div></section>
+    <section class="section section-boundary" id="lab"><div class="section-head"><div><div class="section-caption">05 / INTERACTIVE EXPLORER</div><h2>The <em>kernel lab.</em></h2><p>Explore a conceptual boot trace, hardware memory layout and the OS engineering vocabulary. These tools are educational simulations, not executable snarOS.</p></div><span class="small-tag">INTERACTIVE / SIMULATION</span></div>
+      <div class="lab-grid"><article class="lab-card"><div class="lab-card-head"><span>◈ BOOT SEQUENCE EXPLORER</span><span>01 / 03</span></div><h3>Walk through startup.</h3><p>Follow control flow from the firmware handoff to the first C instruction.</p><div id="bootSteps" class="boot-steps"></div><div class="lab-actions"><button id="prevBoot" class="btn secondary compact">← Previous</button><button id="nextBoot" class="btn primary compact">Next step →</button></div></article>
+      <article class="lab-card"><div class="lab-card-head"><span>◈ PHYSICAL ADDRESS EXPLORER</span><span>02 / 03</span></div><h3>Understand memory.</h3><p>Illustrative legacy x86 regions; actual RAM and reserved ranges must come from a firmware memory map.</p><div class="memory-map"><button data-address="0x00000000" class="memory-segment mem-1">0x00000 — IVT / BDA</button><button data-address="0x00007C00" class="memory-segment mem-2">0x07C00 — boot sector</button><button data-address="0x000B8000" class="memory-segment mem-3">0xB8000 — VGA text memory</button><button data-address="0x00100000" class="memory-segment mem-4">0x100000 — 1 MiB boundary</button></div><div id="memoryExplanation" class="memory-explanation">Select a region to examine its purpose.</div></article>
+      <article class="lab-card glossary-card"><div class="lab-card-head"><span>◈ ENGINEERING GLOSSARY</span><span>03 / 03</span></div><h3>Decode the low level.</h3><p>Kernel concepts without the jargon barrier.</p><div id="glossary" class="glossary"></div></article></div>
     </section>
-
-
-    <!-- =======================================================
-         ARCHITECTURE
-    ======================================================== -->
-
-    <section id="architecture" class="section">
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span class="eyebrow">
-            ARCHITECTURE
-          </span>
-
-          <h2>
-            Boundaries are<br>
-            part of the design.
-          </h2>
-
-          <p>
-            snarOS will be developed around explicit boundaries between
-            hardware, privileged system code, system services and applications.
-          </p>
-
-        </div>
-
-
-        <div class="architecture">
-
-          <div class="architecture-layer applications">
-
-            <span class="layer-number">04</span>
-
-            <div>
-              <strong>Applications</strong>
-              <p>
-                User applications · tools · ecosystem
-              </p>
-            </div>
-
-          </div>
-
-
-          <div class="architecture-connector">
-            ↓
-          </div>
-
-
-          <div class="architecture-layer">
-
-            <span class="layer-number">03</span>
-
-            <div>
-              <strong>Userspace</strong>
-              <p>
-                Services · shell · runtime · system utilities
-              </p>
-            </div>
-
-          </div>
-
-
-          <div class="architecture-connector">
-            ↓
-          </div>
-
-
-          <div class="architecture-layer">
-
-            <span class="layer-number">02</span>
-
-            <div>
-              <strong>System Interface</strong>
-              <p>
-                System calls · IPC · resource interfaces
-              </p>
-            </div>
-
-          </div>
-
-
-          <div class="architecture-connector">
-            ↓
-          </div>
-
-
-          <div class="architecture-layer core-layer">
-
-            <span class="layer-number">01</span>
-
-            <div>
-              <strong>snarOS Core</strong>
-              <p>
-                Kernel · scheduling · memory · isolation · synchronization
-              </p>
-            </div>
-
-          </div>
-
-
-          <div class="architecture-connector">
-            ↓
-          </div>
-
-
-          <div class="architecture-layer hardware">
-
-            <span class="layer-number">00</span>
-
-            <div>
-              <strong>Hardware</strong>
-              <p>
-                CPU · memory · storage · network · display · input
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =======================================================
-         ROADMAP
-    ======================================================== -->
-
-    <section id="roadmap" class="section roadmap-section">
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span class="eyebrow">
-            VERSION ROADMAP
-          </span>
-
-          <h2>
-            From first boot<br>
-            to 1.0.
-          </h2>
-
-          <p>
-            Versions represent technical milestones. A version becomes
-            complete through implementation and verification — not simply
-            because time has passed.
-          </p>
-
-        </div>
-
-
-        <div class="roadmap">
-
-          <!-- 0.0.1 -->
-
-          <div class="roadmap-item active">
-
-            <div class="roadmap-marker">
-              01
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v0.0.1
-                </span>
-
-                <span class="roadmap-state active-state">
-                  CURRENT
-                </span>
-
-              </div>
-
-              <h3>
-                Project Foundation
-              </h3>
-
-              <p>
-                Establish the architecture, repository, toolchain,
-                development workflow and complete 1.0 specification.
-              </p>
-
-              <div class="roadmap-tags">
-                <span>Architecture</span>
-                <span>Toolchain</span>
-                <span>Specification</span>
-              </div>
-
-            </div>
-
-          </div>
-
-
-          <!-- 0.0.2 -->
-
-          <div class="roadmap-item">
-
-            <div class="roadmap-marker">
-              02
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v0.0.2
-                </span>
-
-                <span class="roadmap-state">
-                  PLANNED
-                </span>
-
-              </div>
-
-              <h3>
-                First Boot
-              </h3>
-
-              <p>
-                Produce the first bootable snarOS image and establish
-                the earliest kernel execution environment.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <!-- 0.1 -->
-
-          <div class="roadmap-item">
-
-            <div class="roadmap-marker">
-              03
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v0.1
-                </span>
-
-                <span class="roadmap-state">
-                  PLANNED
-                </span>
-
-              </div>
-
-              <h3>
-                Kernel Foundation
-              </h3>
-
-              <p>
-                CPU initialization, interrupts, kernel runtime,
-                diagnostics and foundational kernel services.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <!-- 0.2 -->
-
-          <div class="roadmap-item">
-
-            <div class="roadmap-marker">
-              04
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v0.2
-                </span>
-
-                <span class="roadmap-state">
-                  PLANNED
-                </span>
-
-              </div>
-
-              <h3>
-                Memory & Execution
-              </h3>
-
-              <p>
-                Memory management, address spaces, tasks,
-                context switching, scheduling and initial IPC.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <!-- 0.3 -->
-
-          <div class="roadmap-item">
-
-            <div class="roadmap-marker">
-              05
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v0.3
-                </span>
-
-                <span class="roadmap-state">
-                  PLANNED
-                </span>
-
-              </div>
-
-              <h3>
-                Storage & Persistence
-              </h3>
-
-              <p>
-                Storage abstractions, filesystem interfaces,
-                persistent data operations and recovery.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <!-- 0.4 -->
-
-          <div class="roadmap-item">
-
-            <div class="roadmap-marker">
-              06
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v0.4
-                </span>
-
-                <span class="roadmap-state">
-                  PLANNED
-                </span>
-
-              </div>
-
-              <h3>
-                Userspace
-              </h3>
-
-              <p>
-                System services, shell, utilities and the initial
-                userspace application model.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <!-- 0.5 -->
-
-          <div class="roadmap-item">
-
-            <div class="roadmap-marker">
-              07
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v0.5
-                </span>
-
-                <span class="roadmap-state">
-                  PLANNED
-                </span>
-
-              </div>
-
-              <h3>
-                Security Foundation
-              </h3>
-
-              <p>
-                Process isolation, capabilities, authorization,
-                identity boundaries and security testing.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <!-- 0.6 -->
-
-          <div class="roadmap-item">
-
-            <div class="roadmap-marker">
-              08
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v0.6
-                </span>
-
-                <span class="roadmap-state">
-                  PLANNED
-                </span>
-
-              </div>
-
-              <h3>
-                Networking
-              </h3>
-
-              <p>
-                Network devices, protocol stack, sockets and
-                system-level networking interfaces.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <!-- 0.7 -->
-
-          <div class="roadmap-item">
-
-            <div class="roadmap-marker">
-              09
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v0.7
-                </span>
-
-                <span class="roadmap-state">
-                  PLANNED
-                </span>
-
-              </div>
-
-              <h3>
-                Graphics
-              </h3>
-
-              <p>
-                Display, input, rendering and the foundation
-                for a graphical environment.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <!-- 0.8 -->
-
-          <div class="roadmap-item">
-
-            <div class="roadmap-marker">
-              10
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v0.8
-                </span>
-
-                <span class="roadmap-state">
-                  PLANNED
-                </span>
-
-              </div>
-
-              <h3>
-                System Integration
-              </h3>
-
-              <p>
-                Integrate major subsystems and strengthen stability,
-                diagnostics and recovery.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <!-- 0.9 -->
-
-          <div class="roadmap-item">
-
-            <div class="roadmap-marker">
-              11
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v0.9
-                </span>
-
-                <span class="roadmap-state">
-                  PLANNED
-                </span>
-
-              </div>
-
-              <h3>
-                Release Candidate
-              </h3>
-
-              <p>
-                Full-system validation, security testing,
-                fuzzing, benchmarks and release hardening.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <!-- 1.0 -->
-
-          <div class="roadmap-item final-item">
-
-            <div class="roadmap-marker final-marker">
-              12
-            </div>
-
-            <div class="roadmap-content">
-
-              <div class="roadmap-top">
-
-                <span class="version-label">
-                  v1.0.0
-                </span>
-
-                <span class="roadmap-state final-state">
-                  RELEASE GATE
-                </span>
-
-              </div>
-
-              <h3>
-                First Stable Release
-              </h3>
-
-              <p>
-                All defined Version 1.0 requirements implemented,
-                verified and documented.
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =======================================================
-         ENGINEERING PRINCIPLES
-    ======================================================== -->
-
-    <section id="engineering" class="section">
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span class="eyebrow">
-            ENGINEERING PRINCIPLES
-          </span>
-
-          <h2>
-            Build the foundation<br>
-            correctly.
-          </h2>
-
-          <p>
-            The goal is not to make claims that sound impressive.
-            The goal is to build systems that can eventually prove them.
-          </p>
-
-        </div>
-
-
-        <div class="principles-grid">
-
-          <article class="principle-card">
-
-            <span>01</span>
-
-            <h3>
-              Security by construction
-            </h3>
-
-            <p>
-              Security boundaries should be part of the architecture
-              instead of being an afterthought.
-            </p>
-
-          </article>
-
-
-          <article class="principle-card">
-
-            <span>02</span>
-
-            <h3>
-              Failure containment
-            </h3>
-
-            <p>
-              A failure in one component should not automatically
-              become a failure of the entire system.
-            </p>
-
-          </article>
-
-
-          <article class="principle-card">
-
-            <span>03</span>
-
-            <h3>
-              Minimal trusted core
-            </h3>
-
-            <p>
-              Keep privileged code deliberate, understandable
-              and as small as practical.
-            </p>
-
-          </article>
-
-
-          <article class="principle-card">
-
-            <span>04</span>
-
-            <h3>
-              Measured performance
-            </h3>
-
-            <p>
-              Performance claims should eventually be supported
-              by reproducible benchmarks.
-            </p>
-
-          </article>
-
-
-          <article class="principle-card">
-
-            <span>05</span>
-
-            <h3>
-              Observable systems
-            </h3>
-
-            <p>
-              Diagnostics should make failures understandable
-              instead of mysterious.
-            </p>
-
-          </article>
-
-
-          <article class="principle-card">
-
-            <span>06</span>
-
-            <h3>
-              Evolution without chaos
-            </h3>
-
-            <p>
-              Stable interfaces and modular boundaries should allow
-              future capabilities without constantly rebuilding the core.
-            </p>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =======================================================
-         TECHNOLOGY
-    ======================================================== -->
-
-    <section class="section technology-section">
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span class="eyebrow">
-            TECHNOLOGY
-          </span>
-
-          <h2>
-            The tools behind<br>
-            the system.
-          </h2>
-
-          <p>
-            Technology choices will evolve as architecture decisions
-            are validated. These represent the current engineering areas.
-          </p>
-
-        </div>
-
-
-        <div class="technology-layout">
-
-          <div class="technology-card">
-
-            <span class="tech-number">
-              01
-            </span>
-
-            <h3>
-              Low-level languages
-            </h3>
-
-            <div class="tech-list">
-
-              <span>C</span>
-              <span>Assembly</span>
-              <span>Shell</span>
-              <span>Rust — evaluation</span>
-
-            </div>
-
-          </div>
-
-
-          <div class="technology-card">
-
-            <span class="tech-number">
-              02
-            </span>
-
-            <h3>
-              Build & debugging
-            </h3>
-
-            <div class="tech-list">
-
-              <span>GCC / Clang</span>
-              <span>Linker</span>
-              <span>Make / CMake</span>
-              <span>GDB</span>
-              <span>QEMU</span>
-
-            </div>
-
-          </div>
-
-
-          <div class="technology-card">
-
-            <span class="tech-number">
-              03
-            </span>
-
-            <h3>
-              Engineering
-            </h3>
-
-            <div class="tech-list">
-
-              <span>Git</span>
-              <span>GitHub</span>
-              <span>Testing</span>
-              <span>Fuzzing</span>
-              <span>Benchmarking</span>
-
-            </div>
-
-          </div>
-
-
-          <div class="technology-card">
-
-            <span class="tech-number">
-              04
-            </span>
-
-            <h3>
-              Knowledge domains
-            </h3>
-
-            <div class="tech-list">
-
-              <span>Computer Architecture</span>
-              <span>Operating Systems</span>
-              <span>Concurrency</span>
-              <span>Networking</span>
-              <span>Security</span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =======================================================
-         VERIFICATION
-    ======================================================== -->
-
-    <section class="section verification-section">
-
-      <div class="container">
-
-        <div class="verification-box">
-
-          <div class="verification-content">
-
-            <span class="eyebrow">
-              RELEASE PHILOSOPHY
-            </span>
-
-            <h2>
-              Code is not<br>
-              evidence by itself.
-            </h2>
-
-            <p>
-              A snarOS milestone becomes complete only when the
-              implementation, tests and documentation support it.
-            </p>
-
-          </div>
-
-
-          <div class="verification-pipeline">
-
-            <div class="pipeline-step">
-
-              <span>01</span>
-
-              <strong>
-                Implement
-              </strong>
-
-              <small>
-                Working code
-              </small>
-
-            </div>
-
-
-            <div class="pipeline-arrow">
-              →
-            </div>
-
-
-            <div class="pipeline-step">
-
-              <span>02</span>
-
-              <strong>
-                Test
-              </strong>
-
-              <small>
-                Automated validation
-              </small>
-
-            </div>
-
-
-            <div class="pipeline-arrow">
-              →
-            </div>
-
-
-            <div class="pipeline-step">
-
-              <span>03</span>
-
-              <strong>
-                Verify
-              </strong>
-
-              <small>
-                Behaviour & performance
-              </small>
-
-            </div>
-
-
-            <div class="pipeline-arrow">
-              →
-            </div>
-
-
-            <div class="pipeline-step">
-
-              <span>04</span>
-
-              <strong>
-                Document
-              </strong>
-
-              <small>
-                Reproducible evidence
-              </small>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =======================================================
-         DEVLOG
-    ======================================================== -->
-
-    <section id="devlog" class="section">
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span class="eyebrow">
-            DEVELOPMENT LOG
-          </span>
-
-          <h2>
-            Build it.<br>
-            Record it.
-          </h2>
-
-          <p>
-            The development log will record meaningful technical
-            progress throughout the life of the project.
-          </p>
-
-        </div>
-
-
-        <div class="devlog-card">
-
-          <div class="devlog-number">
-            #000
-          </div>
-
-          <div class="devlog-main">
-
-            <div class="devlog-top">
-
-              <span>
-                CURRENT
-              </span>
-
-              <span>
-                09 SEP 2026
-              </span>
-
-            </div>
-
-            <h3>
-              Project foundation
-            </h3>
-
-            <p>
-              snarOS is currently being defined from the ground up.
-              The initial phase focuses on architecture, system boundaries,
-              development tooling and the Version 1.0 specification.
-            </p>
-
-            <div class="devlog-status">
-              Planning phase
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =======================================================
-         FINAL CTA
-    ======================================================== -->
-
-    <section class="final-section">
-
-      <div class="container">
-
-        <div class="final-box">
-
-          <span class="eyebrow">
-            THE BEGINNING
-          </span>
-
-          <h2>
-            Every operating system<br>
-            starts with a first boot.
-          </h2>
-
-          <p>
-            snarOS starts here.
-          </p>
-
-          <a href="#v1" class="primary-btn">
-            Follow the journey
-            <span>↓</span>
-          </a>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
+    <section class="section section-boundary" id="about"><div class="about-grid"><div><div class="section-caption">06 / ABOUT THIS PROJECT</div><h2>Built from curiosity.<br><em>Documented with rigor.</em></h2><p>snarOS is a long-term independent operating system engineering project. It begins at legacy BIOS and 32-bit x86 to make the machine's behavior visible, then advances through memory protection, preemptive scheduling, syscalls, filesystems, networking, and beyond.</p><p>The project is intentionally experimental. This website is both the public roadmap and a transparent record of what has — and has not — been implemented.</p><div class="about-actions"><button id="copySiteBtn" class="btn secondary">Copy website URL ↗</button><a href="#roadmap" class="inline-link">Explore all phases ↗</a></div></div><div class="about-panel"><div class="panel-title">PROJECT MANIFEST</div><dl><dt>PROJECT</dt><dd>snarOS</dd><dt>TYPE</dt><dd>Independent educational OS</dd><dt>TARGET</dt><dd>x86 / i686 (currently)</dd><dt>BOOT</dt><dd>BIOS · 32-bit Protected Mode</dd><dt>LANGUAGES</dt><dd>Assembly (NASM), C</dd><dt>EMU / DEBUG</dt><dd>QEMU / GDB</dd><dt>CURRENT STATE</dt><dd>Early kernel · pre-interrupt subsystem</dd><dt>PUBLIC CODE</dt><dd id="repoStatus">Link pending</dd></dl><p class="manifest-warning">⚠ Not a stable operating system. No verified security guarantees or production support.</p></div></div></section>
+    <section class="footer-cta section"><span class="section-caption">FOLLOW THE BUILD</span><h2>It's not finished.<br><em>That's the point.</em></h2><p>Explore the roadmap. Inspect the decisions. Watch an operating system take shape.</p><a class="btn primary" href="#roadmap">Enter the roadmap ↗</a></section>
   </main>
+  <footer class="footer"><a href="#home" class="brand"><span class="brand-icon">s_</span><span>snar<span class="brand-os">OS</span></span></a><p>Engineered in public. Built with patience. © <span id="year"></span> snarOS.</p><span>STATUS: EXPERIMENTAL / EARLY ALPHA</span></footer>
+  <dialog id="phaseDialog" class="phase-dialog" aria-labelledby="dialogTitle"><div class="dialog-top"><span id="dialogNumber">PHASE</span><button class="icon-btn" id="closeDialog" aria-label="Close phase details">✕</button></div><div id="phaseDialogContent"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div><div id="handbook" hidden>
 
+<main><nav id="chapters" aria-label="Handbook chapters"><input id="find" type="search" aria-label="Search handbook" placeholder="Search the handbook…"><span id="count"></span><a href="#purpose"><small>00</small>Why build snarOS?</a><a href="#difference"><small>01</small>Where snarOS fits</a><a href="#tools"><small>02</small>The workshop</a><a href="#build"><small>03</small>From source to a bootable image</a><a href="#boot"><small>04</small>Inside the first 512 bytes</a><a href="#mode"><small>05</small>Crossing into 32-bit code</a><a href="#entry"><small>06</small>The first C instruction</a><a href="#display"><small>07</small>How a letter reaches the screen</a><a href="#keyboard"><small>08</small>From scan code to character</a><a href="#tests"><small>09</small>Evidence you can reproduce</a><b>Development phases</b><a href="#phase-0"><small>10</small>00 · Engineering foundation</a><a href="#phase-1"><small>11</small>01 · BIOS boot sector</a><a href="#phase-2"><small>12</small>02 · 32-bit protected mode</a><a href="#phase-3"><small>13</small>03 · Freestanding C kernel</a><a href="#phase-4"><small>14</small>04 · Terminal &amp; keyboard baseline</a><a href="#phase-5"><small>15</small>05 · Exceptions &amp; interrupt architecture</a><a href="#phase-6"><small>16</small>06 · PIC, PIT &amp; IRQ keyboard</a><a href="#phase-7"><small>17</small>07 · Physical memory discovery</a><a href="#phase-8"><small>18</small>08 · Paging &amp; virtual memory</a><a href="#phase-9"><small>19</small>09 · Kernel memory allocators</a><a href="#phase-10"><small>20</small>10 · CPU architecture &amp; SMP foundations</a><a href="#phase-11"><small>21</small>11 · Threads &amp; preemptive scheduler</a><a href="#phase-12"><small>22</small>12 · Ring 3 &amp; system calls</a><a href="#phase-13"><small>23</small>13 · Processes &amp; IPC</a><a href="#phase-14"><small>24</small>14 · Driver framework &amp; hardware I/O</a><a href="#phase-15"><small>25</small>15 · Block storage &amp; caching</a><a href="#phase-16"><small>26</small>16 · VFS &amp; first filesystem</a><a href="#phase-17"><small>27</small>17 · Userspace runtime &amp; shell</a><a href="#phase-18"><small>28</small>18 · Networking foundations</a><a href="#phase-19"><small>29</small>19 · Hardening &amp; security boundaries</a><a href="#phase-20"><small>30</small>20 · Testing, CI &amp; observability</a><a href="#phase-21"><small>31</small>21 · SMP, performance &amp; scaling</a><a href="#phase-22"><small>32</small>22 · Modern boot &amp; architecture</a><a href="#phase-23"><small>33</small>23 · Graphics, input &amp; desktop</a><a href="#phase-24"><small>34</small>24 · Packaging, updates &amp; ecosystem</a><a href="#phase-25"><small>35</small>25 · Release engineering &amp; governance</a></nav><article><div class="intro"><div class="tag">snarOS &nbsp; / &nbsp; ENGINEERING HANDBOOK</div><h1>From the first byte<br>to <em>the first key.</em></h1><p>Follow a single keystroke through a 32-bit operating system. Then explore what it takes to turn that small kernel into a platform for applications.</p><a href="#tools">Tools & setup ↓</a><a href="#tests">Test results ↓</a><a href="#phase-0">26 phases ↓</a></div><section id="purpose"><div class="tag">FIELD GUIDE  /  01</div><h2>Why build snarOS?</h2><p>Press Shift and A. A white capital letter appears on a black screen. Who decided it should be uppercase? Where did the colour come from? Why did the letter land at that exact position? In this version of snarOS, you can answer all three questions by following a handful of functions.</p><p>The project builds an independent operating system from the first instructions a legacy PC loads. Its near-term purpose is to make the boundary between software and hardware visible. Its long-term ambition is a general-purpose system that can run separate programs, protect their memory, store files and communicate with other machines. The distance between those two goals is the subject of this handbook.</p><h3>What can a visitor learn here?</h3><p>Start with the white letter. In the reviewed code, a controller supplies a number. The keyboard driver interprets that number using the state of Shift and Caps Lock. A loop passes the character to the terminal. The terminal combines the character with a colour and writes a two-byte value to a specific address. There is no browser, window manager or font library in this path.</p><p>Follow the story backwards and another question appears. Who put that loop into memory in the first place? The PC starts with firmware. A tiny assembly program reads the kernel from a disk image, changes the CPU’s execution mode and jumps to a location agreed upon when the kernel was built. Each chapter opens one of those handoffs for inspection.</p><aside><strong>Try this first</strong><br>Predict where the first typed letter will appear. Count the two line breaks and the characters in “Type something: ”, including the final space. Keep your answer for the terminal chapter.</aside><h3>How to read the evidence</h3><p>This guide follows the saved snarOS-review.zip source snapshot. It may differ from later local edits. File and line references belong to that snapshot. The roadmap on the home page counts earlier development reports. Its percentages describe documentation coverage and cannot establish how often a device works.</p><p>A source excerpt shows what was written. A host test shows what selected functions did under controlled inputs. A guest test would show what a particular disk image did inside QEMU. Physical hardware requires a separate test. A successful result at one level leaves the other levels open.</p><p>The original development journal records an earlier protected-mode greeting. The reviewed kernel has newer prompts. Both can belong to the same project at different stages. The console on the homepage illustrates the earlier milestone. Use the C source below to identify the text expected from this snapshot.</p></section><section id="difference"><div class="tag">FIELD GUIDE  /  02</div><h2>Where snarOS fits</h2><p>An operating system manages shared resources. Consider two programs trying to use the same screen. A mature system can give each program a separate window, decide which receives keyboard input and keep one program from overwriting the other’s memory. The current kernel has one consumer and writes directly to the screen. That simplicity lets us see the problems those other layers solve.</p><h3>Compare the same request across systems</h3><div class="table"><table><tr><th>System</th><th>What happens when you press A?</th><th>What the builder controls</th></tr><tr><td>This snarOS snapshot</td><td>One kernel loop receives a byte and writes a VGA cell.</td><td>Boot code, keyboard translation and display code are in the same small project.</td></tr><tr><td>A Linux distribution with a graphical desktop</td><td>A kernel input driver reports events. Desktop software routes input to the focused application, which can draw text in a window.</td><td>A distribution typically selects and packages an existing kernel, libraries and applications.</td></tr><tr><td>An application on Windows</td><td>The application receives input through operating system APIs and requests drawing through a graphics interface.</td><td>An application author controls how the program responds. The platform manages the device and window routing.</td></tr><tr><td>A kernel using an existing bootloader</td><td>The keyboard path depends on the kernel. The external loader handles the first disk and firmware steps.</td><td>The kernel author can start with a documented handoff and focus on services after boot.</td></tr><tr><td>A small embedded controller</td><td>A firmware loop might read a switch and update a display directly.</td><td>The program can specialise in one device. The snarOS roadmap aims to support many independent programs.</td></tr></table></div><h3>What makes this project worth following?</h3><p>The boot sector, placement of the kernel, entry point, character decoder and display code are all available to study together. A reader can make a prediction in one file and check the consequence in another. Change the length of the prompt by one character and the first output address changes by two bytes. Increase the kernel by one byte at a sector boundary and the bootloader must read an extra sector.</p><p>The project’s distinguishing choice is to document those relationships as it grows. BIOS boot, protected mode and VGA text are established techniques used by other hobby kernels too. No benchmark here supports a speed advantage. No isolation test establishes a security advantage. The value today is the short, traceable path from an instruction to an observable result.</p><h3>Why start with an older PC?</h3><p>A legacy virtual PC gives this version a small set of assumptions to work with. The boot program can use firmware disk services before switching modes. A fixed text buffer can display letters without a graphics stack. The cost is compatibility. A machine that provides only UEFI boot and a graphical framebuffer needs a different startup and display path.</p><p>A future port should preserve the idea of writing a character while replacing how pixels reach the screen. For example, the keyboard decoder should eventually produce a key event without knowing whether the consumer is a VGA console or a graphical editor. Right now Backspace calls the terminal directly. That one detail identifies a real boundary to improve.</p></section><section id="tools"><div class="tag">FIELD GUIDE  /  03</div><h2>The workshop</h2><p>The development computer is the host. The virtual PC executing the disk image is the guest. Windows and Ubuntu help build the image. Their services do not follow the kernel into the guest. The earlier setup record lists Windows 11 with WSL Ubuntu 24.04, NASM 2.16.01, GCC 15.2.0 targeting i686-elf, GNU Binutils 2.45 and QEMU 8.2.2. These are recorded versions, not minimum requirements.</p><div class="table"><table><tr><th>Tool</th><th>Its job here</th><th>What to inspect</th></tr><tr><td>Windows 11 and WSL Ubuntu</td><td>Provide the development machine and Linux shell.</td><td>Check that /mnt/c/Projects/snarOS points to the intended checkout.</td></tr><tr><td>Git</td><td>Records source revisions and local changes.</td><td>Compare the working tree with the revision used for a recorded run.</td></tr><tr><td>GNU Make</td><td>Resolves dependencies between source, objects and the image.</td><td>make -n previews the commands that are due.</td></tr><tr><td>NASM</td><td>Assembles boot.asm as raw bytes and entry.asm as an ELF32 object.</td><td>Compare -f bin and -f elf32 in the recipes.</td></tr><tr><td>i686-elf-gcc</td><td>Compiles the three freestanding C files.</td><td>Check the target and the flags for each object.</td></tr><tr><td>i686-elf-ld</td><td>Combines objects using the project layout.</td><td>Find _start and kernel_main in the linked result.</td></tr><tr><td>i686-elf-objcopy</td><td>Extracts kernel.bin from the ELF file.</td><td>Keep the ELF alongside the flat payload for debugging.</td></tr><tr><td>stat and shell arithmetic</td><td>Measure the payload and round its size to sectors.</td><td>Compare the printed count with the calculator.</td></tr><tr><td>dd</td><td>Places the boot bytes and payload in the image.</td><td>Inspect byte offsets 0 and 512.</td></tr><tr><td>QEMU system emulator</td><td>Runs the raw image as a virtual i386 PC.</td><td>Compare actual screen text against kernel.c.</td></tr><tr><td>GDB</td><td>Pauses the guest and inspects registers and memory.</td><td>Check CS and ESP at the kernel entry.</td></tr><tr><td>readelf, nm and od</td><td>Optional inspection tools for headers, symbols and raw bytes.</td><td>Look for the ELF entry, symbol order and 55 aa.</td></tr></table></div><h3>Check the tools before touching the build</h3><p>Run the following in the project directory inside WSL. The paths assume the recorded Windows location. If the first command fails, locate the directory containing Makefile, boot and kernel before continuing. This combined webpage contains documentation and selected excerpts. The commands require a separate kernel checkout.</p><pre><code>cd /mnt/c/Projects/snarOS
+pwd
+ls boot kernel
+command -v nasm make i686-elf-gcc i686-elf-ld i686-elf-objcopy qemu-system-i386
+nasm -v
+i686-elf-gcc -dumpmachine
+i686-elf-gcc --version
+i686-elf-ld --version
+qemu-system-i386 --version
+git status --short</code></pre><p>The target check should identify the intended i686-elf toolchain. A host compiler can also accept -m32, yet its defaults may assume a hosted environment. Use the cross tools from the project recipe for an end-to-end reproduction. A missing command here means the shell cannot locate it. Inspect the tool installation and PATH before changing kernel code.</p><h3>Which files are the source of truth?</h3><p>The boot directory holds the first sector. The kernel directory holds entry assembly, the C loop and the two drivers. Headers describe how one module calls another. The Makefile decides what runs and in which order. The linker script decides where the resulting bytes belong. Files under build are derived outputs. Editing a generated binary directly loses the change at the next rebuild.</p><p>A good first change is a different greeting. Save the old text, change one string in kernel/kernel.c and rebuild. Predict which outputs change. The compiler must regenerate kernel.o. The linker and converter must regenerate the combined kernel. Even boot.bin is rebuilt because its sector count depends on the kernel size. If the count stays the same, the boot bytes may remain identical.</p></section><section id="build"><div class="tag">FIELD GUIDE  /  04</div><h2>From source to a bootable image</h2><p>A processor cannot execute a C source file. A compiler turns each C module into an object containing instructions and references. An assembler does the same for the kernel entry. The linker supplies final addresses. A converter extracts the bytes the bootloader can load. Only then does the build know how many sectors the first program must request.</p><figure><figcaption>Makefile &nbsp; · &nbsp; L1–17</figcaption><pre><code>AS = nasm
+CC = i686-elf-gcc
+LD = i686-elf-ld
+OBJCOPY = i686-elf-objcopy
 
-  <!-- =========================================================
-       FOOTER
-  ========================================================== -->
+CFLAGS = -ffreestanding -m32
+LDFLAGS = -m elf_i386 -T linker.ld
 
-  <footer class="footer">
+BUILD = build
 
-    <div class="footer-container">
+KERNEL_OBJECTS = \
+	$(BUILD)/entry.o \
+	$(BUILD)/kernel.o \
+	$(BUILD)/terminal.o \
+	$(BUILD)/keyboard.o
 
-      <div class="footer-brand">
+all: $(BUILD)/snarOS.img</code></pre></figure><h3>1 · Read the build contract</h3><p>The -ffreestanding flag tells the compiler that the usual hosted startup and full standard library are unavailable. The -m32 flag selects 32-bit code. Neither flag supplies a stack or initialises a screen. Here the assembly code provides the stack and terminal_initialize clears the display. The linker selects the elf_i386 format and reads linker.ld.</p><p>The object list begins with entry.o. Order matters because the raw loader jumps to the beginning of the image. The entry symbol in an ELF header alone cannot direct a processor that never reads that header. Check the actual first instructions whenever the linker layout changes.</p><h3>2 · Build one object per module</h3><figure><figcaption>Makefile &nbsp; · &nbsp; L19–38</figcaption><pre><code>$(BUILD):
+	mkdir -p $(BUILD)
 
-        <a href="#top" class="footer-logo">
-          snarOS
-        </a>
+$(BUILD)/entry.o: kernel/entry.asm | $(BUILD)
+	$(AS) -f elf32 kernel/entry.asm -o $(BUILD)/entry.o
 
-        <p>
-          An independent operating system project
-          built from the ground up.
-        </p>
+$(BUILD)/kernel.o: kernel/kernel.c | $(BUILD)
+	$(CC) $(CFLAGS) -c kernel/kernel.c -o $(BUILD)/kernel.o
 
-        <span class="footer-status">
-          v0.0.1 · Planning
-        </span>
+$(BUILD)/terminal.o: kernel/terminal.c kernel/terminal.h | $(BUILD)
+	$(CC) $(CFLAGS) -c kernel/terminal.c -o $(BUILD)/terminal.o
 
-      </div>
+$(BUILD)/keyboard.o: kernel/keyboard.c kernel/keyboard.h kernel/terminal.h | $(BUILD)
+	$(CC) $(CFLAGS) -c kernel/keyboard.c -o $(BUILD)/keyboard.o
 
+$(BUILD)/kernel.elf: $(KERNEL_OBJECTS) linker.ld
+	$(LD) $(LDFLAGS) -o $(BUILD)/kernel.elf $(KERNEL_OBJECTS)
 
-      <div class="footer-column">
+$(BUILD)/kernel.bin: $(BUILD)/kernel.elf
+	$(OBJCOPY) -O binary $(BUILD)/kernel.elf $(BUILD)/kernel.bin</code></pre></figure><p>The vertical bar before the build directory marks an order-only prerequisite. Make creates the directory before writing objects. Adding another file to that directory need not recompile everything. The keyboard rule also names terminal.h because the driver calls terminal functions.</p><p>There is a small dependency gap. The kernel.o rule lists kernel.c, although that file includes both headers. A header-only change can leave an old object in place. A clean build removes that ambiguity. A future build improvement is to generate dependency files from the compiler and include them in Make.</p><h3>3 · Decide where code and data live</h3><figure><figcaption>linker.ld &nbsp; · &nbsp; L1–25</figcaption><pre><code>ENTRY(_start)
 
-        <h4>
-          Project
-        </h4>
+SECTIONS
+{
+    . = 0x1000;
 
-        <a href="#v1">Version 1.0</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#engineering">Engineering</a>
+    .text :
+    {
+        *(.text)
+    }
 
-      </div>
+    .rodata :
+    {
+        *(.rodata)
+    }
 
+    .data :
+    {
+        *(.data)
+    }
 
-      <div class="footer-column">
+    .bss :
+    {
+        *(.bss)
+    }</code></pre></figure><p>Think of the dot as the linker’s current address. It starts at 0x1000. The text section carries executable instructions. Read-only data includes literal strings such as the greeting. Initialised writable data includes the terminal colour. BSS reserves space for zero-initialised state and usually contributes no corresponding bytes to the flat file.</p><p>The current entry does not explicitly clear the whole BSS. The two initialisation functions reset their own counters and flags. A future global variable could silently rely on zero-filled memory. Before adding one, define the BSS boundaries and arrange for startup to clear that interval. A fresh virtual machine with mostly empty RAM can hide the omission.</p><h3>4 · Round bytes up to sectors</h3><figure><figcaption>Makefile &nbsp; · &nbsp; L40–55</figcaption><pre><code>$(BUILD)/boot.bin: boot/boot.asm $(BUILD)/kernel.bin | $(BUILD)
+	@KERNEL_SIZE=$$(stat -c%s $(BUILD)/kernel.bin); \
+	KERNEL_SECTORS=$$(( (KERNEL_SIZE + 511) / 512 )); \
+	echo &quot;Building bootloader for $$KERNEL_SECTORS kernel sectors...&quot;; \
+	$(AS) -f bin -dKERNEL_SECTORS=$$KERNEL_SECTORS boot/boot.asm -o $(BUILD)/boot.bin
 
-        <h4>
-          Development
-        </h4>
+$(BUILD)/snarOS.img: $(BUILD)/boot.bin $(BUILD)/kernel.bin
+	@KERNEL_SIZE=$$(stat -c%s $(BUILD)/kernel.bin); \
+	KERNEL_SECTORS=$$(( (KERNEL_SIZE + 511) / 512 )); \
+	IMAGE_SECTORS=$$(( KERNEL_SECTORS + 1 )); \
+	echo &quot;Kernel size: $$KERNEL_SIZE bytes&quot;; \
+	echo &quot;Kernel sectors: $$KERNEL_SECTORS&quot;; \
+	echo &quot;Image sectors: $$IMAGE_SECTORS&quot;; \
+	dd if=/dev/zero of=$(BUILD)/snarOS.img bs=512 count=$$IMAGE_SECTORS status=none; \
+	dd if=$(BUILD)/boot.bin of=$(BUILD)/snarOS.img bs=512 seek=0 conv=notrunc status=none; \
+	dd if=$(BUILD)/kernel.bin of=$(BUILD)/snarOS.img bs=512 seek=1 conv=notrunc status=none</code></pre></figure><p>A disk read works in whole sectors. Suppose the kernel contains 513 bytes. One sector holds 512, leaving one byte for a second sector. The build adds 511 before integer division by 512 so a partial sector rounds up. The complete image then needs three sectors, including the boot program. The unused 511 bytes at the end are padding.</p><div class="lab"><label>Kernel bytes <input id="bytes" type="number" min="1" max="100000000" value="513"></label><output id="size"></output></div><p>The first dd command writes zeros to a regular image file. The next two place the boot sector at byte zero and the kernel at byte 512. The seek value uses blocks of 512 bytes. conv=notrunc keeps the rest of the image intact. These commands target the project image only. There is no need to write to a physical disk.</p><h3>5 · Inspect the result before running it</h3><pre><code>make -n
+make clean
+make
+wc -c build/boot.bin build/kernel.bin build/snarOS.img
+od -An -tx1 -j510 -N2 build/boot.bin
+i686-elf-readelf -h -l build/kernel.elf
+i686-elf-nm -n build/kernel.elf </code></pre><p>The dry run previews commands. The clean target removes generated objects, binaries and the disk image, so archive any build evidence first. Look for a boot size of 512, the final bytes 55 aa and an entry at the intended address. Compare the file sizes with the calculator. A successful link alone leaves all three questions unanswered.</p><p>If the linker warns that a LOAD segment has read, write and execute permissions, inspect the program headers. Section names alone do not enforce page permissions. Separating segments in the ELF file and enforcing permissions in a future page table are related jobs with different effects.</p></section><section id="boot"><div class="tag">FIELD GUIDE  /  05</div><h2>Inside the first 512 bytes</h2><p>When a legacy BIOS hands control to the boot sector, the code begins in a 16-bit environment. The familiar address 0x7C00 is a physical location. The kernel will occupy a different region starting at 0x1000. Loading it there allows the boot sector to continue executing while the disk transfer completes, provided the regions stay separate.</p><figure><figcaption>boot/boot.asm &nbsp; · &nbsp; L1–28</figcaption><pre><code>bits 16
+org 0x7C00
 
-        <a href="#devlog">Devlog</a>
-        <a href="#engineering">Principles</a>
-        <a href="#roadmap">Milestones</a>
-        <a href="#top">Status</a>
+start:
+    cli
 
-      </div>
+    ; Save BIOS boot drive
+    mov [boot_drive], dl
 
+    ; Set ES = 0
+    xor ax, ax
+    mov es, ax
 
-      <div class="footer-column">
+    ; Load kernel from disk
+    ; Kernel starts at sector 2
+    ; KERNEL_SECTORS will be supplied by the build system
+    mov ah, 0x02
+    mov al, KERNEL_SECTORS
+    mov ch, 0
+    mov cl, 2
+    mov dh, 0
+    mov dl, [boot_drive]
 
-        <h4>
-          Resources
-        </h4>
+    ; Load kernel at physical address 0x1000
+    mov bx, 0x1000
+    int 0x13
 
-        <a
-          href="https://github.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub ↗
-        </a>
+    ; Check for disk read error</code></pre></figure><h3>1 · Interpret the first instructions</h3><p>BITS 16 guides the assembler’s instruction encoding. ORG tells it which origin to assume for labels. Neither command moves bytes at runtime. CLI disables maskable hardware interrupts. A software INT instruction can still invoke a BIOS service. The program saves DL so the disk read can use the drive selected by firmware.</p><p>The first store uses the data segment DS. The snapshot explicitly clears ES but does not first establish DS or a known real-mode SS and SP. This matters because the BIOS call uses a stack and the saved drive lives at a label resolved through DS. A boot that succeeds with one firmware’s initial register values may fail with another’s.</p><h3>2 · Translate the disk request</h3><p>AH selects function 02, the BIOS sector read. AL carries the rounded sector count. Cylinder zero, head zero and sector two identify the start of the payload. Sector numbers here begin at one. Image file offsets begin at zero. This is why sector two and a file offset of 512 refer to the same byte.</p><p>The destination is ES multiplied by 16 plus BX. With ES zero and BX equal to 0x1000, the transfer starts at physical byte 4096. A two-sector request fills 0x1000 through 0x13FF inclusive. The next free address is 0x1400. A debugger that shows the first payload byte at 0x1200 would suggest a different placement.</p><h3>3 · Recognise the growth limit</h3><p>There are 0x6C00 bytes from 0x1000 up to the boot sector. That is 27,648 bytes or 54 sectors. Sector 55 of the payload would overwrite the executing loader. Firmware track limits or other reserved regions may constrain reads even earlier. The arithmetic calculator measures image size only. It cannot certify a BIOS transfer.</p><p>A more robust design would reject oversized layouts during the build, read bounded chunks and move the kernel to an explicitly reserved region. Changing the destination requires revisiting the link address and jump together. Changing only one can produce a kernel whose instructions execute but whose string pointers point to the wrong memory.</p><h3>4 · Follow the failure branch</h3><figure><figcaption>boot/boot.asm &nbsp; · &nbsp; L43–58</figcaption><pre><code>disk_error:
+    mov si, error_message
 
-        <a href="#architecture">
-          Architecture
-        </a>
+.print_error:
+    lodsb
+    test al, al
+    jz .halt
 
-        <a href="#v1">
-          Specifications
-        </a>
+    mov ah, 0x0E
+    int 0x10
+    jmp .print_error
 
-      </div>
+.halt:
+    cli
+    hlt
+    jmp .halt</code></pre></figure><p>The carry flag after INT 13h selects the error path through JC. LODSB fetches a byte from DS:SI. TEST detects the zero terminator. BIOS teletype function 0Eh prints one character. The loop ends in a halt. The forward string walk assumes the direction flag is clear, another startup condition worth making explicit.</p><p>Seeing “Disk read error!” narrows the failure to before protected mode. Seeing a blank display provides less information. It could mean the CPU never reached this branch or that the branch could not print. A useful diagnostic run places a breakpoint immediately after the interrupt and records carry and AH.</p><h3>5 · Recognise the signature</h3><figure><figcaption>boot/boot.asm &nbsp; · &nbsp; L113–114</figcaption><pre><code>times 510 - ($ - $$) db 0
+dw 0xAA55</code></pre></figure><p>The padding expression fills every byte up to offset 510. The final word is 0xAA55. Little-endian storage writes the low byte first, so a byte viewer displays 55 aa. This tells the firmware about the sector format. It does not validate the kernel bytes or the disk read.</p></section><section id="mode"><div class="tag">FIELD GUIDE  /  06</div><h2>Crossing into 32-bit code</h2><p>The loader has the kernel in memory. Before it can execute that kernel, it must establish the environment the compiler assumed. This is a sequence of changes to the running CPU. Assembling a file with BITS 32 alone cannot perform them.</p><h3>1 · Decode the descriptor table</h3><figure><figcaption>boot/boot.asm &nbsp; · &nbsp; L85–110</figcaption><pre><code>gdt_start:
 
-    </div>
+gdt_null:
+    dq 0
 
+gdt_code:
+    dw 0xFFFF
+    dw 0
+    db 0
+    db 10011010b
+    db 11001111b
+    db 0
 
-    <div class="footer-bottom">
+gdt_data:
+    dw 0xFFFF
+    dw 0
+    db 0
+    db 10010010b
+    db 11001111b
+    db 0
 
-      <span>
-        © 2026 snarOS
-      </span>
+gdt_end:
 
-      <span>
-        Built from the ground up.
-      </span>
+gdt_descriptor:
+    dw gdt_end - gdt_start - 1
+    dd gdt_start</code></pre></figure><p>Each descriptor occupies eight bytes. The first slot is deliberately empty. The next describes executable code and the third describes writable data. A selector uses its high bits for the table index. With the low bits zero, 0x08 selects index one and 0x10 selects index two. Neither selector is the address of the kernel.</p><p>The code access byte is 10011010 in binary. It marks a present, privileged, executable and readable segment. The data access byte ends in 0010 for writable data. The limit combines a low 0xFFFF with four upper ones. Page granularity extends this to a last byte of 0xFFFFFFFF. A flat segment makes offset 0x1000 refer to linear address 0x1000. Paging is still off.</p><p>The table has three entries, so the descriptor passed to LGDT gives a limit of 23, the last valid byte offset. Its other field gives the address of the first entry. Confusing the address of the descriptor with the address of the table would make the processor interpret unrelated bytes as segment definitions.</p><h3>2 · Change the mode and reload CS</h3><figure><figcaption>boot/boot.asm &nbsp; · &nbsp; L27–41</figcaption><pre><code>
+    ; Check for disk read error
+    jc disk_error
 
-    </div>
+    ; Load GDT
+    lgdt [gdt_descriptor]
 
-  </footer>
+    ; Enter protected mode
+    mov eax, cr0
+    or eax, 0x1
+    mov cr0, eax
 
-</body>
-</html>
+    ; Far jump to flush CPU pipeline
+    jmp 0x08:protected_mode
+</code></pre></figure><p>The loader copies CR0 into EAX, sets bit zero and writes the result back. The read and OR preserve the other bits. The far jump supplies a new code selector as well as the destination offset. That operation loads the code descriptor into the processor’s hidden segment state. The next bytes can now be interpreted as the intended 32-bit instructions.</p><h3>3 · Establish a stack and enter the image</h3><figure><figcaption>boot/boot.asm &nbsp; · &nbsp; L61–76</figcaption><pre><code>bits 32
+
+protected_mode:
+    mov ax, 0x10
+    mov ds, ax
+    mov es, ax
+    mov fs, ax
+    mov gs, ax
+    mov ss, ax
+
+    ; Set up stack
+    mov esp, 0x90000
+
+    ; Jump to loaded kernel
+    jmp 0x1000
+</code></pre></figure><p>DS, ES, FS, GS and SS each receive the data selector. ESP starts at 0x90000. A normal 32-bit near call pushes four bytes, so the first such call with that stack value stores its return address at 0x8FFFC. The jump to 0x1000 itself does not push a return address.</p><p>There is no interrupt table installation in this path. CLI helps keep ordinary external requests out during the transition. A bad descriptor can still cause a CPU exception. Without a valid handler a virtual machine may appear to restart. A debugger breakpoint on either side of the far jump separates a mode transition problem from a later C problem.</p></section><section id="entry"><div class="tag">FIELD GUIDE  /  07</div><h2>The first C instruction</h2><figure><figcaption>kernel/entry.asm &nbsp; · &nbsp; L1–12</figcaption><pre><code>bits 32
+
+global _start
+extern kernel_main
+
+_start:
+    call kernel_main
+
+.hang:
+    cli
+    hlt
+    jmp .hang</code></pre></figure><p>The assembler exports _start so the linker can locate it. The external symbol kernel_main is supplied by kernel.o. CALL saves a return address and transfers control to that symbol. If the C function ever returns, the fallback loop disables interrupts and halts repeatedly. In the reviewed code, normal execution stays inside C.</p><figure><figcaption>kernel/kernel.c &nbsp; · &nbsp; L1–18</figcaption><pre><code>#include &quot;terminal.h&quot;
+#include &quot;keyboard.h&quot;
+
+void kernel_main(void)
+{
+    terminal_initialize();
+    keyboard_initialize();
+
+    terminal_write(&quot;Welcome to snarOS!\n&quot;);
+    terminal_write(&quot;Keyboard driver initialized.\n&quot;);
+    terminal_write(&quot;Type something: &quot;);
+
+    while (1)
+    {
+        char c = keyboard_getchar();
+        terminal_putchar(c);
+    }
+}</code></pre></figure><h3>Read the prompts as checkpoints</h3><p>The first call resets the display and fills it with spaces. The second resets three keyboard variables. The first visible line therefore indicates that both functions returned and at least some display writes succeeded. The next line is a literal chosen by the author. “Keyboard driver initialized.” appears without a single key having arrived.</p><p>The third string ends in a space. The loop repeatedly waits for a character, then sends the returned byte to the terminal. Pressing Enter moves the display to the next line. Typing help and pressing Enter cannot execute a command because there is no line parser, command table or process launcher in this loop.</p><h3>A small experiment with a clear prediction</h3><p>Replace the last prompt in a local copy with “Key: ”. It contains five characters including the space. With the same preceding newlines, the first input now lands at row two, column five. Its cell index is 165. The byte offset is 330, or 0x14A. Look at 0xB814A after pressing a key. A different result gives you a reason to inspect row and column state before blaming the keyboard.</p></section><section id="display"><div class="tag">FIELD GUIDE  /  08</div><h2>How a letter reaches the screen</h2><figure><figcaption>kernel/terminal.c &nbsp; · &nbsp; L1–36</figcaption><pre><code>#include &quot;terminal.h&quot;
+
+#define VGA_WIDTH 80
+#define VGA_HEIGHT 25
+#define VGA_MEMORY ((volatile unsigned short*)0xB8000)
+
+static int terminal_row;
+static int terminal_column;
+
+static unsigned char terminal_color = 0x0F;
+
+static void terminal_clear_line(int row)
+{
+    for (int x = 0; x &lt; VGA_WIDTH; x++)
+    {
+        VGA_MEMORY[row * VGA_WIDTH + x] =
+            ((unsigned short)terminal_color &lt;&lt; 8) | &#x27; &#x27;;
+    }
+}
+
+static void terminal_put_at(int row, int column, char c)
+{
+    VGA_MEMORY[row * VGA_WIDTH + column] =
+        ((unsigned short)terminal_color &lt;&lt; 8) | c;
+}
+
+void terminal_initialize(void)
+{
+    terminal_row = 0;
+    terminal_column = 0;
+
+    for (int y = 0; y &lt; VGA_HEIGHT; y++)
+    {
+        terminal_clear_line(y);
+    }
+}</code></pre></figure><p>The reviewed console assumes 80 columns and 25 rows. Numbering starts at zero. Each of the 2,000 cells uses two bytes, so the full visible area occupies 4,000 bytes. The pointer type is an unsigned short. Adding one to this pointer advances two bytes on the target. Multiplying the index by two again in C would skip every other cell.</p><h3>Calculate the first typed letter</h3><p>Two newline characters put the next line at row 2. “Type something: ” takes 16 columns. The index is 2 × 80 + 16, which gives 176. In bytes that is 352, or 0x160. Add that offset to 0xB8000 and the result is 0xB8160. The ASCII value of A is 0x41. The colour 0x0F occupies the high byte. Together they form 0x0F41.</p><div class="lab"><label>Row <input id="row" type="number" min="0" max="24" value="2"></label><label>Column <input id="col" type="number" min="0" max="79" value="16"></label><label>Character <input id="glyph" maxlength="1" value="A"></label><output id="address"></output></div><p>The volatile qualifier tells the compiler these writes have observable effects. It does not arrange the video mode, map the page or draw a cursor. Those are separate concerns. A future paging implementation must preserve access to the display memory while the kernel still uses this console.</p><h3>Newlines, wrapping and the bottom edge</h3><figure><figcaption>kernel/terminal.c &nbsp; · &nbsp; L38–74</figcaption><pre><code>void terminal_putchar(char c)
+{
+    if (c == &#x27;\n&#x27;)
+    {
+        terminal_column = 0;
+        terminal_row++;
+    }
+    else if (c == &#x27;\t&#x27;)
+    {
+        terminal_tab();
+    }
+    else
+    {
+        terminal_put_at(terminal_row, terminal_column, c);
+
+        terminal_column++;
+
+        if (terminal_column &gt;= VGA_WIDTH)
+        {
+            terminal_column = 0;
+            terminal_row++;
+        }
+    }
+
+    if (terminal_row &gt;= VGA_HEIGHT)
+    {
+        terminal_row = 0;
+    }
+}
+
+void terminal_write(const char* data)
+{
+    for (int i = 0; data[i] != &#x27;\0&#x27;; i++)
+    {
+        terminal_putchar(data[i]);
+    }
+}</code></pre></figure><p>A newline changes the counters without placing a glyph. A printable character occupies the current cell before the column advances. After column 79 the column becomes zero and the row increases. After row 24 the row returns to zero. The previous rows stay in place. The next character overwrites the top-left cell.</p><p>True scrolling would copy rows 1 through 24 into rows 0 through 23, clear the final row and leave the insertion point there. A useful test fills each row with a different letter. After one more newline, the first visible letter distinguishes scrolling from simple wraparound.</p><h3>Editing at the edges</h3><figure><figcaption>kernel/terminal.c &nbsp; · &nbsp; L76–84</figcaption><pre><code>void terminal_backspace(void)
+{
+    if (terminal_column &gt; 0)
+    {
+        terminal_column--;
+
+        terminal_put_at(terminal_row, terminal_column, &#x27; &#x27;);
+    }
+}</code></pre></figure><p>Backspace at column zero does nothing. At any other column it moves left and writes a space. There is no protected prompt boundary. A Backspace immediately after the prompt erases its trailing space. Further presses can erase the prompt itself. A line editor would need to remember where editable input starts.</p><figure><figcaption>kernel/terminal.c &nbsp; · &nbsp; L133–156</figcaption><pre><code>void terminal_tab(void)
+{
+    int spaces = 4 - (terminal_column % 4);
+
+    for (int i = 0; i &lt; spaces; i++)
+    {
+        terminal_put_at(terminal_row, terminal_column, &#x27; &#x27;);
+
+        terminal_column++;
+
+        if (terminal_column &gt;= VGA_WIDTH)
+        {
+            terminal_column = 0;
+            terminal_row++;
+
+            if (terminal_row &gt;= VGA_HEIGHT)
+            {
+                terminal_row = 0;
+            }
+
+            break;
+        }
+    }
+}</code></pre></figure><p>Tabs advance to the next multiple of four by writing spaces. At column 17, three spaces reach 20. At column 79, one space completes the row. Cursor helpers in this file move internal counters. Their existence alone does not connect arrow keys to the console or move the hardware cursor.</p></section><section id="keyboard"><div class="tag">FIELD GUIDE  /  09</div><h2>From scan code to character</h2><p>A keyboard reports transitions. The code assumes a particular set of numeric make and break codes. A make code indicates a press. A break code indicates a release. The driver has to remember which earlier transitions still matter when the next letter arrives.</p><figure><figcaption>kernel/keyboard.c &nbsp; · &nbsp; L4–22</figcaption><pre><code>#define KEYBOARD_DATA_PORT   0x60
+#define KEYBOARD_STATUS_PORT 0x64
+
+static int shift_pressed = 0;
+static int caps_lock = 0;
+static int num_lock = 0;
+
+static inline unsigned char inb(unsigned short port)
+{
+    unsigned char value;
+
+    __asm__ volatile (
+        &quot;inb %1, %0&quot;
+        : &quot;=a&quot;(value)
+        : &quot;Nd&quot;(port)
+    );
+
+    return value;
+}</code></pre></figure><h3>1 · Wait for a byte</h3><figure><figcaption>kernel/keyboard.c &nbsp; · &nbsp; L54–91</figcaption><pre><code>void keyboard_initialize(void)
+{
+    shift_pressed = 0;
+    caps_lock = 0;
+    num_lock = 0;
+}
+
+char keyboard_getchar(void)
+{
+    unsigned char scancode;
+
+    while (1)
+    {
+        /* Wait for keyboard data */
+        if (!(inb(KEYBOARD_STATUS_PORT) &amp; 0x01))
+        {
+            continue;
+        }
+
+        scancode = inb(KEYBOARD_DATA_PORT);
+
+        /* Ignore key releases */
+        if (scancode &amp; 0x80)
+        {
+            if (scancode == 0xAA || scancode == 0xB6)
+            {
+                shift_pressed = 0;
+            }
+
+            continue;
+        }
+
+        /* Shift */
+        if (scancode == 0x2A || scancode == 0x36)
+        {
+            shift_pressed = 1;
+            continue;
+        }</code></pre></figure><p>The loop reads port 0x64 and checks bit zero. If the output buffer has no data, it loops immediately. If there is data, it reads port 0x60. This is polling. The CPU keeps asking for work while the screen appears idle. An interrupt-driven design can later allow the CPU to do other things or wait between events.</p><h3>2 · Remember modifiers</h3><p>The two Shift make codes are 0x2A and 0x36. The two releases are 0xAA and 0xB6. Both hands share a single variable. Caps Lock toggles on a press. For letters the code uses exclusive OR. Exactly one active modifier produces uppercase. With both active, the result is lowercase.</p><figure><figcaption>kernel/keyboard.c &nbsp; · &nbsp; L93–128</figcaption><pre><code>        /* Caps Lock */
+        if (scancode == 0x3A)
+        {
+            caps_lock = !caps_lock;
+            continue;
+        }
+
+        /* Num Lock */
+        if (scancode == 0x45)
+        {
+            num_lock = !num_lock;
+            keyboard_set_num_lock_led(num_lock);
+            continue;
+        }
+
+        /* Backspace */
+        if (scancode == 0x0E)
+        {
+            terminal_backspace();
+            continue;
+        }
+
+        /* Tab */
+        if (scancode == 0x0F)
+        {
+            terminal_tab();
+            continue;
+        }
+
+        switch (scancode)
+        {
+            /* Letters */
+            case 0x1E: return (shift_pressed ^ caps_lock) ? &#x27;A&#x27; : &#x27;a&#x27;;
+            case 0x30: return (shift_pressed ^ caps_lock) ? &#x27;B&#x27; : &#x27;b&#x27;;
+            case 0x2E: return (shift_pressed ^ caps_lock) ? &#x27;C&#x27; : &#x27;c&#x27;;
+            case 0x20: return (shift_pressed ^ caps_lock) ? &#x27;D&#x27; : &#x27;d&#x27;;</code></pre></figure><div class="lab"><label><input type="checkbox" id="shift" checked> Shift</label><label><input type="checkbox" id="caps"> Caps Lock</label><output id="letter"></output></div><p>Follow the sequence 2A, 1E, 9E, AA. Shift becomes active. The A key returns uppercase A and the caller writes it. On the next call the key release is ignored and the Shift release clears the flag. The function keeps waiting. Four bytes have produced one displayed character.</p><h3>3 · Know which keys bypass the caller</h3><p>Backspace and Tab call terminal functions inside the driver, then continue waiting. Enter returns a newline to the outer loop. If you record only the bytes returned from keyboard_getchar, you will miss two kinds of screen changes. Record the cursor coordinates as well.</p><figure><figcaption>kernel/keyboard.c &nbsp; · &nbsp; L177–204</figcaption><pre><code>            /* Numpad */
+            case 0x52: return num_lock ? &#x27;0&#x27; : 0;
+            case 0x4F: return num_lock ? &#x27;1&#x27; : 0;
+            case 0x50: return num_lock ? &#x27;2&#x27; : 0;
+            case 0x51: return num_lock ? &#x27;3&#x27; : 0;
+            case 0x4B: return num_lock ? &#x27;4&#x27; : 0;
+            case 0x4C: return num_lock ? &#x27;5&#x27; : 0;
+            case 0x4D: return num_lock ? &#x27;6&#x27; : 0;
+            case 0x47: return num_lock ? &#x27;7&#x27; : 0;
+            case 0x48: return num_lock ? &#x27;8&#x27; : 0;
+            case 0x49: return num_lock ? &#x27;9&#x27; : 0;
+            case 0x53: return num_lock ? &#x27;.&#x27; : 0;
+
+            /* Numpad operators */
+            case 0x37: return &#x27;*&#x27;;
+            case 0x4A: return &#x27;-&#x27;;
+            case 0x4E: return &#x27;+&#x27;;
+
+            /* Space */
+            case 0x39:
+                return &#x27; &#x27;;
+
+            /* Enter */
+            case 0x1C:
+                return &#x27;\n&#x27;;
+
+            default:
+                break;</code></pre></figure><p>With Num Lock off, several keypad cases return zero. The C loop still calls terminal_putchar, which treats zero as an ordinary cell value and advances the column. A future event interface could represent “no text produced” separately. The current high-bit filter also discards the E0 prefix of extended sequences, losing the distinction between some navigation and keypad events.</p><h3>4 · Separate a light from a letter</h3><figure><figcaption>kernel/keyboard.c &nbsp; · &nbsp; L33–52</figcaption><pre><code>static void keyboard_set_num_lock_led(int enabled)
+{
+    while (inb(KEYBOARD_STATUS_PORT) &amp; 0x02)
+    {
+    }
+
+    outb(KEYBOARD_DATA_PORT, 0xED);
+
+    while (!(inb(KEYBOARD_STATUS_PORT) &amp; 0x01))
+    {
+    }
+
+    inb(KEYBOARD_DATA_PORT);
+
+    while (inb(KEYBOARD_STATUS_PORT) &amp; 0x02)
+    {
+    }
+
+    outb(KEYBOARD_DATA_PORT, enabled ? 0x02 : 0x00);
+}</code></pre></figure><p>The LED helper waits for the input buffer to clear, writes command 0xED, waits for a reply, reads it and sends a mask. The reply is discarded without validating its value. The second acknowledgement is not explicitly consumed here. The waits have no time limit. A nonresponding device could stall all input. A better test would supply an acknowledgement, a resend request and a timeout separately and record each outcome.</p></section><section id="tests"><div class="tag">FIELD GUIDE  /  10</div><h2>Evidence you can reproduce</h2><p>The following results come from the review snapshot. A local GCC 14.2.0 compile produced three 32-bit i386 relocatable objects. A separate native test replaced the display address with a 2,000-cell array and the port functions with a stream of supplied bytes. It preserved the terminal functions and the keyboard decoding loop. The test ran outside QEMU. It cannot establish firmware, controller, LED or interrupt behaviour.</p><pre><code>gcc -m32 -ffreestanding -Wall -Wextra -c kernel/*.c
+file *.o</code></pre><h3>Observed output from the host test</h3><pre><code>returned 41 | cell[176] = 0F41 | row 2 column 17
+returned 61 | cell[176] = 0F61 | row 2 column 17
+returned 0A | cell[176] = 0F61 | row 3 column 0
+2000 letters | row 0 column 0
+both Shifts down, left released, A key | a
+</code></pre><p>Read the first row as a hexadecimal return value followed by the screen word and the insertion point after printing. The first key writes A at index 176. Releasing Shift, pressing Backspace and pressing A again replaces it with lowercase a. Tab pads to the next stop and Enter moves to row three. The second test writes exactly one screenful and confirms the return to row zero.</p><h3>A failing case worth keeping</h3><p>The final test holds both Shift keys, releases only the left one and presses A. A person expects the right Shift to keep the letter uppercase. The observed lowercase a follows directly from the shared flag. A proposed fix is to track left and right separately, combine them with logical OR and then apply Caps Lock. Rerun both release orders before accepting that change. The website leaves the kernel untouched.</p><details><summary>Reproduce the host test with the review source</summary><p>Save this Python script as replay.py beside the src directory containing the extracted kernel project. Run in a scratch directory. It creates test.c next to the script. The mock returns ready status and supplies only the listed keys. It does not exercise Num Lock.</p><pre><code>from pathlib import Path
+k=Path(&#x27;src/kernel/keyboard.c&#x27;).read_text()
+t=Path(&#x27;src/kernel/terminal.c&#x27;).read_text()
+t=t.replace(&#x27;((volatile unsigned short*)0xB8000)&#x27;,&#x27;screen&#x27;)
+k=k[:k.index(&#x27;static inline&#x27;)]+&#x27;&#x27;&#x27;static unsigned char *feed;
+static unsigned char inb(unsigned short port){
+ if(port==0x64) return 1;
+ if(!*feed) abort();
+ return *feed++;
+}
+static void outb(unsigned short p,unsigned char b){}
+&#x27;&#x27;&#x27; +k[k.index(&#x27;static void keyboard_set&#x27;):]
+Path(&#x27;test.c&#x27;).write_text(&#x27;&#x27;&#x27;#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+static unsigned short screen[2000];
+&#x27;&#x27;&#x27;+t+k+&#x27;&#x27;&#x27;
+int main(void){
+ terminal_initialize();
+ keyboard_initialize();
+ terminal_write(&quot;Welcome to snarOS!\\nKeyboard driver initialized.\\nType something: &quot;);
+ unsigned char keys[]={0x2A,0x1E,0xAA,0x0E,0x1E,0x0F,0x1C,0};
+ feed=keys;
+ for(int i=0;i&lt;3;i++){
+  char c=keyboard_getchar(); terminal_putchar(c);
+  printf(&quot;returned %02X | cell[176] = %04X | row %d column %d\\n&quot;,c,screen[176],terminal_get_row(),terminal_get_column());
+ }
+ terminal_initialize();
+ for(int i=0;i&lt;2000;i++)terminal_putchar(&#x27;x&#x27;);
+ printf(&quot;2000 letters | row %d column %d\\n&quot;,terminal_get_row(),terminal_get_column());
+ unsigned char two[]={0x2A,0x36,0xAA,0x1E,0};
+ feed=two;
+ printf(&quot;both Shifts down, left released, A key | %c\\n&quot;,keyboard_getchar());
+}&#x27;&#x27;&#x27;)
+</code></pre><pre><code>python3 replay.py
+gcc -Isrc/kernel test.c -o test
+./test</code></pre></details><h3>Run the complete guest separately</h3><pre><code>make run</code></pre><p>Use the image built from the same checkout. Record the literal welcome lines and the first input position. Press A without Shift, with Shift, with Caps Lock and with both. Expect a, A, A and a under this decoder. Record Backspace at column zero, a Tab near the edge and the next character after a full screen. Save the actual display alongside the exact image identity.</p><h3>Pause at the handoff</h3><pre><code>qemu-system-i386 -drive format=raw,file=build/snarOS.img -S -gdb tcp:127.0.0.1:1234 -no-reboot</code></pre><p>In a second terminal, use a GDB build with i386 support. The first session pauses the virtual CPU before startup. The second reads symbols from the matching ELF file. A hardware breakpoint avoids writing an instruction into RAM that the loader is about to overwrite.</p><pre><code>gdb build/kernel.elf
+target remote 127.0.0.1:1234
+hbreak *0x7c00
+continue
+hbreak *0x1000
+continue
+info registers cs ds ss esp cr0
+x/8i 0x1000
+hbreak kernel_main
+continue</code></pre><p>At 0x1000, look for CS 0x08, DS and SS 0x10, ESP 0x90000 and bit zero of CR0 set. These are predictions from the source. Continue into the loop, type uppercase A and pause the debugger. Inspect the cell with x/1hx 0xb8160. If QEMU never reaches 0x1000, inspect the disk read and far jump before investigating C.</p><h3>Record the smallest useful proof</h3><pre><code>git rev-parse HEAD
+git status --short
+sha256sum build/snarOS.img</code></pre><p>A commit identifies tracked source, while the status output identifies local differences. The checksum identifies a particular image. Save the compiler versions, the emulator command, the input sequence, expected and observed results and any mismatch. A screenshot of a greeting cannot answer whether two simultaneous Shift keys work. A test record containing those inputs can.</p></section><section id="phase-0"><div class="tag">ROADMAP  /  SOURCE REVIEW</div><h2>00 · Engineering foundation</h2><p>A freestanding kernel cannot rely on your host operating system’s C runtime. The cross-compiler emits i686 machine code, NASM builds boot and entry assembly, the linker fixes addresses, and QEMU boots the resulting disk image.</p><a class="jump" href="#tools">Read the implementation walkthrough ↑</a><h3>Two builds from the same source</h3><p>Build in two separate clean directories. Record both toolchain targets before comparing the images. If one output differs, compare boot.bin and kernel.bin separately. A different boot sector may simply reflect a different kernel length.</p><h3>Step by step</h3><ol><li><strong>Windows / WSL Ubuntu toolchain</strong><br>Verify the mounted project directory and the Ubuntu shell separately.</li><li><strong>NASM and i686-elf cross-compiler</strong><br>Confirm the assembler supports ELF32 and the compiler reports the intended target.</li><li><strong>GNU ld / objcopy / Make</strong><br>Link first, then extract the loadable bytes. Keep the ELF for symbols.</li><li><strong>QEMU boot and smoke-test workflow</strong><br>Capture the exact guest startup text after a fresh run.</li><li><strong>Source layout and linker script</strong><br>Match the first linked instruction to the loader destination.</li><li><strong>Boot image build pipeline</strong><br>Check the boot sector and payload independently before assembling the image.</li><li><strong>Version control and clean rebuilds</strong><br>Record a clean revision and compare two independent builds.</li></ol><aside><strong>What would demonstrate success?</strong><p>Clean build produces a reproducible QEMU boot image; record exact tool versions.</p>Save both size lists, hashes and the first differing file. The host object check in this guide covers only C compilation.</aside></section><section id="phase-1"><div class="tag">ROADMAP  /  SOURCE REVIEW</div><h2>01 · BIOS boot sector</h2><p>Legacy BIOS places the boot sector at 0x7C00 in real mode. The first sector must fit in 512 bytes including the 55 aa signature; BIOS disk services load additional sectors, with strict buffer and disk geometry considerations.</p><a class="jump" href="#boot">Read the implementation walkthrough ↑</a><h3>A kernel grows by one byte</h3><p>Start with an illustrative 512-byte payload. Increasing it to 513 requires AL to change from one to two. Compare the assembled read count with the image length and the payload offset. A truncated image can leave a perfectly valid boot signature.</p><h3>Step by step</h3><ol><li><strong>0x7C00 execution and boot signature</strong><br>Check the origin and final two bytes separately.</li><li><strong>16-bit segment and stack initialization</strong><br>Set a predictable data segment, direction flag and stack before relying on firmware calls.</li><li><strong>BIOS INT 0x13 sector reads</strong><br>Compare the saved drive number and requested sector count with the disk layout.</li><li><strong>Disk error detection and diagnostics</strong><br>Record carry and the returned error status before printing diagnostics.</li><li><strong>Second-stage or kernel load address</strong><br>Compare the payload in memory with the bytes at file offset 512.</li><li><strong>Binary-size and sector-count validation</strong><br>Reject an empty kernel or a read overlapping the loader.</li><li><strong>Boot-sector binary inspection</strong><br>Disassemble the first sector as 16-bit code up to the mode switch.</li></ol><aside><strong>What would demonstrate success?</strong><p>A 512-byte boot sector loads a known payload and reports read failures.</p>Keep the sector dump and the carry flag from a controlled read failure on a disposable image.</aside></section><section id="phase-2"><div class="tag">ROADMAP  /  SOURCE REVIEW</div><h2>02 · 32-bit protected mode</h2><p>Protected mode requires a valid GDT and a far jump after setting CR0.PE. Segment descriptors, selector values, interrupts and stack placement must agree; otherwise the CPU may fault and reset before any message appears.</p><a class="jump" href="#mode">Read the implementation walkthrough ↑</a><h3>A selector is an index</h3><p>Find the code descriptor eight bytes into the table. Stop at the jump destination and check CS. Inspect data selectors after their loads, since they have not all changed at the first protected-mode instruction.</p><h3>Step by step</h3><ol><li><strong>Design code/data GDT descriptors</strong><br>Decode the two access bytes and check the flat base.</li><li><strong>Load GDTR with LGDT</strong><br>Check the limit against three eight-byte descriptors.</li><li><strong>Enable CR0 protected-mode bit</strong><br>Preserve unrelated CR0 bits while setting bit zero.</li><li><strong>Far jump to 32-bit code segment</strong><br>Confirm the jump loads selector 0x08.</li><li><strong>Initialize all segment registers</strong><br>Read all five data and stack selectors after setup.</li><li><strong>Set a known 32-bit stack</strong><br>Check the first return address below the stack top.</li><li><strong>Disable legacy interrupts before IDT</strong><br>Keep external requests disabled until the handler table is ready.</li></ol><aside><strong>What would demonstrate success?</strong><p>Protected-mode code runs with known selectors and stack values.</p>Record both register snapshots and the instruction addresses where they were taken.</aside></section><section id="phase-3"><div class="tag">ROADMAP  /  SOURCE REVIEW</div><h2>03 · Freestanding C kernel</h2><p>Freestanding C code must be linked at an address matching the bootloader’s placement. The assembly entry calls kernel_main; early VGA text writes to a memory-mapped character buffer at 0xB8000 when VGA text mode is active.</p><a class="jump" href="#entry">Read the implementation walkthrough ↑</a><h3>One prompt moves one cell</h3><p>Shorten the last prompt by one character. The next typed letter should move two bytes earlier in video memory. Check the string in the linked binary and the resulting cell in the guest to distinguish stale builds from display bugs.</p><h3>Step by step</h3><ol><li><strong>ASM entry symbol and C calling convention</strong><br>Confirm the first call resolves to kernel_main.</li><li><strong>ELF linker script and load addresses</strong><br>Compare the map with the raw loader address.</li><li><strong>Freestanding compilation flags</strong><br>Inspect each compilation line for both target flags.</li><li><strong>Kernel main and non-returning halt loop</strong><br>Distinguish the normal input loop from the fallback halt.</li><li><strong>VGA text buffer rendering</strong><br>Check the first cell and the colour byte.</li><li><strong>Kernel image generation</strong><br>Compare the flat payload with the corresponding image slice.</li><li><strong>Basic QEMU manual smoke test</strong><br>Record the exact prompt and a repeatable input sequence.</li></ol><aside><strong>What would demonstrate success?</strong><p>Kernel startup text appears in QEMU; entry-point and image sizes match.</p>Keep the ELF entry, first instructions and before-and-after cell addresses.</aside></section><section id="phase-4"><div class="tag">ROADMAP  /  SOURCE REVIEW</div><h2>04 · Terminal &amp; keyboard baseline</h2><p>Keyboard input and terminal output are different layers: a PS/2 controller yields scan codes, a driver translates key state and the terminal presents characters and cursor changes. Existing source files do not prove that keyboard input works.</p><a class="jump" href="#keyboard">Read the implementation walkthrough ↑</a><h3>Two hands on Shift</h3><p>Hold left Shift, hold right Shift, release left and press A. Compare the shared flag with the state of both physical keys. Repeat with hands reversed. An isolated one-key test would miss this error.</p><h3>Step by step</h3><ol><li><strong>Audit terminal.c / terminal.h</strong><br>Check each routine at column zero and row 24.</li><li><strong>Review keyboard.c / keyboard.h</strong><br>Trace the case table and state transitions separately.</li><li><strong>Check keyboard controller port usage</strong><br>Check status before each read and bound every wait.</li><li><strong>Translate scan codes to characters</strong><br>Compare make and break sequences against the active layout.</li><li><strong>Handle shift, caps lock and backspace</strong><br>Try both Shift keys together and Backspace at the prompt.</li><li><strong>Protect input buffers and bounds</strong><br>Define the maximum input length before adding a line editor.</li><li><strong>Test keystrokes and screen output in QEMU</strong><br>Replay the host-test keys inside the guest.</li><li><strong>Record known limitations</strong><br>Publish wraparound, missing prefix handling and the dual-Shift case.</li></ol><aside><strong>What would demonstrate success?</strong><p>Verified keyboard input and terminal output with reproducible tests; no unverified “done” labels.</p>The host test above returned lowercase a. Keep the guest replay pending until a matching QEMU recording exists.</aside></section><section id="phase-5"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>05 · Exceptions &amp; interrupt architecture</h2><p>The CPU uses the IDT to dispatch exceptions; some exception vectors push a hardware error code while others do not. Assembly stubs must preserve registers and construct a uniform trap frame for C handlers.</p><h3>A deliberate invalid instruction</h3><p>In a disposable test build, place a known invalid instruction at a labelled address. Vector 6 should lead to a diagnostic containing that address. Returning to the same instruction without correcting the condition would repeat the exception.</p><h3>Step by step</h3><ol><li><strong>Map interrupt and exception vector table</strong><br>Reserve exception vectors before assigning devices.</li><li><strong>Define packed IDT gate descriptors</strong><br>Check handler halves, selector and present flag.</li><li><strong>Implement lidt setup</strong><br>Load the table only after its entries exist.</li><li><strong>Assembly stubs for error-code variants</strong><br>Normalise the stack for vectors with and without CPU error codes.</li><li><strong>Register-saving and iret discipline</strong><br>Restore the exact saved frame before returning.</li><li><strong>C-level trap frame interface</strong><br>Match C field offsets to assembly push order.</li><li><strong>Divide-by-zero and invalid opcode probes</strong><br>Use named test sites so saved addresses can be checked.</li><li><strong>Page-fault diagnostic skeleton</strong><br>Capture the faulting linear address before another fault occurs.</li><li><strong>Fault output and panic handler</strong><br>Keep a minimal output route that works without heap allocation.</li></ol><aside><strong>What would demonstrate success?</strong><p>Deterministic CPU exceptions produce readable diagnostics without triple-faulting.</p>Keep the vector, saved instruction pointer and stable halt output. A reboot alone is inconclusive.</aside></section><section id="phase-6"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>06 · PIC, PIT &amp; IRQ keyboard</h2><p>The legacy PIC maps hardware IRQs onto interrupt vectors. The PIT generates periodic ticks, and IRQ1 can notify the keyboard handler; handlers must acknowledge the PIC and avoid long or blocking operations.</p><h3>Typing while a timer runs</h3><p>Count timer ticks before and after ten key presses. A handler should take the byte, queue it and acknowledge the interrupt. Let ordinary kernel code draw the character. If only the first key arrives, examine acknowledgement and masks.</p><h3>Step by step</h3><ol><li><strong>Remap legacy 8259 PIC vectors</strong><br>Move hardware vectors outside the CPU exception range.</li><li><strong>Mask and unmask IRQ lines</strong><br>Start masked and open one known line at a time.</li><li><strong>Send correct end-of-interrupt signals</strong><br>Acknowledge the correct controller after servicing the line.</li><li><strong>Program PIT periodic timer</strong><br>Compare the chosen divisor with the expected tick rate.</li><li><strong>Count uptime ticks</strong><br>Check monotonic counts over an observed interval.</li><li><strong>Handle IRQ1 keyboard</strong><br>Read the key byte promptly and defer rendering.</li><li><strong>Ring-buffer keyboard events</strong><br>Define what happens when the queue fills.</li><li><strong>Avoid blocking code in interrupt handlers</strong><br>Move slow LED transactions into ordinary code.</li><li><strong>Test interrupt enable / disable boundaries</strong><br>Test input both before and after enabling delivery.</li></ol><aside><strong>What would demonstrate success?</strong><p>Timer ticks and asynchronous keyboard input work without spurious resets.</p>Publish the tick range, key event count and dropped-event counter together.</aside></section><section id="phase-7"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>07 · Physical memory discovery</h2><p>Physical memory contains usable areas and reserved holes. BIOS E820 discovery must occur in real mode before discarding firmware access; a frame allocator must never return kernel, MMIO or firmware-reserved pages.</p><h3>A hole in otherwise usable RAM</h3><p>Imagine a usable range ending halfway through a 4 KiB frame. Round its end down so the partial frame stays unavailable. Subtract the kernel, stack and allocator metadata before marking the rest free. A map that includes the loader as usable still needs these exclusions.</p><h3>Step by step</h3><ol><li><strong>Collect firmware memory map (E820)</strong><br>Read firmware ranges while BIOS services remain available.</li><li><strong>Pass map from real-mode boot stage</strong><br>Preserve the count and entry widths across the mode switch.</li><li><strong>Reserve kernel and boot structures</strong><br>Exclude the stack, image and map itself.</li><li><strong>Identify RAM vs reserved holes</strong><br>Give reserved overlaps priority over usable ranges.</li><li><strong>Design page-frame bookkeeping</strong><br>Use one explicit state per fixed-size frame.</li><li><strong>Build physical frame allocator</strong><br>Return aligned frames with unique ownership.</li><li><strong>Frame allocation/free invariants</strong><br>Reject a second release of the same page.</li><li><strong>Memory-map diagnostics</strong><br>Print start and exclusive end to avoid boundary ambiguity.</li><li><strong>Stress test frame allocation</strong><br>Exhaust the pool and recover all released frames.</li></ol><aside><strong>What would demonstrate success?</strong><p>Physical frames are allocated only from verified usable memory ranges.</p>Compare every allocated frame interval with the reserved list and check for duplicate live addresses.</aside></section><section id="phase-8"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>08 · Paging &amp; virtual memory</h2><p>32-bit paging translates virtual addresses using page directory and tables. Mappings need deliberate user/supervisor and write protections, safe CR3/CR0 updates and controlled TLB invalidations.</p><h3>Two addresses for one page</h3><p>Map two virtual pages to a single test frame. Write through the first and read through the second. Remove only the first mapping and invalidate its cached translation. A read through that address should now fault while the second remains usable.</p><h3>Step by step</h3><ol><li><strong>Understand PDE/PTE bitfields</strong><br>Separate address bits from access flags.</li><li><strong>Allocate page directory and tables</strong><br>Keep each table aligned and reserve its frame.</li><li><strong>Identity-map boot transition areas</strong><br>Cover the current instruction, stack and display during the switch.</li><li><strong>Enable CR0.PG safely</strong><br>Load the directory before enabling translation.</li><li><strong>Kernel virtual-memory layout</strong><br>Separate user, kernel and guard regions.</li><li><strong>Map / unmap / translate APIs</strong><br>Define errors for duplicate mappings.</li><li><strong>Handle page faults</strong><br>Decode presence, write and privilege bits.</li><li><strong>Flush TLB correctly</strong><br>Invalidate an address after changing its translation.</li><li><strong>Validate guard pages and mapping permissions</strong><br>Attempt access immediately on both sides of a boundary.</li></ol><aside><strong>What would demonstrate success?</strong><p>Paged kernel boots and catches deliberate invalid accesses predictably.</p>Save the two translations, fault address, error code and surviving read.</aside></section><section id="phase-9"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>09 · Kernel memory allocators</h2><p>Dynamic kernel objects require allocation beyond stack/static storage. An allocator must preserve alignment, detect invalid frees and document behavior when memory is exhausted.</p><h3>Freeing the middle block</h3><p>Allocate three small blocks and fill the outer two with distinct patterns. Free the middle one and request a smaller aligned block. Check both outer patterns after the new write. Reuse of the exact middle address depends on the allocation policy.</p><h3>Step by step</h3><ol><li><strong>Early bump allocator</strong><br>Advance a cursor only inside a reserved range.</li><li><strong>Page-granular virtual allocator</strong><br>Map new pages as the heap grows.</li><li><strong>Heap block metadata</strong><br>Keep size and allocation state outside caller data.</li><li><strong>kmalloc / kfree interface</strong><br>Specify zero-size and null-free behaviour.</li><li><strong>Alignment-aware allocations</strong><br>Round up without overflowing the size calculation.</li><li><strong>Double-free and corruption checks</strong><br>Check ownership before modifying free lists.</li><li><strong>Allocation tracing / counters</strong><br>Count live bytes separately from reserved pages.</li><li><strong>Fragmentation and OOM policy</strong><br>Specify how callers learn of exhaustion.</li><li><strong>Stress tests under QEMU</strong><br>Repeat mixed-size requests using a recorded seed.</li></ol><aside><strong>What would demonstrate success?</strong><p>Allocator passes corruption, exhaustion and reuse tests.</p>Report alignment, live bytes and neighbour integrity before and after releasing every block.</aside></section><section id="phase-10"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>10 · CPU architecture &amp; SMP foundations</h2><p>CPU features and execution state determine which instructions and task switching strategies are valid. TSS, CPUID, FPU state and atomic instructions need precise lifetime and privilege rules.</p><h3>State belongs to a CPU</h3><p>Give two test contexts different floating-point values. Switch between them repeatedly using a defined save policy. A context that resumes with the other value identifies missing state even when its integer counters look correct.</p><h3>Step by step</h3><ol><li><strong>CPUID feature detection</strong><br>Check feature bits before using optional instructions.</li><li><strong>TSS and kernel stack transition</strong><br>Supply a valid privileged stack for transitions.</li><li><strong>CPU control-register helpers</strong><br>Keep register reads and writes in a small architecture layer.</li><li><strong>FPU/SSE save-state strategy</strong><br>Define which context owns saved arithmetic registers.</li><li><strong>Local APIC discovery groundwork</strong><br>Identify the controller before enabling it.</li><li><strong>Per-CPU data layout</strong><br>Give each processor an independent stack and local state.</li><li><strong>Memory ordering and atomic operations</strong><br>Document which write publishes an object to another CPU.</li><li><strong>Spinlocks and critical sections</strong><br>Avoid an interrupt waiting on a lock its caller holds.</li><li><strong>Single-core correctness baseline</strong><br>Pass the same state tests with one CPU first.</li></ol><aside><strong>What would demonstrate success?</strong><p>CPU capabilities are detected and critical low-level state is validated.</p>Keep the detected CPU capabilities, chosen state format and values after each switch.</aside></section><section id="phase-11"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>11 · Threads &amp; preemptive scheduler</h2><p>A scheduler stores each thread’s execution context and chooses the next runnable thread; preemption occurs when a timer interrupt returns to a different stack and saved register set.</p><h3>A sleeping thread leaves the queue</h3><p>Let thread A sleep for three ticks while B increments a counter. A should disappear from the runnable queue and return only when eligible. Its stack-local value should survive the switch. A busy loop can produce similar screen output without ever sleeping.</p><h3>Step by step</h3><ol><li><strong>Thread control block design</strong><br>Store runnable state and saved stack position together.</li><li><strong>Kernel stack per thread</strong><br>Separate stacks so local variables survive switches.</li><li><strong>Saved register context layout</strong><br>Document the register order on the saved stack.</li><li><strong>Round-robin ready queue</strong><br>Place a runnable thread in the queue exactly once.</li><li><strong>Context switch assembly</strong><br>Resume through a known first-run frame.</li><li><strong>Sleep/wakeup primitives</strong><br>Change queue membership atomically with sleep state.</li><li><strong>Timer-driven preemption</strong><br>Test with a thread that never yields voluntarily.</li><li><strong>Synchronization primitives</strong><br>Protect shared queues under a declared lock order.</li><li><strong>Scheduling trace diagnostics</strong><br>Record the reason for each switch alongside its tick.</li></ol><aside><strong>What would demonstrate success?</strong><p>Multiple kernel threads switch correctly under stress.</p>Log tick, selected thread, queue state and wake time for each transition.</aside></section><section id="phase-12"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>12 · Ring 3 &amp; system calls</h2><p>Ring 3 code must not access kernel memory or execute privileged operations. A syscall ABI and validated copy-from-user boundary are prerequisites for a safe user program environment.</p><h3>A string crosses a page boundary</h3><p>A user program requests a four-byte write starting two bytes before the end of its mapped page. The next page is absent. Checking just the first pointer misses half the request. Define whether the API rejects it or reports a partial write.</p><h3>Step by step</h3><ol><li><strong>User/kernel privilege boundaries</strong><br>Mark kernel pages supervisor-only.</li><li><strong>Ring-3 GDT selectors and TSS</strong><br>Set the intended user privilege and return stack.</li><li><strong>User stack and address space</strong><br>Leave an unmapped guard beside the stack.</li><li><strong>ELF32 executable loader basics</strong><br>Validate file bounds before copying program segments.</li><li><strong>System-call ABI choice</strong><br>Assign registers for operation, arguments and return value.</li><li><strong>syscall or int instruction dispatch</strong><br>Choose an entry mechanism supported by this target.</li><li><strong>Pointer validation at trust boundary</strong><br>Check every covered page and range overflow.</li><li><strong>Trap return to userspace</strong><br>Restore only permitted user state.</li><li><strong>Minimal write / exit syscalls</strong><br>Test a valid string and a controlled exit first.</li></ol><aside><strong>What would demonstrate success?</strong><p>Unprivileged user program prints a message and exits without bypassing kernel isolation.</p>Record the syscall result, the bytes actually emitted and a successful subsequent user operation.</aside></section><section id="phase-13"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>13 · Processes &amp; IPC</h2><p>Processes own address spaces, handles and identifiers. Their creation, exit, waiting and messaging are state transitions that must release resources in all error paths.</p><h3>A pipe reaches end of file</h3><p>A parent reads a pipe while a child writes one word and exits. The parent must close its own unused write end. Otherwise a reference can keep the pipe alive even after the child disappears.</p><h3>Step by step</h3><ol><li><strong>Process table and identifiers</strong><br>Avoid recycling a live identifier.</li><li><strong>Address-space creation/destruction</strong><br>Free private pages when their owner exits.</li><li><strong>Spawn, wait and exit semantics</strong><br>Retain exit status until collected.</li><li><strong>User-memory copy primitives</strong><br>Handle an inaccessible page midway through a copy.</li><li><strong>Pipes and message queues</strong><br>Define empty reads and full writes.</li><li><strong>Signals / events design</strong><br>Separate notification delivery from ordinary payload data.</li><li><strong>Blocking and waking semantics</strong><br>Wake waiters when a peer closes.</li><li><strong>Resource ownership on termination</strong><br>Release handles even after early failure.</li><li><strong>Deadlock and lifecycle tests</strong><br>Repeat short-lived child creation while counting resources.</li></ol><aside><strong>What would demonstrate success?</strong><p>Two isolated processes communicate and clean up resources reliably.</p>Show the word, final end-of-file result, child exit status and handle count after cleanup.</aside></section><section id="phase-14"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>14 · Driver framework &amp; hardware I/O</h2><p>Drivers should implement structured interfaces rather than embedding raw I/O everywhere. Port I/O, MMIO, PCI enumeration, DMA restrictions and interrupt ownership must be explicit.</p><h3>A device is missing</h3><p>Start the virtual machine with and without a chosen adapter. Enumeration should list only present devices. A failed bind should release any reserved resources so another driver can initialise normally.</p><h3>Step by step</h3><ol><li><strong>Port I/O and MMIO abstractions</strong><br>Keep device addresses distinct from ordinary RAM.</li><li><strong>PCI configuration enumeration</strong><br>Record bus, device and function numbers.</li><li><strong>Device model and lifecycle</strong><br>Undo partial setup when binding fails.</li><li><strong>IRQ registration ownership</strong><br>Associate each handler with its owning device.</li><li><strong>Character-device interfaces</strong><br>Separate byte-stream operations from disk requests.</li><li><strong>DMA memory constraints</strong><br>Keep transfer buffers valid until completion.</li><li><strong>Driver error reporting</strong><br>Return a timeout instead of waiting forever.</li><li><strong>Legacy PS/2 keyboard hardening</strong><br>Separate controller responses from key events.</li><li><strong>Serial COM1 diagnostics</strong><br>Capture output independently of the VGA console.</li></ol><aside><strong>What would demonstrate success?</strong><p>Devices enumerate with clear ownership and diagnostic paths.</p>Compare the two device inventories and list ownership of each claimed interrupt.</aside></section><section id="phase-15"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>15 · Block storage &amp; caching</h2><p>A storage stack spans controller discovery, block I/O, partition boundaries, caching, and filesystem parsing. Reads must validate lengths and offsets, while writes must protect against corruption and incomplete operations.</p><h3>The final legal block</h3><p>On a disposable disk with 100 blocks numbered from zero, block 99 is valid. A request starting there for two blocks crosses the boundary. Check the length before handing the request to the device. Reopen the image to exclude cache-only success.</p><h3>Step by step</h3><ol><li><strong>Select initial ATA PIO / virtio-blk path</strong><br>Pick one adapter and document its sector size.</li><li><strong>Identify virtual disks and sectors</strong><br>Read capacity before accepting requests.</li><li><strong>Read/write request interface</strong><br>Specify units and completion status.</li><li><strong>Bounds and timeout handling</strong><br>Check length against remaining capacity.</li><li><strong>Partition-table parsing (MBR/GPT)</strong><br>Reject partitions extending past the device.</li><li><strong>Block cache and invalidation</strong><br>Invalidate stale entries after direct changes.</li><li><strong>Write ordering basics</strong><br>Define when a write becomes durable.</li><li><strong>Fault injection with disk errors</strong><br>Use a disposable backend that can return an error.</li><li><strong>Block I/O integration tests</strong><br>Read back patterns after reopening the disk.</li></ol><aside><strong>What would demonstrate success?</strong><p>Kernel safely reads and writes a test disk with error detection.</p>Save the last valid block, the out-of-range result and the reopened data.</aside></section><section id="phase-16"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>16 · VFS &amp; first filesystem</h2><p>A VFS separates path resolution and descriptors from on-disk formats. The same open/read/write API should work on different filesystem backends with consistent errors.</p><h3>Two paths reach the same file</h3><p>Resolve /docs/./guide and /docs/guide through the same mounted tree. Open each separately and read different lengths. Their file contents should agree while independent open handles keep separate offsets.</p><h3>Step by step</h3><ol><li><strong>VFS node/inode abstraction</strong><br>Separate file identity from the name used to reach it.</li><li><strong>Directory walk and path normalization</strong><br>Resolve each path component under its parent.</li><li><strong>File descriptor table</strong><br>Track offsets per open file description.</li><li><strong>Open/read/write/close operations</strong><br>Define partial transfers and end-of-file behaviour.</li><li><strong>Read-only initramfs or tarfs</strong><br>Start with known files in a memory image.</li><li><strong>Mount table and mount points</strong><br>Route lookup through the correct mount.</li><li><strong>FAT32 or ext2 driver choice</strong><br>Implement one format before generalising.</li><li><strong>File metadata and permissions</strong><br>Check access during traversal and opening.</li><li><strong>Corruption and bounds tests</strong><br>Reject lengths outside the backing image.</li></ol><aside><strong>What would demonstrate success?</strong><p>Shell can list and read files from a mounted filesystem.</p>Record resolved nodes, offsets, returned bytes and the result of an attempted write on a read-only mount.</aside></section><section id="phase-17"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>17 · Userspace runtime &amp; shell</h2><p>The C runtime, standard streams, process launching and a minimal shell turn a kernel into an interactive OS. Tokenization and argument passing should remain bounded and testable.</p><h3>A shell keeps working after an error</h3><p>Run a known program, a missing command and another known program. The shell must parse arguments, wait for a child and regain control on error. An echoed command with no exit status is still only terminal input.</p><h3>Step by step</h3><ol><li><strong>Minimal C runtime / libc subset</strong><br>Prepare arguments before entering user main.</li><li><strong>User-space ELF linking</strong><br>Keep user entry addresses inside user mappings.</li><li><strong>stdin / stdout / stderr abstractions</strong><br>Connect the three conventional streams to handles.</li><li><strong>Terminal line discipline</strong><br>Keep editable input separate from the prompt.</li><li><strong>Shell tokenization and parser</strong><br>Preserve spaces inside quoted arguments.</li><li><strong>Built-in cd / ls / cat / help</strong><br>Distinguish a built-in directory change from a child process.</li><li><strong>Process launch and exit codes</strong><br>Return the child status to the waiting shell.</li><li><strong>Environment variables and PATH</strong><br>Specify search order for executable names.</li><li><strong>Script / pipeline stretch goals</strong><br>Close unused pipe ends to allow end of file.</li></ol><aside><strong>What would demonstrate success?</strong><p>Boot into an interactive userspace shell capable of launching programs.</p>Capture the argument list, child status and the prompt returning after each attempt.</aside></section><section id="phase-18"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>18 · Networking foundations</h2><p>Networking builds from NIC queues to Ethernet, ARP, IP and transport. Checksums, fragmentation rules, retransmission and untrusted packet length checks matter more than a glossy connection demo.</p><h3>A packet comes back</h3><p>Use an isolated virtual network with two known addresses. Observe neighbour discovery before the first echo request. Repeat while the cache entry is valid and compare the traffic. An echo reply exercises a smaller path than a reliable stream.</p><h3>Step by step</h3><ol><li><strong>Select virtio-net or e1000 driver</strong><br>Bind one supported virtual network adapter.</li><li><strong>Ethernet frame transmit / receive</strong><br>Check frame length before reading headers.</li><li><strong>ARP cache and neighbor lookup</strong><br>Expire cached address mappings.</li><li><strong>IPv4 packet validation and routing</strong><br>Validate the declared length and destination.</li><li><strong>ICMP echo request/reply</strong><br>Match the reply identifier to its request.</li><li><strong>UDP sockets</strong><br>Preserve message boundaries between sends.</li><li><strong>TCP state machine and retransmit</strong><br>Track acknowledgements and retransmit missing data.</li><li><strong>DHCP client and DNS resolver</strong><br>Separate address configuration from name lookup.</li><li><strong>Packet capture and network tests</strong><br>Compare guest counters with a capture on the test network.</li></ol><aside><strong>What would demonstrate success?</strong><p>Kernel/user process reaches a test host with ICMP, UDP and eventually TCP.</p>Pair packet timestamps with guest logs and keep separate results for ICMP, UDP and TCP.</aside></section><section id="phase-19"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>19 · Hardening &amp; security boundaries</h2><p>Kernel security starts with trust boundaries, input validation and enforceable memory permissions. A stated design goal is not a measured security property.</p><h3>Two users request the same file</h3><p>Create a test file belonging to one account. Read it as the owner, then as another account without permission. Test access through an alternate path to the same object. The policy must follow the resource even when the spelling changes.</p><h3>Step by step</h3><ol><li><strong>Kernel/user memory isolation review</strong><br>Check supervisor permissions in each new address space.</li><li><strong>Defensive input and length checks</strong><br>Reject lengths beyond the actual buffer.</li><li><strong>Least-privilege process model</strong><br>Grant only the handles an operation needs.</li><li><strong>Executable memory and W^X strategy</strong><br>Document which targets can enforce execute protection.</li><li><strong>Address-space randomization roadmap</strong><br>List regions that must remain fixed.</li><li><strong>Syscall fuzzing</strong><br>Exercise malformed requests in the isolated guest test suite.</li><li><strong>Filesystem permission enforcement</strong><br>Apply the same decision through alternative paths.</li><li><strong>Secure boot threat model (future)</strong><br>List what must be trusted before kernel entry.</li><li><strong>Security issue reporting process</strong><br>Provide a private reporting route and triage owner.</li></ol><aside><strong>What would demonstrate success?</strong><p>Isolation tests and basic fuzzing pass; known threat-model gaps are documented.</p>Record identities, permissions and decisions. Document any hardware assumptions behind memory protections.</aside></section><section id="phase-20"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>20 · Testing, CI &amp; observability</h2><p>A reproducible pipeline should compile, boot in headless QEMU, check serial output and fail on regressions. CI results and artifacts make engineering claims independently inspectable.</p><h3>A broken build that CI notices</h3><p>Give a test image a deliberately different final startup marker. A test that only watches for emulator launch will pass incorrectly. Require the correct marker before a deadline and retain partial output on timeout.</p><h3>Step by step</h3><ol><li><strong>QEMU headless test runner</strong><br>Stop the guest on success or deadline.</li><li><strong>Serial structured logs</strong><br>Emit a stable marker for each startup stage.</li><li><strong>Assertions and panic snapshots</strong><br>Capture the last reliable register state.</li><li><strong>Unit tests for portable modules</strong><br>Run pure decoding logic with supplied bytes.</li><li><strong>Boot smoke-test automation</strong><br>Fail when the expected milestone is absent.</li><li><strong>GitHub Actions CI</strong><br>Associate every result with its source revision.</li><li><strong>Cross-compiler reproducibility</strong><br>Pin tool versions and record build flags.</li><li><strong>Coverage strategy and fuzz harness</strong><br>Retain inputs that reproduce failures.</li><li><strong>Benchmark and regression dashboards</strong><br>Compare runs with the same VM configuration.</li><li><strong>Release artifacts and checksums</strong><br>Link the tested image to its digest.</li></ol><aside><strong>What would demonstrate success?</strong><p>Every change runs a repeatable build, boot smoke test and relevant unit suite.</p>Publish one expected failure and one passing run with matching revisions and elapsed time.</aside></section><section id="phase-21"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>21 · SMP, performance &amp; scaling</h2><p>SMP adds CPU startup, per-core queues and cross-core synchronization. TLB shootdowns, lock ordering and inter-processor interrupts introduce new correctness constraints.</p><h3>Two processors increment one counter</h3><p>Give each CPU 10,000 increments. The expected total is 20,000. Check that each processor actually ran its share. A correct total from a single busy CPU would fail to demonstrate parallel execution.</p><h3>Step by step</h3><ol><li><strong>ACPI table parsing</strong><br>Check table bounds before consuming processor records.</li><li><strong>Local APIC / IOAPIC support</strong><br>Route a test interrupt to a chosen core.</li><li><strong>AP startup and rendezvous</strong><br>Wait for each secondary CPU to announce readiness.</li><li><strong>Per-core scheduling queues</strong><br>Keep a runnable thread on only one queue.</li><li><strong>Inter-processor interrupts</strong><br>Send a request and measure acknowledgement.</li><li><strong>TLB shootdowns</strong><br>Wait for remote invalidation before reusing a frame.</li><li><strong>Fine-grained locking</strong><br>Define the order of nested locks.</li><li><strong>Lock contention profiling</strong><br>Separate waiting time from work time.</li><li><strong>NUMA-awareness research</strong><br>Measure memory locality before changing placement policy.</li></ol><aside><strong>What would demonstrate success?</strong><p>At least two virtual CPUs run concurrent workloads with tested synchronization.</p>Record per-core counts and repeat under several scheduling orders. A single passing run cannot exclude races.</aside></section><section id="phase-22"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>22 · Modern boot &amp; architecture</h2><p>UEFI boot and x86-64 long mode are separate architecture migrations, not automatic upgrades. Page-table topology, calling convention, pointer width and platform discovery must be revalidated.</p><h3>Two boot paths meet</h3><p>Define a small handoff record containing usable memory ranges and display information. Let each firmware path construct that record. Compare how the kernel interprets it, especially addresses above 4 GiB that a 32-bit field would truncate.</p><h3>Step by step</h3><ol><li><strong>x86_64 long-mode transition plan</strong><br>Check long-mode support and prepare the necessary mappings.</li><li><strong>UEFI loader alternative</strong><br>Obtain a final firmware map before leaving boot services.</li><li><strong>ELF64 and ABI migration</strong><br>Review pointer widths and call alignment.</li><li><strong>64-bit virtual-memory layout</strong><br>Reserve canonical regions for user and kernel code.</li><li><strong>UEFI memory-map lifecycle</strong><br>Retry the handoff if the map key changes.</li><li><strong>ACPI platform discovery</strong><br>Keep required firmware tables accessible.</li><li><strong>Modern APIC and timer support</strong><br>Compare timekeeping across boot paths.</li><li><strong>Architecture portability layer</strong><br>Move platform-specific operations behind interfaces.</li><li><strong>Backward compatibility policy</strong><br>State which old images remain supported.</li></ol><aside><strong>What would demonstrate success?</strong><p>A documented and tested experimental 64-bit/UEFI boot path exists.</p>Store separate boot logs and decoded handoff fields for each architecture.</aside></section><section id="phase-23"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>23 · Graphics, input &amp; desktop</h2><p>A GUI requires a framebuffer, input event routing, pixel buffers, clipping and eventual window management. A simulated website GUI is not evidence of an actual OS desktop.</p><h3>A covered window becomes visible</h3><p>Place a small window over a larger one, move it and check the newly exposed area. The compositor must recover the old pixels and route the next key to the focused window. A static screenshot tests neither behaviour.</p><h3>Step by step</h3><ol><li><strong>Framebuffer support</strong><br>Respect the byte stride reported by the display.</li><li><strong>Pixel compositing and clipping</strong><br>Clip each rectangle to the visible area.</li><li><strong>Mouse and keyboard event queue</strong><br>Keep event order when input arrives rapidly.</li><li><strong>Window manager architecture</strong><br>Track focus separately from stacking order.</li><li><strong>2D rendering primitives</strong><br>Test a line crossing a screen edge.</li><li><strong>Font rasterization and text shaping</strong><br>Measure glyph advances before positioning text.</li><li><strong>Graphics device driver strategy</strong><br>Keep a software rendering fallback.</li><li><strong>Compositor and desktop shell</strong><br>Redraw only regions affected by a move.</li><li><strong>Accessibility and input testing</strong><br>Verify navigation with the keyboard alone.</li></ol><aside><strong>What would demonstrate success?</strong><p>A basic GUI renders windows and accepts keyboard/mouse input.</p>Record the frame before movement, the exposed region and the recipient of the key.</aside></section><section id="phase-24"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>24 · Packaging, updates &amp; ecosystem</h2><p>Package installs, partitioning, signed updates and recovery involve irreversible state changes. Every write path needs a disposable-disk test and an explicit rollback policy.</p><h3>An interrupted update</h3><p>Use a disposable virtual disk and stage a second package version. Interrupt the update before activation. After restart the system should identify one coherent version. Repeat after activation and exercise rollback.</p><h3>Step by step</h3><ol><li><strong>Package format and dependency model</strong><br>Specify contents, versions and dependencies.</li><li><strong>Signed package repository design</strong><br>Validate package provenance before installation.</li><li><strong>Installer and disk partition workflow</strong><br>Preview every target on a disposable image.</li><li><strong>Recovery environment and rollback</strong><br>Keep a known bootable state available.</li><li><strong>Stable driver / syscall interface policy</strong><br>Version interfaces before applications depend on them.</li><li><strong>Application build SDK</strong><br>Build a small sample with the distributed tools.</li><li><strong>Developer documentation</strong><br>Document a complete install and removal.</li><li><strong>Compatibility and hardware matrix</strong><br>Record exact tested device combinations.</li><li><strong>Distribution and legal compliance</strong><br>Track redistribution terms for each bundled component.</li></ol><aside><strong>What would demonstrate success?</strong><p>A documented install/update/recovery lifecycle is tested on disposable virtual disks.</p>Save package manifests, selected versions and a successful restart after recovery.</aside></section><section id="phase-25"><div class="tag">ROADMAP  /  PLANNED DESIGN</div><h2>25 · Release engineering &amp; governance</h2><p>A release must match its published source, document licensing, known bugs and exact boot instructions. Status should remain experimental until tests support stronger claims.</p><h3>A stranger reproduces the release</h3><p>Give a clean environment only the published source tag, build instructions and tool versions. Rebuild the image and run the documented boot test. If binary identity is promised, investigate every differing byte before making that claim.</p><h3>Step by step</h3><ol><li><strong>Versioning and changelog policy</strong><br>Tie a version to one immutable source revision.</li><li><strong>Public roadmap and milestone evidence</strong><br>Link milestones to the tests that demonstrate them.</li><li><strong>Licensing and third-party attributions</strong><br>Inventory included components and their notices.</li><li><strong>Security disclosure policy</strong><br>Explain where sensitive reports should go.</li><li><strong>Contribution and code review guide</strong><br>Require a reproducer and expected result for fixes.</li><li><strong>Automated artifact signing roadmap</strong><br>Define who approves and signs release artifacts.</li><li><strong>Release candidate / regression matrix</strong><br>Repeat the same checks on every supported image.</li><li><strong>Performance baseline report</strong><br>Publish workload and machine settings with timings.</li><li><strong>Known issues and limitations</strong><br>List failures alongside working features.</li><li><strong>Reproducible download instructions</strong><br>Test the instructions from a clean directory.</li></ol><aside><strong>What would demonstrate success?</strong><p>Public alpha release includes source, boot image, tests, changelog and honest limitations.</p>Include the build transcript, image identifier, test matrix, limitations and exact revision in the release record.</aside></section><a class="jump" href="#purpose">Back to the beginning ↑</a><details><summary>Source excerpt licence</summary><pre style="white-space:pre-wrap">MIT License
+
+Copyright (c) 2026 Narsimha Rao Sargam
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></article></main>
+</div><script src="data.js"></script>
+<script src="phase-details.js"></script>
+<script src="app.js"></script>
+<script src="handbook.js"></script>
+</body></html>
