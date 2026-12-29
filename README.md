@@ -1,3 +1,9 @@
+# snarOS
+
+An independent operating system engineering project developed from scratch.
+
+🌐 **Official Website:** [https://snaros.com/](https://snaros.com/)
+
 # snarOS website and engineering handbook
 
 Extract the entire archive to one folder. Open index.html in a browser. Keep the files together. No build step, server or package installation is required.
