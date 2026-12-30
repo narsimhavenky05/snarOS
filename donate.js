@@ -3,6 +3,9 @@
   // Configure ONLY verified hosted checkout URLs. Each fixed amount requires
   // its matching provider-generated payment link. A custom checkout must let
   // the contributor enter the amount on the provider's page.
+  // Add only exact verified payment-provider origins after recipient verification.
+  // An empty allowlist intentionally keeps all checkout navigation disabled.
+  const ALLOWED_CHECKOUT_ORIGINS = Object.freeze([]);
   const CHECKOUT = Object.freeze({
     '100': '',
     '250': '',
@@ -22,12 +25,13 @@
   function checkoutUrl(key) {
     try {
       const url = new URL(CHECKOUT[key]);
-      if (url.protocol === 'https:' && !url.username && !url.password) return url.href;
+      if (url.protocol === 'https:' && !url.username && !url.password && ALLOWED_CHECKOUT_ORIGINS.includes(url.origin)) return url.href;
     } catch {}
     return null;
   }
   function selection() {
-    const key = form.querySelector('input[name="preset"]:checked').value;
+    const key = form.querySelector('input[name="preset"]:checked')?.value;
+    if (!Object.hasOwn(CHECKOUT, key)) return {key:null,value:0,valid:false};
     const raw = key === 'custom' ? amount.value : key;
     const value = Number(raw);
     // Reject fractional or exponential input before number rounding can hide it.
@@ -47,8 +51,12 @@
     error.textContent = invalidInput ? 'Enter a positive whole-rupee amount within the supported range.' : '';
     $('amountText').textContent = valid ? format.format(value) : '—';
     const link = checkoutUrl(key);
-    button.disabled = !valid || !link;
-    if (!link) {
+    const embedded = window.self !== window.top;
+    button.disabled = embedded || !valid || !link;
+    if (embedded) {
+      button.textContent = 'Open snarOS directly';
+      status.textContent = 'For your protection, checkout is unavailable inside an embedded frame. Open the official snarOS website directly.';
+    } else if (!link) {
       const enabled = Object.keys(CHECKOUT).some(checkoutUrl);
       button.textContent = enabled ? 'Amount unavailable' : 'Payments not enabled';
       status.textContent = enabled ? 'This amount does not have a configured payment link. Select a different amount.' : 'Donations are not open yet. No payment is collected.';
@@ -66,7 +74,7 @@
     event.preventDefault();
     const {key, valid} = selection();
     const link = checkoutUrl(key);
-    if (valid && link) window.location.assign(link);
+    if (window.self === window.top && valid && link) window.location.assign(link);
   });
   if (Object.keys(CHECKOUT).some(checkoutUrl)) {
     $('paymentFaq').textContent = 'Available checkout options open a hosted payment provider. Always review the amount and recipient before paying. snarOS does not ask for your card or banking credentials on this page.';

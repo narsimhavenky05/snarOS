@@ -16,7 +16,7 @@ Extract the entire archive to one folder. Open index.html in a browser. Keep the
 - data.js defines the source-pinned current phase snapshot, evidence links, journal, architecture, and future tracks. Update it only after checking the actual kernel source revision and CI result.
 - phase-details.js is retained as an unused historical archive of the original 26-chapter curriculum; it is no longer loaded into the current roadmap.
 - app.js runs the roadmap, phase dialogs, theme, mobile navigation, export and kernel lab.
-- handbook.js manages chapter routing, search, reading progress and calculators. Keep data.js, app.js and handbook.js in that order.
+- handbook.js manages chapter routing, search, reading progress and calculators. Keep data.js, app.js and handbook.js in that order. Dynamic content uses DOM nodes and textContent, not raw HTML insertion.
 - favicon.svg supplies the browser icon.
 - robots.txt and sitemap.xml use https://snaros.com/ from the original project. Change both before deploying to a different domain.
 
@@ -32,4 +32,8 @@ The homepage console is illustrative. The Phase 45 snapshot records 17 historica
 
 `donate.html` is a standalone support page using the shared site theme. `donate.css` styles the page; `donate.js` handles amount selection, payment availability, theme and mobile navigation. The Donate link appears in the shared homepage/handbook navigation and the sitemap includes the donation URL.
 
-Payment collection is intentionally disabled until the verified hosted checkout URLs are entered in the `CHECKOUT` mapping in donate.js. Each fixed denomination needs its own matching provider-generated HTTPS payment link. The custom link must support a customer-entered amount at checkout. Test the recipient, amount, success/failure behavior and applicable compliance requirements before enabling any link. Never commit bank credentials, private API keys or webhook secrets. This static website does not verify payment completion, issue tax receipts or maintain donation totals. Do not claim a donation succeeded unless verified through the payment provider.
+Payment collection is intentionally disabled until the verified hosted checkout URLs are entered in the `CHECKOUT` mapping in donate.js and their exact verified HTTPS origins are added to `ALLOWED_CHECKOUT_ORIGINS`. Never allow arbitrary domains or use a URL supplied by a visitor. Embedded frames cannot initiate checkout. Each fixed denomination needs its own matching provider-generated HTTPS payment link. The custom link must support a customer-entered amount at checkout. Test the recipient, amount, success/failure behavior and applicable compliance requirements before enabling any link. Never commit bank credentials, private API keys or webhook secrets. This static website does not verify payment completion, issue tax receipts or maintain donation totals. Do not claim a donation succeeded unless verified through the payment provider.
+
+## Website security
+
+Both HTML pages use a restrictive meta Content Security Policy, no-referrer policy, no inline executable scripts/styles or external runtime dependencies. The JSON-LD block is covered by its exact CSP hash; update that hash if editing the block. Dynamic source links are restricted to the official kernel repository. Run `python3 scripts/website-security-check.py` and `node --check app.js` (also `donate.js`, `handbook.js`, and `data.js`) before publishing. The GitHub Pages platform controls HTTP response headers and TLS. See SECURITY.md for the scope and remaining account-level controls.

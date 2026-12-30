@@ -4,7 +4,7 @@ function menu(on){if(on){$('mobileNav').hidden=true;$('menuBtn').setAttribute('a
 $('menu').onclick=()=>menu(!nav.classList.contains('open'));links.forEach(a=>a.onclick=()=>menu(false));
 document.onkeydown=e=>{if(e.key==='Escape'){menu(false);$('mobileNav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')}};
 const archive=$('legacyNav');const sectionFor=a=>$(a.hash.slice(1));const corpus=links.map(a=>((sectionFor(a)?.textContent||'')+' '+a.textContent+' '+a.hash.replaceAll('-',' ')).toLowerCase());
-function search(){const q=$('find').value.trim().toLowerCase();let n=0;links.forEach((a,i)=>{a.hidden=!corpus[i].includes(q);if(!a.hidden)n++});if(q&&[...archive.querySelectorAll('a')].some(a=>!a.hidden))archive.open=true;$('count').textContent=n+' of '+links.length+' chapters'}
+function search(){const q=$('find').value.trim().slice(0,200).toLowerCase();let n=0;links.forEach((a,i)=>{a.hidden=!corpus[i].includes(q);if(!a.hidden)n++});if(q&&[...archive.querySelectorAll('a')].some(a=>!a.hidden))archive.open=true;$('count').textContent=n+' of '+links.length+' chapters'}
 $('find').oninput=search;search();
 function track(){if($("handbook").hidden)return;let j=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<125)j=i});const chosen=sections[j];links.forEach(a=>a.classList.toggle('active',sectionFor(a)===chosen));$('line').style.width=Math.min(100,100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%'}
 addEventListener('scroll',track,{passive:true});track()
