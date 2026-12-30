@@ -3,10 +3,10 @@ const $=id=>document.getElementById(id),nav=document.querySelector('#handbook na
 function menu(on){if(on){$('mobileNav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')}nav.classList.toggle('open',on);$('menu').setAttribute('aria-expanded',on);if(on)$('find').focus()}
 $('menu').onclick=()=>menu(!nav.classList.contains('open'));links.forEach(a=>a.onclick=()=>menu(false));
 document.onkeydown=e=>{if(e.key==='Escape'){menu(false);$('mobileNav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')}};
-const corpus=sections.map(s=>s.textContent.toLowerCase())
-function search(){let n=0;links.forEach((a,i)=>{a.hidden=!corpus[i].includes($('find').value.trim().toLowerCase());if(!a.hidden)n++});$('count').textContent=n+' of '+links.length+' chapters'}
+const archive=$('legacyNav');const sectionFor=a=>$(a.hash.slice(1));const corpus=links.map(a=>((sectionFor(a)?.textContent||'')+' '+a.textContent+' '+a.hash.replaceAll('-',' ')).toLowerCase());
+function search(){const q=$('find').value.trim().toLowerCase();let n=0;links.forEach((a,i)=>{a.hidden=!corpus[i].includes(q);if(!a.hidden)n++});if(q&&[...archive.querySelectorAll('a')].some(a=>!a.hidden))archive.open=true;$('count').textContent=n+' of '+links.length+' chapters'}
 $('find').oninput=search;search();
-function track(){if($("handbook").hidden)return;let j=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<125)j=i});links.forEach((a,i)=>a.classList.toggle('active',j===i));$('line').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%'}
+function track(){if($("handbook").hidden)return;let j=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<125)j=i});const chosen=sections[j];links.forEach(a=>a.classList.toggle('active',sectionFor(a)===chosen));$('line').style.width=Math.min(100,100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%'}
 addEventListener('scroll',track,{passive:true});track()
 const hex=n=>'0x'+n.toString(16).toUpperCase()
 function labs(){
@@ -30,7 +30,7 @@ function route(){
  $('mobileNav').hidden=true;
  $('menuBtn').setAttribute('aria-expanded','false');
  document.querySelectorAll('.desktop-nav a, #mobileNav a').forEach(a=>a.classList.toggle('active',a.hash===(reading?'#handbook':location.hash||'#home')));
- document.title=reading?'snarOS · Engineering handbook':title;
+ document.title=reading?'snarOS · Engineering handbook — Phase 45':title;
  const light=document.documentElement.classList.contains('light');
 
  $('themeBtn').textContent=light?'☀':'☾';
@@ -40,7 +40,8 @@ function route(){
  else dest.scrollIntoView({block:'start',behavior:'instant'});
  if(reading){
  track();
- const a=links[sections.indexOf(target)];
+ const a=links.find(link=>sectionFor(link)===target);
+ if(a&&archive.contains(a))archive.open=true;
  if(a&&!a.hidden)nav.scrollTop=Math.max(0,a.offsetTop-160);
  else nav.scrollTop=0;
  }
