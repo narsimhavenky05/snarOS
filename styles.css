@@ -24,3 +24,6 @@
 .desktop-nav a.support-link,.mobile-nav a.support-link{color:var(--mint);font-weight:700}
 @media(min-width:901px) and (max-width:1360px){.site-header{gap:14px;padding-left:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px)}.desktop-nav{gap:clamp(10px,1.1vw,16px)}.site-header .brand small,.site-header .status-pill{display:none}}
 .footer-cta a[href="donate.html"]{margin-top:10px}
+
+/* Phase 45 checkpoint additions */
+.progress-caption{font-size:.85rem;line-height:1.6;margin:10px 0 22px;opacity:.85}.phase-status.historical{color:var(--muted,#94a3b8);white-space:nowrap}.next-milestones{margin-top:40px}.next-milestones>h3{font-size:1.6rem;margin-bottom:8px}.next-milestones>p{margin-bottom:20px;line-height:1.6}.next-milestones .capability-mark{opacity:.8}.phase-status.complete{white-space:nowrap}.audit-proof a{display:inline-block;max-width:100%;overflow-wrap:anywhere}.phase-row .phase-mini-label{margin-top:5px}.progress-caption strong{font-weight:600}

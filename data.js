@@ -1,68 +1,1201 @@
-/* snarOS website content. Edit projectMeta and phases to publish real progress. */
+// Source-pinned implementation snapshot; update after verifying kernel CI.
 window.SNAROS_DATA = {
-  projectMeta: {
-    name: 'snarOS', version: '0.0.1-alpha', tagline: 'From the first boot sector to a complete operating system.',
-    subtitle: 'An independent, open-in-development operating system built from bare metal — documented one verified milestone at a time.',
-    repository: '', // Add your public GitHub repository URL
-    website: 'https://snaros.com',
-    started: '2026-09-12', lastVerified: '2026-12-17',
-    platform: 'x86 / i686', language: 'NASM · C', boot: 'Legacy BIOS', machine: 'QEMU',
-    maintainer: 'Independent systems project',
-    disclaimer: 'This is a learning and engineering project, not a production-ready operating system. Completion statuses must be verified against the source code and runtime tests.'
+  "projectMeta": {
+    "repository": "https://github.com/narsimhavenky05/snarOS_operating_system",
+    "revision": "ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
+    "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214",
+    "checkpoint": "29 Dec 2026",
+    "latestPhase": 45,
+    "notice": "45 numbered implementation phases recorded: 17 historical i686 and 28 active x86-64. Not a percentage of production OS completion. Early phases 1–15 are reconstructed from commit chronology, not individual phase tags."
   },
-  verified: [
-    { title:'Boot sector execution', text:'512-byte boot sector with 0xAA55 signature and BIOS disk loading.', status:'verified', icon:'01' },
-    { title:'Protected mode transition', text:'GDT installation, CR0.PE, far jump, segment setup, stack.', status:'verified', icon:'02' },
-    { title:'C kernel entry', text:'32-bit assembly entry into freestanding C kernel.', status:'verified', icon:'03' },
-    { title:'VGA text output', text:'Kernel writes startup output to VGA text buffer at 0xB8000.', status:'verified', icon:'04' },
-    { title:'Terminal & keyboard modules', text:'Source files exist; behavioral correctness still needs a fresh audit.', status:'review', icon:'05' }
+  "tracks": [
+    {
+      "id": "boot",
+      "label": "Boot & CPU"
+    },
+    {
+      "id": "io",
+      "label": "Input & platform"
+    },
+    {
+      "id": "memory",
+      "label": "Memory"
+    },
+    {
+      "id": "sched",
+      "label": "Scheduling & synchronization"
+    },
+    {
+      "id": "audit",
+      "label": "Engineering & migration"
+    },
+    {
+      "id": "user",
+      "label": "Userspace & processes"
+    },
+    {
+      "id": "storage",
+      "label": "Storage & filesystems"
+    }
   ],
-  tracks: [
-    {id:'boot', label:'Boot & firmware'}, {id:'cpu',label:'CPU & interrupts'}, {id:'memory',label:'Memory'},
-    {id:'process',label:'Processes & scheduling'}, {id:'storage',label:'Storage & filesystems'},
-    {id:'drivers',label:'Devices & drivers'}, {id:'user',label:'Userspace & APIs'},
-    {id:'network',label:'Networking'}, {id:'security',label:'Security'},
-    {id:'platform',label:'Tooling & quality'}, {id:'advanced',label:'Advanced systems'}
+  "phases": [
+    {
+      "id": 1,
+      "track": "boot",
+      "title": "BIOS boot sector",
+      "summary": "First bootable 512-byte sector",
+      "items": [
+        "NASM boot sector with boot signature",
+        "BIOS disk read and boot-drive handling",
+        "Transfer control to loaded kernel"
+      ],
+      "limitation": "Legacy BIOS only",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/283194e5a0b0c7740264feba98423c103ba61b65",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 2,
+      "track": "boot",
+      "title": "32-bit protected mode",
+      "summary": "Transition from real mode to protected mode",
+      "items": [
+        "Define GDT and selectors",
+        "Set CR0.PE and far jump",
+        "Initialize segment registers and stack"
+      ],
+      "limitation": "Historical i686 execution model",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/283194e5a0b0c7740264feba98423c103ba61b65",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 3,
+      "track": "boot",
+      "title": "Freestanding C kernel",
+      "summary": "Link and enter the first C kernel",
+      "items": [
+        "Assembly entry calls kernel_main",
+        "ELF linker layout and raw binary",
+        "Build bootable image with cross compiler"
+      ],
+      "limitation": "No userspace in baseline",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/283194e5a0b0c7740264feba98423c103ba61b65",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 4,
+      "track": "io",
+      "title": "Terminal & keyboard baseline",
+      "summary": "First kernel interaction",
+      "items": [
+        "VGA text output",
+        "Keyboard scan-code handling",
+        "Terminal character input and display"
+      ],
+      "limitation": "Legacy VGA and keyboard",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/283194e5a0b0c7740264feba98423c103ba61b65",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 5,
+      "track": "boot",
+      "title": "Hardened boot foundation",
+      "summary": "Improve boot and kernel initialization",
+      "items": [
+        "Harden disk loading and boot error paths",
+        "Establish stable kernel entry",
+        "Refine image build and foundation"
+      ],
+      "limitation": "Legacy boot path",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/7ce4802ceda5a70d90283e474ed3db9cb3246d73",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 6,
+      "track": "io",
+      "title": "Keyboard, VGA & editor",
+      "summary": "Extend interactive text input",
+      "items": [
+        "Advanced keyboard handling",
+        "VGA terminal improvements",
+        "Multiline text editor"
+      ],
+      "limitation": "Legacy text-mode editor",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/58eecb8f688ecffb607b1ee12a0229cb0dc60c35",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 7,
+      "track": "boot",
+      "title": "IDT, exceptions & panic",
+      "summary": "Establish fault handling",
+      "items": [
+        "Install interrupt descriptor table",
+        "Handle CPU exceptions",
+        "Report panic diagnostics"
+      ],
+      "limitation": "32-bit exception path",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f0722a645ff14272df40ea6856e27928efe980df",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 8,
+      "track": "io",
+      "title": "PIC & IRQ keyboard",
+      "summary": "Interrupt-driven legacy input",
+      "items": [
+        "Configure PIC",
+        "Route keyboard IRQ",
+        "Handle and acknowledge interrupts"
+      ],
+      "limitation": "Legacy PIC; superseded by APIC",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/bcdd8def50faf543e150c7d9635f34a1a05c66e9",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 9,
+      "track": "io",
+      "title": "PIT system timer",
+      "summary": "Introduce periodic timekeeping",
+      "items": [
+        "Configure PIT interrupts",
+        "Maintain tick counter",
+        "Implement tick-based deadlines"
+      ],
+      "limitation": "Legacy PIT",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/8289700c89db4febd0c700b94d7268780d02bf06",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 10,
+      "track": "memory",
+      "title": "E820 & physical frames",
+      "summary": "Discover usable memory and allocate frames",
+      "items": [
+        "Read E820 BIOS memory map",
+        "Reserve occupied memory",
+        "Allocate and release physical frames"
+      ],
+      "limitation": "32-bit BIOS memory map",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/0140d3949e79982d0fad54082c045aef80d93244",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 11,
+      "track": "memory",
+      "title": "32-bit paging",
+      "summary": "Protect virtual memory",
+      "items": [
+        "Configure page tables",
+        "Map virtual to physical addresses",
+        "Enable paging and protection"
+      ],
+      "limitation": "Legacy 32-bit paging",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/174c417cd11eddb253b40310a59367dedd3f0b1d",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 12,
+      "track": "memory",
+      "title": "Kernel heap allocator",
+      "summary": "Provide dynamic kernel allocation",
+      "items": [
+        "Allocate and release heap memory",
+        "Track allocation ownership",
+        "Use heap-backed editor"
+      ],
+      "limitation": "Historical i686 allocator",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/df8841886dcf74fc5822318e21dad7e8a5862373",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 13,
+      "track": "sched",
+      "title": "Guarded tasks & cooperative switching",
+      "summary": "Introduce independent kernel execution contexts",
+      "items": [
+        "Set up task stacks and guards",
+        "Save and restore task contexts",
+        "Cooperative task switching"
+      ],
+      "limitation": "Kernel tasks only",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f6ba8b13f9873e8da95bdbb99726808bbdfe18d2",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 14,
+      "track": "sched",
+      "title": "Preemptive kernel scheduler",
+      "summary": "Switch tasks using interrupts",
+      "items": [
+        "Interrupt-return context switch",
+        "Timer-driven scheduling",
+        "Maintain runnable task state"
+      ],
+      "limitation": "Historical single-CPU scheduler",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/988b31206f629009f3bbf524f22dc7ca92e1c3b9",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 15,
+      "track": "sched",
+      "title": "Synchronization & wait queues",
+      "summary": "Coordinate kernel tasks",
+      "items": [
+        "Mutexes",
+        "Semaphores",
+        "Blocking and wait queues"
+      ],
+      "limitation": "Legacy single-CPU implementation",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/30260b99397ea3a62c1d6e63a64c028dac9e891b",
+      "documentation": null,
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 16,
+      "track": "audit",
+      "title": "Foundation audit & CI",
+      "summary": "Build reproducible validation",
+      "items": [
+        "Strict kernel audit and serial diagnostics",
+        "Regression CI workflow",
+        "Correct assembler toolchain selection"
+      ],
+      "limitation": "Historical audit, not rerun by current x86-64 suite",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/614ac25ce1690534f8075e337d130a1cf3abfb1b",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase16-foundation-audit.md",
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 17,
+      "track": "audit",
+      "title": "Architecture abstraction",
+      "summary": "Prepare the migration to x86-64",
+      "items": [
+        "Separate architecture-dependent interfaces",
+        "Refactor i686 reference foundation",
+        "Prepare new architecture build structure"
+      ],
+      "limitation": "Archived i686 reference",
+      "status": "historical",
+      "stage": "i686 archive",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3c2b15dc75cfa3d855f4b7292cb7c94c6acf8586",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase17-architecture-abstraction.md",
+      "verification": "Historical source record; the active x86-64 CI does not rerun this legacy architecture.",
+      "ci": null
+    },
+    {
+      "id": 18,
+      "track": "boot",
+      "title": "x86-64 UEFI boot",
+      "summary": "Replace BIOS path with active 64-bit UEFI target",
+      "items": [
+        "UEFI loader loads ELF64 kernel",
+        "GPT/EFI system partition image",
+        "ExitBootServices and memory-map handoff",
+        "GOP framebuffer information",
+        "x86-64 becomes sole active architecture"
+      ],
+      "limitation": "OVMF/QEMU; not physical hardware qualification",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/68be169f77f63abd0e6d4e7390d0292be6c31e84",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase18-x86-64-uefi.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 19,
+      "track": "boot",
+      "title": "64-bit CPU & exception foundation",
+      "summary": "Install native x86-64 fault handling",
+      "items": [
+        "GDT and TSS",
+        "IST exception stacks",
+        "256-vector IDT and interrupt stubs",
+        "Serial panic diagnostics"
+      ],
+      "limitation": "Single boot processor",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/fae4d5e81e87060b2e1161cfc8638c1486ae9c98",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase19-x86-64-cpu-foundation.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 20,
+      "track": "memory",
+      "title": "UEFI physical frame allocator",
+      "summary": "Manage physical memory from firmware descriptors",
+      "items": [
+        "Validate UEFI memory descriptors",
+        "Bitmap frame allocator",
+        "Reserve firmware and kernel ranges",
+        "Allocation stress tests"
+      ],
+      "limitation": "Bounded by supported memory-map configuration",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/213812b4c2bfa46dd3d41adfaddb1d2a9ce48899",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase20-x86-64-physical-memory.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 21,
+      "track": "memory",
+      "title": "64-bit virtual memory",
+      "summary": "Enable controlled address mappings",
+      "items": [
+        "Four-level page tables and CR3 activation",
+        "Identity mappings with page permissions",
+        "NX and supervisor protection",
+        "Page-fault and rollback validation"
+      ],
+      "limitation": "No general-purpose demand paging",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/a941abe1c0cf3860fc28a7b5446e8cdba212ab3d",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase21-x86-64-virtual-memory.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 22,
+      "track": "memory",
+      "title": "64-bit kernel heap",
+      "summary": "Grow heap using mapped physical pages",
+      "items": [
+        "Mapped backing frame allocation",
+        "Heap growth and ownership tracking",
+        "Release and rollback failure paths"
+      ],
+      "limitation": "Experimental kernel allocator",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/320c7e506b53ea061ca12dec94f9606ca4e14899",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase22-23-x86-64-heap-local-apic.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 23,
+      "track": "io",
+      "title": "Local APIC foundation",
+      "summary": "Move interrupt handling toward modern x86",
+      "items": [
+        "Mask legacy PIC",
+        "Initialize local APIC",
+        "Self-IPI delivery and EOI"
+      ],
+      "limitation": "Single processor; no SMP",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/320c7e506b53ea061ca12dec94f9606ca4e14899",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase22-23-x86-64-heap-local-apic.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 24,
+      "track": "io",
+      "title": "ACPI & I/O APIC",
+      "summary": "Discover and configure platform interrupt hardware",
+      "items": [
+        "Validate ACPI RSDP and XSDT",
+        "Parse MADT and HPET tables",
+        "Route keyboard IRQ1 through I/O APIC"
+      ],
+      "limitation": "Supported emulated platform only",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 25,
+      "track": "io",
+      "title": "HPET-calibrated APIC timer",
+      "summary": "Use modern timer-driven ticks",
+      "items": [
+        "Discover HPET",
+        "Calibrate local APIC timer",
+        "Periodic ticks around 100 Hz"
+      ],
+      "limitation": "No real-hardware timing guarantees",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 26,
+      "track": "sched",
+      "title": "Guarded x86-64 kernel tasks",
+      "summary": "Create 64-bit kernel execution contexts",
+      "items": [
+        "Allocate guarded kernel task stacks",
+        "Save task context",
+        "Switch via IRETQ"
+      ],
+      "limitation": "Kernel-mode tasks on one processor",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 27,
+      "track": "sched",
+      "title": "Preemptive round-robin scheduling",
+      "summary": "Run more than one kernel task",
+      "items": [
+        "Timer-triggered preemption",
+        "Round-robin runnable selection",
+        "Interrupt-return task switching"
+      ],
+      "limitation": "No multicore scheduler",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 28,
+      "track": "sched",
+      "title": "Mutexes & semaphores",
+      "summary": "Synchronize and block kernel tasks",
+      "items": [
+        "Mutex ownership and waiters",
+        "Semaphore blocking and wakeups",
+        "Serialize access in single-BSP implementation"
+      ],
+      "limitation": "Not SMP-safe",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 29,
+      "track": "io",
+      "title": "Input queue & GOP console",
+      "summary": "Make the 64-bit kernel interactive",
+      "items": [
+        "PS/2 IRQ input queue",
+        "GOP framebuffer text rendering",
+        "Printable ASCII handling"
+      ],
+      "limitation": "Text console, not desktop GUI",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 30,
+      "track": "io",
+      "title": "Interactive kernel shell",
+      "summary": "Expose kernel diagnostics interactively",
+      "items": [
+        "Shell command parsing",
+        "Interactive keyboard-driven prompt",
+        "Kernel diagnostic command dispatch"
+      ],
+      "limitation": "Kernel shell, not a complete userspace shell",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 31,
+      "track": "user",
+      "title": "Ring 3 user mode",
+      "summary": "Enter unprivileged user execution",
+      "items": [
+        "User code/data descriptors",
+        "TSS.RSP0 kernel stack setup",
+        "IRETQ transitions to Ring 3"
+      ],
+      "limitation": "Experimental userspace ABI",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 32,
+      "track": "user",
+      "title": "Process address spaces",
+      "summary": "Isolate userspace memory",
+      "items": [
+        "Separate CR3 per process",
+        "Supervisor/user page permissions",
+        "Guard pages and NX protection"
+      ],
+      "limitation": "No complete security certification",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 33,
+      "track": "user",
+      "title": "System call ABI",
+      "summary": "Provide controlled kernel services",
+      "items": [
+        "Custom int 0x80 entry",
+        "Calls 1–5: write, exit, yield, getpid, ticks",
+        "Bounded user-pointer copying"
+      ],
+      "limitation": "Custom ABI; not POSIX compatibility",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 34,
+      "track": "user",
+      "title": "ELF64 executable loader",
+      "summary": "Load and execute a standalone user program",
+      "items": [
+        "Validate ELF64 headers and segments",
+        "Map static executable into process",
+        "Run standalone hello sample"
+      ],
+      "limitation": "Static executable subset",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 35,
+      "track": "user",
+      "title": "Process lifecycle & fault containment",
+      "summary": "Manage user execution and cleanup",
+      "items": [
+        "Process exit and lifecycle tracking",
+        "Contain user-mode exceptions",
+        "Reap process resources"
+      ],
+      "limitation": "Not a production sandbox",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 36,
+      "track": "storage",
+      "title": "PCI discovery",
+      "summary": "Find devices and validate their resources",
+      "items": [
+        "Enumerate PCI devices",
+        "Decode 32-bit and 64-bit BARs",
+        "Bound capability-chain traversal"
+      ],
+      "limitation": "No universal PCI device drivers",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 37,
+      "track": "storage",
+      "title": "Block-device interface",
+      "summary": "Define bounded sector I/O",
+      "items": [
+        "Expose block-device geometry",
+        "Validate block ranges",
+        "Provide bounded read interface"
+      ],
+      "limitation": "Limited block subsystem",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 38,
+      "track": "storage",
+      "title": "VirtIO block reads",
+      "summary": "Read from an emulated disk",
+      "items": [
+        "Modern VirtIO PCI transport",
+        "Split-ring queue",
+        "Synchronous polled read requests"
+      ],
+      "limitation": "Initially read-only; one in-flight request",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 39,
+      "track": "storage",
+      "title": "Virtual filesystem layer",
+      "summary": "Unify file lookup and read operations",
+      "items": [
+        "Mount a filesystem through VFS",
+        "Resolve filesystem paths",
+        "List directories and read files"
+      ],
+      "limitation": "Limited filesystem operations",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 40,
+      "track": "storage",
+      "title": "FAT32 & disk-based ELF",
+      "summary": "Read files and execute disk programs",
+      "items": [
+        "Validate FAT32 volume and cluster chains",
+        "Read directory entries and files",
+        "Run /bin/hello.elf from disk"
+      ],
+      "limitation": "Bounded file size of 64 KiB",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 41,
+      "track": "storage",
+      "title": "Partition validation",
+      "summary": "Validate disk layout before mounting",
+      "items": [
+        "Parse GPT and MBR layouts",
+        "Check GPT header and table CRCs",
+        "Reject invalid bounds and overlapping partitions"
+      ],
+      "limitation": "Supported test-disk formats only",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 42,
+      "track": "storage",
+      "title": "Writable block & VirtIO storage",
+      "summary": "Support sector writes and flushes",
+      "items": [
+        "Add bounded block write interface",
+        "VirtIO OUT and FLUSH requests",
+        "Respect read-only device capability"
+      ],
+      "limitation": "Synchronous single in-flight request",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 43,
+      "track": "storage",
+      "title": "FAT32 file & directory mutations",
+      "summary": "Mutate a dedicated test filesystem",
+      "items": [
+        "Mirrored FAT cluster allocation",
+        "Create, replace and delete short-name files",
+        "Create and remove empty directories",
+        "Validate bounded file operations"
+      ],
+      "limitation": "8.3 names; 64 KiB files; not journaled or crash-safe",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 44,
+      "track": "user",
+      "title": "File descriptors & file syscalls",
+      "summary": "Let user programs access files",
+      "items": [
+        "Custom syscalls 6–10: open, read, file_write, close, seek",
+        "Stage writes and commit on close",
+        "Validate user copies and clean up descriptors",
+        "Exercise filesystem test program"
+      ],
+      "limitation": "Limited descriptor ABI; not POSIX",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    },
+    {
+      "id": 45,
+      "track": "storage",
+      "title": "Persistent filesystem & disk shell",
+      "summary": "Retain file changes across emulator boots",
+      "items": [
+        "Canonical current working directory",
+        "disk pwd, cd, ls, cat, stat, mkdir, rmdir",
+        "disk touch, write, append, rm, run, version",
+        "Dedicated writable disk persists across boots"
+      ],
+      "limitation": "Dedicated QEMU fixture; not production or physical-disk qualification",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
+      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+    }
   ],
-  phases: [
-    {id:0,track:'platform',title:'Engineering foundation',stage:'Foundation',status:'complete',summary:'Establish an auditable and reproducible low-level development environment.',items:['Windows / WSL Ubuntu toolchain','NASM and i686-elf cross-compiler','GNU ld / objcopy / Make','QEMU boot and smoke-test workflow','Source layout and linker script','Boot image build pipeline','Version control and clean rebuilds'],exit:'Clean build produces a reproducible QEMU boot image; record exact tool versions.'},
-    {id:1,track:'boot',title:'BIOS boot sector',stage:'Foundation',status:'complete',summary:'Take control from BIOS in 16-bit real mode and load the next stage.',items:['0x7C00 execution and boot signature','16-bit segment and stack initialization','BIOS INT 0x13 sector reads','Disk error detection and diagnostics','Second-stage or kernel load address','Binary-size and sector-count validation','Boot-sector binary inspection'],exit:'A 512-byte boot sector loads a known payload and reports read failures.'},
-    {id:2,track:'cpu',title:'32-bit protected mode',stage:'Foundation',status:'complete',summary:'Leave 16-bit real mode and enter 32-bit execution safely.',items:['Design code/data GDT descriptors','Load GDTR with LGDT','Enable CR0 protected-mode bit','Far jump to 32-bit code segment','Initialize all segment registers','Set a known 32-bit stack','Disable legacy interrupts before IDT'],exit:'Protected-mode code runs with known selectors and stack values.'},
-    {id:3,track:'platform',title:'Freestanding C kernel',stage:'Foundation',status:'complete',summary:'Build, link, and execute a minimal freestanding C kernel.',items:['ASM entry symbol and C calling convention','ELF linker script and load addresses','Freestanding compilation flags','Kernel main and non-returning halt loop','VGA text buffer rendering','Kernel image generation','Basic QEMU manual smoke test'],exit:'Kernel startup text appears in QEMU; entry-point and image sizes match.'},
-    {id:4,track:'drivers',title:'Terminal & keyboard baseline',stage:'Current checkpoint',status:'review',summary:'Review existing modules, validate input paths and isolate hardware handling.',items:['Audit terminal.c / terminal.h','Review keyboard.c / keyboard.h','Check keyboard controller port usage','Translate scan codes to characters','Handle shift, caps lock and backspace','Protect input buffers and bounds','Test keystrokes and screen output in QEMU','Record known limitations'],exit:'Verified keyboard input and terminal output with reproducible tests; no unverified “done” labels.'},
-    {id:5,track:'cpu',title:'Exceptions & interrupt architecture',stage:'Kernel core',status:'planned',summary:'Make CPU faults observable and interrupt handling safe.',items:['Map interrupt and exception vector table','Define packed IDT gate descriptors','Implement lidt setup','Assembly stubs for error-code variants','Register-saving and iret discipline','C-level trap frame interface','Divide-by-zero and invalid opcode probes','Page-fault diagnostic skeleton','Fault output and panic handler'],exit:'Deterministic CPU exceptions produce readable diagnostics without triple-faulting.'},
-    {id:6,track:'cpu',title:'PIC, PIT & IRQ keyboard',stage:'Kernel core',status:'planned',summary:'Support external hardware interrupts rather than keyboard polling.',items:['Remap legacy 8259 PIC vectors','Mask and unmask IRQ lines','Send correct end-of-interrupt signals','Program PIT periodic timer','Count uptime ticks','Handle IRQ1 keyboard','Ring-buffer keyboard events','Avoid blocking code in interrupt handlers','Test interrupt enable / disable boundaries'],exit:'Timer ticks and asynchronous keyboard input work without spurious resets.'},
-    {id:7,track:'memory',title:'Physical memory discovery',stage:'Memory',status:'planned',summary:'Discover usable RAM instead of assuming the memory layout.',items:['Collect firmware memory map (E820)','Pass map from real-mode boot stage','Reserve kernel and boot structures','Identify RAM vs reserved holes','Design page-frame bookkeeping','Build physical frame allocator','Frame allocation/free invariants','Memory-map diagnostics','Stress test frame allocation'],exit:'Physical frames are allocated only from verified usable memory ranges.'},
-    {id:8,track:'memory',title:'Paging & virtual memory',stage:'Memory',status:'planned',summary:'Introduce virtual address translation and isolation primitives.',items:['Understand PDE/PTE bitfields','Allocate page directory and tables','Identity-map boot transition areas','Enable CR0.PG safely','Kernel virtual-memory layout','Map / unmap / translate APIs','Handle page faults','Flush TLB correctly','Validate guard pages and mapping permissions'],exit:'Paged kernel boots and catches deliberate invalid accesses predictably.'},
-    {id:9,track:'memory',title:'Kernel memory allocators',stage:'Memory',status:'planned',summary:'Build robust dynamic allocation on top of physical and virtual memory.',items:['Early bump allocator','Page-granular virtual allocator','Heap block metadata','kmalloc / kfree interface','Alignment-aware allocations','Double-free and corruption checks','Allocation tracing / counters','Fragmentation and OOM policy','Stress tests under QEMU'],exit:'Allocator passes corruption, exhaustion and reuse tests.'},
-    {id:10,track:'cpu',title:'CPU architecture & SMP foundations',stage:'Kernel core',status:'planned',summary:'Introduce safe CPU-state management before adding parallel execution.',items:['CPUID feature detection','TSS and kernel stack transition','CPU control-register helpers','FPU/SSE save-state strategy','Local APIC discovery groundwork','Per-CPU data layout','Memory ordering and atomic operations','Spinlocks and critical sections','Single-core correctness baseline'],exit:'CPU capabilities are detected and critical low-level state is validated.'},
-    {id:11,track:'process',title:'Threads & preemptive scheduler',stage:'Execution',status:'planned',summary:'Schedule independent kernel contexts on timer interrupts.',items:['Thread control block design','Kernel stack per thread','Saved register context layout','Round-robin ready queue','Context switch assembly','Sleep/wakeup primitives','Timer-driven preemption','Synchronization primitives','Scheduling trace diagnostics'],exit:'Multiple kernel threads switch correctly under stress.'},
-    {id:12,track:'user',title:'Ring 3 & system calls',stage:'Userspace',status:'planned',summary:'Create a separation between trusted kernel and user programs.',items:['User/kernel privilege boundaries','Ring-3 GDT selectors and TSS','User stack and address space','ELF32 executable loader basics','System-call ABI choice','syscall or int instruction dispatch','Pointer validation at trust boundary','Trap return to userspace','Minimal write / exit syscalls'],exit:'Unprivileged user program prints a message and exits without bypassing kernel isolation.'},
-    {id:13,track:'process',title:'Processes & IPC',stage:'Execution',status:'planned',summary:'Manage independent address spaces and communication between processes.',items:['Process table and identifiers','Address-space creation/destruction','Spawn, wait and exit semantics','User-memory copy primitives','Pipes and message queues','Signals / events design','Blocking and waking semantics','Resource ownership on termination','Deadlock and lifecycle tests'],exit:'Two isolated processes communicate and clean up resources reliably.'},
-    {id:14,track:'drivers',title:'Driver framework & hardware I/O',stage:'Devices',status:'planned',summary:'Structure device access without embedding drivers in the kernel core.',items:['Port I/O and MMIO abstractions','PCI configuration enumeration','Device model and lifecycle','IRQ registration ownership','Character-device interfaces','DMA memory constraints','Driver error reporting','Legacy PS/2 keyboard hardening','Serial COM1 diagnostics'],exit:'Devices enumerate with clear ownership and diagnostic paths.'},
-    {id:15,track:'storage',title:'Block storage & caching',stage:'Storage',status:'planned',summary:'Move beyond a fixed boot image to generalized storage access.',items:['Select initial ATA PIO / virtio-blk path','Identify virtual disks and sectors','Read/write request interface','Bounds and timeout handling','Partition-table parsing (MBR/GPT)','Block cache and invalidation','Write ordering basics','Fault injection with disk errors','Block I/O integration tests'],exit:'Kernel safely reads and writes a test disk with error detection.'},
-    {id:16,track:'storage',title:'VFS & first filesystem',stage:'Storage',status:'planned',summary:'Expose a consistent file interface independent of disk format.',items:['VFS node/inode abstraction','Directory walk and path normalization','File descriptor table','Open/read/write/close operations','Read-only initramfs or tarfs','Mount table and mount points','FAT32 or ext2 driver choice','File metadata and permissions','Corruption and bounds tests'],exit:'Shell can list and read files from a mounted filesystem.'},
-    {id:17,track:'user',title:'Userspace runtime & shell',stage:'Userspace',status:'planned',summary:'Establish a useful environment for application programs.',items:['Minimal C runtime / libc subset','User-space ELF linking','stdin / stdout / stderr abstractions','Terminal line discipline','Shell tokenization and parser','Built-in cd / ls / cat / help','Process launch and exit codes','Environment variables and PATH','Script / pipeline stretch goals'],exit:'Boot into an interactive userspace shell capable of launching programs.'},
-    {id:18,track:'network',title:'Networking foundations',stage:'Networking',status:'planned',summary:'Begin with a testable network stack and a virtual network adapter.',items:['Select virtio-net or e1000 driver','Ethernet frame transmit / receive','ARP cache and neighbor lookup','IPv4 packet validation and routing','ICMP echo request/reply','UDP sockets','TCP state machine and retransmit','DHCP client and DNS resolver','Packet capture and network tests'],exit:'Kernel/user process reaches a test host with ICMP, UDP and eventually TCP.'},
-    {id:19,track:'security',title:'Hardening & security boundaries',stage:'Security',status:'planned',summary:'Reduce the attack surface and validate privilege boundaries.',items:['Kernel/user memory isolation review','Defensive input and length checks','Least-privilege process model','Executable memory and W^X strategy','Address-space randomization roadmap','Syscall fuzzing','Filesystem permission enforcement','Secure boot threat model (future)','Security issue reporting process'],exit:'Isolation tests and basic fuzzing pass; known threat-model gaps are documented.'},
-    {id:20,track:'platform',title:'Testing, CI & observability',stage:'Quality',status:'planned',summary:'Build evidence-driven engineering with repeatable tests.',items:['QEMU headless test runner','Serial structured logs','Assertions and panic snapshots','Unit tests for portable modules','Boot smoke-test automation','GitHub Actions CI','Cross-compiler reproducibility','Coverage strategy and fuzz harness','Benchmark and regression dashboards','Release artifacts and checksums'],exit:'Every change runs a repeatable build, boot smoke test and relevant unit suite.'},
-    {id:21,track:'advanced',title:'SMP, performance & scaling',stage:'Advanced',status:'planned',summary:'Evolve toward multi-core execution and more sophisticated kernel primitives.',items:['ACPI table parsing','Local APIC / IOAPIC support','AP startup and rendezvous','Per-core scheduling queues','Inter-processor interrupts','TLB shootdowns','Fine-grained locking','Lock contention profiling','NUMA-awareness research'],exit:'At least two virtual CPUs run concurrent workloads with tested synchronization.'},
-    {id:22,track:'advanced',title:'Modern boot & architecture',stage:'Advanced',status:'planned',summary:'Plan migration from educational i686/BIOS to modern targets.',items:['x86_64 long-mode transition plan','UEFI loader alternative','ELF64 and ABI migration','64-bit virtual-memory layout','UEFI memory-map lifecycle','ACPI platform discovery','Modern APIC and timer support','Architecture portability layer','Backward compatibility policy'],exit:'A documented and tested experimental 64-bit/UEFI boot path exists.'},
-    {id:23,track:'advanced',title:'Graphics, input & desktop',stage:'Advanced',status:'planned',summary:'Design a graphical display and user interaction stack.',items:['Framebuffer support','Pixel compositing and clipping','Mouse and keyboard event queue','Window manager architecture','2D rendering primitives','Font rasterization and text shaping','Graphics device driver strategy','Compositor and desktop shell','Accessibility and input testing'],exit:'A basic GUI renders windows and accepts keyboard/mouse input.'},
-    {id:24,track:'advanced',title:'Packaging, updates & ecosystem',stage:'Advanced',status:'planned',summary:'Prepare the engineering systems required for a useful software platform.',items:['Package format and dependency model','Signed package repository design','Installer and disk partition workflow','Recovery environment and rollback','Stable driver / syscall interface policy','Application build SDK','Developer documentation','Compatibility and hardware matrix','Distribution and legal compliance'],exit:'A documented install/update/recovery lifecycle is tested on disposable virtual disks.'},
-    {id:25,track:'platform',title:'Release engineering & governance',stage:'Release',status:'planned',summary:'Make the project understandable, testable and responsibly releasable.',items:['Versioning and changelog policy','Public roadmap and milestone evidence','Licensing and third-party attributions','Security disclosure policy','Contribution and code review guide','Automated artifact signing roadmap','Release candidate / regression matrix','Performance baseline report','Known issues and limitations','Reproducible download instructions'],exit:'Public alpha release includes source, boot image, tests, changelog and honest limitations.'}
+  "verified": [
+    {
+      "icon": "BOOT",
+      "title": "x86-64 UEFI",
+      "text": "ELF64 loader, firmware handoff, memory map and GOP console.",
+      "status": "verified"
+    },
+    {
+      "icon": "CPU",
+      "title": "CPU & interrupts",
+      "text": "GDT, TSS, IST, IDT, ACPI, I/O APIC and HPET-calibrated timer.",
+      "status": "verified"
+    },
+    {
+      "icon": "MEM",
+      "title": "Memory management",
+      "text": "Physical frames, four-level paging, permissions, NX and growing kernel heap.",
+      "status": "verified"
+    },
+    {
+      "icon": "TASK",
+      "title": "Kernel multitasking",
+      "text": "Guarded stacks, preemptive round-robin scheduling, mutexes and semaphores on one CPU.",
+      "status": "verified"
+    },
+    {
+      "icon": "USER",
+      "title": "User processes",
+      "text": "Ring 3, separate address spaces, custom syscalls, ELF64 loading and fault containment.",
+      "status": "verified"
+    },
+    {
+      "icon": "DISK",
+      "title": "Persistent storage",
+      "text": "PCI, VirtIO, VFS and bounded FAT32 reads/writes on a dedicated QEMU disk.",
+      "status": "verified"
+    },
+    {
+      "icon": "SHELL",
+      "title": "Interactive shell",
+      "text": "Keyboard input, framebuffer text, disk navigation, file operations and executable launch.",
+      "status": "verified"
+    },
+    {
+      "icon": "CI",
+      "title": "Regression evidence",
+      "text": "Strict build, binary audit, hosted tests and OVMF QEMU regression passed on the pinned commit.",
+      "status": "verified"
+    }
   ],
-  devlog: [
-    {date:'2026-12-17',kind:'Checkpoint',title:'Project structure reviewed',description:'Confirmed source layout and build artifacts. Terminal/keyboard functionality still requires a fresh behavioral audit.',phase:4},
-    {date:'2026-09-12',kind:'Milestone',title:'32-bit kernel boots in QEMU',description:'BIOS boot sector loads kernel; protected-mode entry and VGA welcome text demonstrated.',phase:3},
-    {date:'2026-09-12',kind:'Infrastructure',title:'Cross-compilation environment configured',description:'NASM, GNU cross-toolchain, WSL and QEMU development flow established.',phase:0}
+  "nextTracks": [
+    {
+      "title": "Filesystem reliability",
+      "text": "Consistency checking, recovery, timestamps, long filenames and directory growth."
+    },
+    {
+      "title": "Storage & devices",
+      "text": "Asynchronous I/O, block cache, physical storage controller drivers and hardware testing."
+    },
+    {
+      "title": "Userspace foundations",
+      "text": "C runtime, user utilities, process APIs, credentials and file permissions."
+    },
+    {
+      "title": "Multiprocessor support",
+      "text": "SMP bring-up, per-CPU state, locking and scheduler scalability."
+    },
+    {
+      "title": "Networking",
+      "text": "Network drivers, protocol stack, sockets and secure transport."
+    },
+    {
+      "title": "Desktop & ecosystem",
+      "text": "Graphics/compositor, input stack, application model and packaging."
+    },
+    {
+      "title": "Security & maintenance",
+      "text": "Threat model, isolation audits, encryption, authenticated updates and recovery."
+    },
+    {
+      "title": "Release qualification",
+      "text": "Real hardware test matrix, performance benchmarks, accessibility, compatibility and long-term support."
+    }
   ],
-  architecture: [
-    {name:'Boot chain',detail:'BIOS → real-mode boot sector → disk load → GDT → protected mode → assembly entry → C kernel',phase:1},
-    {name:'Core kernel',detail:'Interrupt descriptors, exception handlers, CPU state, timers, scheduler and synchronization',phase:5},
-    {name:'Memory',detail:'Firmware memory map → physical frames → paging → kernel heap → per-process address spaces',phase:7},
-    {name:'I/O & devices',detail:'Port I/O, PCI enumeration, keyboard, serial, block and network drivers',phase:14},
-    {name:'Storage',detail:'Block layer → cache → partitions → VFS → filesystems and mount points',phase:15},
-    {name:'Userspace',detail:'Ring 3 → ELF programs → syscalls → processes → shell and applications',phase:12}
+  "architecture": [
+    {
+      "phase": 35,
+      "name": "User programs",
+      "detail": "Static ELF64 programs and isolated process lifecycle"
+    },
+    {
+      "phase": 44,
+      "name": "System call boundary",
+      "detail": "Custom int 0x80 ABI and file descriptors"
+    },
+    {
+      "phase": 45,
+      "name": "VFS & persistent filesystem",
+      "detail": "Bounded FAT32 mutations and disk commands"
+    },
+    {
+      "phase": 42,
+      "name": "Storage drivers",
+      "detail": "PCI, VirtIO block reads/writes and flush"
+    },
+    {
+      "phase": 28,
+      "name": "Scheduling & synchronization",
+      "detail": "Single-CPU preemptive tasks, locks and waits"
+    },
+    {
+      "phase": 21,
+      "name": "Virtual & physical memory",
+      "detail": "Four-level paging, frames, heap and protection"
+    },
+    {
+      "phase": 25,
+      "name": "Platform & interrupts",
+      "detail": "ACPI, local/I/O APIC, HPET and PS/2"
+    },
+    {
+      "phase": 18,
+      "name": "UEFI boot foundation",
+      "detail": "ELF64 handoff and GOP information"
+    }
+  ],
+  "devlog": [
+    {
+      "date": "2026-12-29",
+      "kind": "x86-64",
+      "phase": 45,
+      "title": "Phases 41–45 · Writable storage",
+      "description": "Partition validation, VirtIO writes, FAT32 mutations, file syscalls and persistent disk regression.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "x86-64",
+      "phase": 40,
+      "title": "Phases 36–40 · Readable storage",
+      "description": "PCI discovery, block devices, VirtIO, VFS, FAT32 and disk-based ELF loading.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "x86-64",
+      "phase": 35,
+      "title": "Phases 31–35 · Userspace",
+      "description": "Ring 3, isolated processes, syscall dispatch, ELF64 and fault containment.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "x86-64",
+      "phase": 30,
+      "title": "Phases 24–30 · Platform & tasks",
+      "description": "ACPI, APIC timer, scheduler, synchronization, input, GOP and shell.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "x86-64",
+      "phase": 23,
+      "title": "Phases 22–23 · Heap & APIC",
+      "description": "Mapped heap growth and local APIC interrupt handling.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/320c7e506b53ea061ca12dec94f9606ca4e14899"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "x86-64",
+      "phase": 21,
+      "title": "Phase 21 · Virtual memory",
+      "description": "Four-level paging, page protection and rollback.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/a941abe1c0cf3860fc28a7b5446e8cdba212ab3d"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "x86-64",
+      "phase": 20,
+      "title": "Phase 20 · Physical memory",
+      "description": "UEFI memory-map frame allocation and stress tests.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/213812b4c2bfa46dd3d41adfaddb1d2a9ce48899"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "x86-64",
+      "phase": 19,
+      "title": "Phase 19 · CPU foundation",
+      "description": "64-bit descriptor tables, interrupt vectors and exception handling.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/fae4d5e81e87060b2e1161cfc8638c1486ae9c98"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "x86-64",
+      "phase": 18,
+      "title": "Architecture cutover",
+      "description": "x86-64 UEFI becomes sole active architecture; i686 preserved as historical reference.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/6297cd2c835fbedfba58a4d99abd44e31525462b"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "x86-64",
+      "phase": 18,
+      "title": "Phase 18 · UEFI boot",
+      "description": "ELF64 loader and OVMF regression foundation.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/68be169f77f63abd0e6d4e7390d0292be6c31e84"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "HISTORICAL",
+      "phase": 17,
+      "title": "Phase 17 · Migration preparation",
+      "description": "Architecture abstraction layer.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3c2b15dc75cfa3d855f4b7292cb7c94c6acf8586"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "HISTORICAL",
+      "phase": 16,
+      "title": "Phase 16 · Foundation audit",
+      "description": "Serial diagnostics, strict build and CI.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/614ac25ce1690534f8075e337d130a1cf3abfb1b"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "HISTORICAL",
+      "phase": 15,
+      "title": "Phase 15 · Synchronization",
+      "description": "Mutexes, semaphores and wait queues.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/30260b99397ea3a62c1d6e63a64c028dac9e891b"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "HISTORICAL",
+      "phase": 14,
+      "title": "Phases 13–14 · Kernel tasks",
+      "description": "Cooperative contexts and interrupt-driven preemption.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/988b31206f629009f3bbf524f22dc7ca92e1c3b9"
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "HISTORICAL",
+      "phase": 12,
+      "title": "Phases 8–12 · Memory & interrupts",
+      "description": "IRQ input, PIT, E820, paging and dynamic allocation.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/df8841886dcf74fc5822318e21dad7e8a5862373"
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "HISTORICAL",
+      "phase": 7,
+      "title": "Phases 5–7 · Legacy foundation",
+      "description": "Hardened boot, text editor and exception handling.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f0722a645ff14272df40ea6856e27928efe980df"
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "HISTORICAL",
+      "phase": 4,
+      "title": "Phases 1–4 · First kernel",
+      "description": "BIOS boot, protected mode, freestanding C, keyboard and terminal.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/283194e5a0b0c7740264feba98423c103ba61b65"
+    },
+    {
+      "date": "2026-09-12",
+      "kind": "HISTORICAL",
+      "phase": 1,
+      "title": "Project setup",
+      "description": "Initial repository and engineering foundation. Setup is not counted as a numbered implementation phase.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/1b94f30f19491431b6dbd2a85f1dc7408061b8b1"
+    }
+  ],
+  "bootSteps": [
+    {
+      "title": "UEFI firmware",
+      "description": "OVMF locates the EFI boot application on the system partition."
+    },
+    {
+      "title": "ELF64 loader",
+      "description": "The loader validates and loads the kernel segments."
+    },
+    {
+      "title": "Firmware information",
+      "description": "Obtain UEFI memory descriptors and GOP framebuffer information."
+    },
+    {
+      "title": "Exit boot services",
+      "description": "Finalize memory-map handoff and leave firmware boot services."
+    },
+    {
+      "title": "Kernel entry",
+      "description": "Enter the freestanding x86-64 kernel and establish CPU/interrupt state."
+    },
+    {
+      "title": "Memory & devices",
+      "description": "Initialize memory management, APIC, timers, scheduler and storage."
+    },
+    {
+      "title": "Kernel shell",
+      "description": "The interactive console can inspect and modify the supported test filesystem."
+    }
+  ],
+  "bootLines": [
+    [
+      "dim",
+      "[ UEFI ] ELF64 kernel handoff"
+    ],
+    [
+      "success",
+      "[  OK  ] CPU tables / paging"
+    ],
+    [
+      "success",
+      "[  OK  ] APIC / timer / scheduler"
+    ],
+    [
+      "success",
+      "[  OK  ] User-mode process support"
+    ],
+    [
+      "success",
+      "[  OK  ] PCI / VirtIO / FAT32"
+    ],
+    [
+      "success",
+      "[  OK  ] Writable disk / file syscalls"
+    ],
+    [
+      "dim",
+      "[ TEST ] Phase 41–45 regression passed"
+    ],
+    [
+      "",
+      ""
+    ],
+    [
+      "success",
+      "snarOS · Phase 45 checkpoint"
+    ]
   ]
 };
