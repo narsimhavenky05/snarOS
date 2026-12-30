@@ -22,8 +22,8 @@
 #customWrap{margin-top:15px} #customWrap[hidden]{display:none}
 .custom-label{display:block}
 #customAmount{width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:7px;font:inherit}
-.donate-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:24px;padding:19px 0;color:var(--muted);font-size:13px}
-.donate-total strong{font:700 28px var(--display);color:var(--text)}
+.donate-total{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:24px;padding:19px 0;color:var(--muted);font-size:13px}
+.donate-total strong{font:700 28px var(--display);color:var(--text);min-width:0;max-width:100%;margin-left:auto;text-align:right;overflow-wrap:anywhere}
 .donate-button{width:100%;border-radius:8px;font-size:14px;min-height:50px;cursor:pointer}
 .donate-button:disabled{background:var(--bg2);color:var(--muted);border-color:var(--line);cursor:not-allowed;transform:none;opacity:1}
 .donate-card .payment-status{font-size:12px;line-height:1.6;margin:13px 0 0}
@@ -51,3 +51,6 @@
 :root.light .donate-intro .gradient-text{background:none;color:var(--mint)}
 .donation-page .mobile-nav a[aria-current="page"]{color:var(--mint);font-weight:700}
 .donate-card .payment-status{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg2)}
+
+.donate-card .amount-error{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--red);color:var(--text);font-size:12px}
+.donate-card .amount-error[hidden]{display:none}

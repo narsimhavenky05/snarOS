@@ -55,8 +55,8 @@
               <label><input type="radio" name="preset" value="custom"><span>Custom</span></label>
             </div>
           </fieldset>
-          <div id="customWrap" hidden><label class="custom-label" for="customAmount">Custom amount (₹)</label><input id="customAmount" name="customAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="Enter amount" disabled></div>
-          <div class="donate-total"><span>Selected amount</span><strong id="amountText">₹250</strong></div>
+          <div id="customWrap" hidden><label class="custom-label" for="customAmount">Custom amount (₹)</label><input id="customAmount" name="customAmount" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1" placeholder="Enter amount" aria-describedby="amountError" disabled><p id="amountError" class="amount-error" role="status" hidden></p></div>
+          <div class="donate-total"><span>Selected amount</span><strong id="amountText" aria-live="polite" aria-atomic="true">₹250</strong></div>
           <button type="submit" id="checkoutBtn" class="btn primary donate-button" disabled>Payments not enabled</button>
           <p id="paymentStatus" class="payment-status" role="status">Donations are not open yet. No payment is collected.</p>
           <noscript><p>JavaScript is required to use the contribution options.</p></noscript>

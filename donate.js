@@ -28,8 +28,11 @@
   }
   function selection() {
     const key = form.querySelector('input[name="preset"]:checked').value;
-    const value = key === 'custom' ? Number(amount.value) : Number(key);
-    return { key, value, valid: Number.isSafeInteger(value) && value > 0 };
+    const raw = key === 'custom' ? amount.value : key;
+    const value = Number(raw);
+    // Reject fractional or exponential input before number rounding can hide it.
+    const whole = /^\+?\d+(?:\.0+)?$/.test(raw);
+    return { key, value, valid: whole && Number.isSafeInteger(value) && value > 0 };
   }
   function refresh() {
     const {key, value, valid} = selection();
@@ -37,6 +40,11 @@
     wrap.hidden = !custom;
     amount.disabled = !custom;
     amount.required = custom;
+    const invalidInput = custom && !valid && (amount.value !== '' || amount.validity.badInput);
+    const error = $('amountError');
+    amount.setAttribute('aria-invalid', String(invalidInput));
+    error.hidden = !invalidInput;
+    error.textContent = invalidInput ? 'Enter a positive whole-rupee amount within the supported range.' : '';
     $('amountText').textContent = valid ? format.format(value) : '—';
     const link = checkoutUrl(key);
     button.disabled = !valid || !link;
@@ -81,6 +89,6 @@
     trigger.setAttribute('aria-expanded', String(!menu.hidden));
   });
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', event => {if (event.key === 'Escape') closeMenu();});
+  document.addEventListener('keydown', event => {if (event.key === 'Escape' && !menu.hidden) { closeMenu(); trigger.focus(); }});
   $('year').textContent = new Date().getFullYear();
 })();
