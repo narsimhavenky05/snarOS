@@ -19,3 +19,8 @@
 @media(max-width:900px){:root{--bar:70px}}
 
 #portal[hidden],#handbook[hidden]{display:none!important}
+
+/* Donation entry: keep eight-item navigation within the shared header. */
+.desktop-nav a.support-link,.mobile-nav a.support-link{color:var(--mint);font-weight:700}
+@media(min-width:901px) and (max-width:1360px){.site-header{gap:14px;padding-left:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px)}.desktop-nav{gap:clamp(10px,1.1vw,16px)}.site-header .brand small,.site-header .status-pill{display:none}}
+.footer-cta a[href="donate.html"]{margin-top:10px}

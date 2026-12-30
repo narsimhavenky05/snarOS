@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+  <meta name="description" content="Help support snarOS, an independent operating system engineering project. Learn where voluntary contributions can make a difference.">
+  <meta property="og:title" content="Support snarOS — Independent Operating System">
+  <meta property="og:description" content="Support the engineering, testing and documentation behind snarOS.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="snarOS">
+  <meta property="og:url" content="https://snaros.com/donate.html">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://snaros.com/donate.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="donate.css">
+  <script src="donate.js" defer></script>
+  <title>Support snarOS | Donate</title>
+</head>
+<body class="donation-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-glow" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html#home" aria-label="snarOS homepage"><span class="brand-icon">s<span class="brand-cursor">_</span></span><span>snar<span class="brand-os">OS</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html#home">Overview</a><a href="index.html#roadmap">Roadmap</a><a href="index.html#handbook">Handbook</a><a href="index.html#architecture">Architecture</a><a href="index.html#devlog">Devlog</a><a href="index.html#lab">Kernel lab</a><a href="index.html#about">About</a><a href="donate.html" class="active support-link" aria-current="page">Donate</a>
+    </nav>
+    <div class="header-actions"><button type="button" class="icon-btn" id="themeBtn" title="Switch color theme" aria-label="Switch color theme">☾</button><button type="button" class="icon-btn mobile-menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">☰</button></div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+    <a href="index.html#home">Overview</a><a href="index.html#roadmap">Roadmap</a><a href="index.html#handbook">Handbook</a><a href="index.html#architecture">Architecture</a><a href="index.html#devlog">Devlog</a><a href="index.html#lab">Kernel lab</a><a href="index.html#about">About</a><a href="donate.html" class="support-link" aria-current="page">Donate</a>
+  </nav>
+  <main id="main" class="donation-main">
+    <section class="donate-hero section" aria-labelledby="hero-title">
+      <div class="donate-intro">
+        <div class="eyebrow"><span class="signal-dot"></span> SUPPORT INDEPENDENT SYSTEMS ENGINEERING</div>
+        <h1 id="hero-title">Help build an<br> independent<br><span class="gradient-text">operating system.</span></h1>
+        <p class="donate-lead">snarOS is being built from the ground up in India. Your voluntary support can help turn an ambitious operating system project into a more thoroughly tested, documented and reliable system.</p>
+        <div class="donate-traits"><span>Independent development</span><span>Engineering-first</span><span>Long-term vision</span></div>
+        <a class="inline-link" href="index.html#roadmap">Explore the development roadmap ↗</a>
+      </div>
+      <aside class="donate-card" aria-labelledby="donate-title">
+        <div class="donate-card-top"><span class="donate-mark" aria-hidden="true">♡</span><span class="donate-kind">ONE-TIME SUPPORT · INR</span></div>
+        <h2 id="donate-title">Support snarOS</h2>
+        <p>Explore contribution amounts. Payments will open when a verified checkout is connected.</p>
+        <form id="donateForm">
+          <fieldset class="amounts"><legend>Suggested amounts (₹)</legend>
+            <div class="amount-options">
+              <label><input type="radio" name="preset" value="100"><span>₹100</span></label>
+              <label><input type="radio" name="preset" value="250" checked><span>₹250</span></label>
+              <label><input type="radio" name="preset" value="500"><span>₹500</span></label>
+              <label><input type="radio" name="preset" value="1000"><span>₹1,000</span></label>
+              <label><input type="radio" name="preset" value="2500"><span>₹2,500</span></label>
+              <label><input type="radio" name="preset" value="custom"><span>Custom</span></label>
+            </div>
+          </fieldset>
+          <div id="customWrap" hidden><label class="custom-label" for="customAmount">Custom amount (₹)</label><input id="customAmount" name="customAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="Enter amount" disabled></div>
+          <div class="donate-total"><span>Selected amount</span><strong id="amountText">₹250</strong></div>
+          <button type="submit" id="checkoutBtn" class="btn primary donate-button" disabled>Payments not enabled</button>
+          <p id="paymentStatus" class="payment-status" role="status">Donations are not open yet. No payment is collected.</p>
+          <noscript><p>JavaScript is required to use the contribution options.</p></noscript>
+        </form>
+        <p class="donate-disclaimer">Voluntary support, not a purchase, subscription or investment. No payment details are collected on this website.</p>
+      </aside>
+    </section>
+    <section class="section section-boundary donate-use" aria-labelledby="use-title">
+      <div class="section-head"><div><h2 id="use-title">What your support <em>can help fund.</em></h2><p>Potential development expenses, not claims of money already spent.</p></div></div>
+      <div class="fund-grid">
+        <article><span class="fund-symbol" aria-hidden="true">[ HW ]</span><h3>Hardware & testing</h3><p>Physical test devices, storage media and compatibility testing beyond virtual machines.</p></article>
+        <article><span class="fund-symbol" aria-hidden="true">[ CI ]</span><h3>Development infrastructure</h3><p>Build automation, continuous integration, debugging tools and project hosting.</p></article>
+        <article><span class="fund-symbol" aria-hidden="true">[ SEC ]</span><h3>Security & reliability</h3><p>Code review, regression tests, fault analysis and security research as development advances.</p></article>
+        <article><span class="fund-symbol" aria-hidden="true">[ DOC ]</span><h3>Documentation & learning</h3><p>Engineering documentation, reproducible examples and technical reference materials.</p></article>
+      </div>
+    </section>
+    <section class="section section-boundary support-other" aria-labelledby="other-title">
+      <div><h2 id="other-title">Support beyond <em>money.</em></h2><p>Review documentation, report reproducible issues, share feedback and follow development. Useful contributions are welcome even without a donation.</p><a href="index.html#devlog" class="btn secondary">Follow the development log ↗</a> <a href="index.html#handbook" class="inline-link">Read documentation ↗</a> <a href="https://github.com/narsimhavenky05/snarOS_operating_system" class="inline-link" rel="noopener noreferrer">View GitHub repository ↗</a></div>
+      <div class="transparency-card"><h3>Funding transparency</h3><p>No verified funding totals or spending records are published on this page yet. Any future reports should reflect confirmed receipts and documented expenses, rather than estimated support.</p><a href="index.html#about" class="inline-link">About the project ↗</a></div>
+    </section>
+    <section class="section section-boundary donate-faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked <em>questions.</em></h2>
+      <details><summary>Is snarOS ready for everyday use?</summary><p>No. snarOS is an experimental operating system under active development. Support does not guarantee a particular release date or production-grade features.</p></details>
+      <details><summary>Does contributing grant ownership or a license?</summary><p>No. Voluntary support does not grant equity, ownership, access to a future paid product, or a promise of financial returns.</p></details>
+      <details><summary>Are contributions tax-deductible?</summary><p>No tax exemption or charitable status is claimed on this page. Do not assume a tax deduction applies.</p></details>
+      <details><summary>How are payments handled?</summary><p id="paymentFaq">Payments are not enabled yet. Once a verified checkout is configured, its provider will handle the payment. snarOS does not ask for your card or banking credentials on this page.</p></details>
+    </section>
+  </main>
+  <footer class="footer"><a href="index.html#home" class="brand"><span class="brand-icon">s_</span><span>snar<span class="brand-os">OS</span></span></a><p>Independent operating system engineering. © <span id="year">2026</span> snarOS.</p><a href="index.html#about">About snarOS</a></footer>
+</body>
+</html>

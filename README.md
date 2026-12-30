@@ -27,3 +27,9 @@ Place the files at the root of your static host, with index.html as the entry pa
 ## Evidence
 
 The homepage console is illustrative. Historical task percentages come from manually recorded reports. The handbook distinguishes reviewed source, simulated hardware tests and planned work. A source edit does not automatically update the handbook or roadmap. Update both when a new result is established.
+
+## Donations
+
+`donate.html` is a standalone support page using the shared site theme. `donate.css` styles the page; `donate.js` handles amount selection, payment availability, theme and mobile navigation. The Donate link appears in the shared homepage/handbook navigation and the sitemap includes the donation URL.
+
+Payment collection is intentionally disabled until the verified hosted checkout URLs are entered in the `CHECKOUT` mapping in donate.js. Each fixed denomination needs its own matching provider-generated HTTPS payment link. The custom link must support a customer-entered amount at checkout. Test the recipient, amount, success/failure behavior and applicable compliance requirements before enabling any link. Never commit bank credentials, private API keys or webhook secrets. This static website does not verify payment completion, issue tax receipts or maintain donation totals. Do not claim a donation succeeded unless verified through the payment provider.
