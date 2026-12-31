@@ -89,12 +89,12 @@ class Page(HTMLParser):
         expected={"'self'"}|{"'sha256-"+b64encode(sha256(x.encode()).digest()).decode()+"'" for x in self.inline_json}
         if set(policy.get("script-src","").split())!=expected: fail(name,"script CSP/hash mismatch")
         if self.referrers!=["no-referrer"]: fail(name,"no-referrer policy missing")
-        expected_src={"index.html":{"data.js","app.js","handbook.js"},"donate.html":{"donate.js"}}[name]
+        expected_src={"index.html":{"data.js","app.js","handbook.js"},"donate.html":{"donate.js"},"future-desktop.html":{"future-model.js","future-desktop.js"}}[name]
         if Counter(urlsplit(x).path for x in self.scripts)!=Counter(expected_src): fail(name,"unexpected runtime script list")
         if self.path.read_text().lower().find("content-security-policy")>self.path.read_text().lower().find("<script"): fail(name,"CSP must precede scripts")
 
 pages={}
-for name in ("index.html","donate.html"):
+for name in ("index.html","donate.html","future-desktop.html"):
     p=Page(ROOT/name);p.feed((ROOT/name).read_text(encoding="utf-8"));p.close();p.checks()
     pages[name]=p
     for identifier,count in Counter(p.ids).items():
@@ -135,10 +135,10 @@ try:
 except (ValueError,KeyError,TypeError,IndexError) as exc:
     fail("data.js","invalid snapshot data: "+str(exc))
 
-for name in ("app.js","donate.js","handbook.js"):
+for name in ("app.js","donate.js","handbook.js","future-model.js","future-desktop.js"):
     t=(ROOT/name).read_text()
     if re.search(r"\b(?:innerHTML|outerHTML|insertAdjacentHTML|eval)\s*[=(]|document\.write\s*\(",t): fail(name,"unsafe HTML or code evaluation sink")
-for name in ("styles.css","handbook.css","donate.css"):
+for name in ("styles.css","handbook.css","donate.css","future-desktop.css"):
     if re.search(r"@import\b|url\(\s*['\"]?(?:https?:|//)",(ROOT/name).read_text(),re.I): fail(name,"unexpected external CSS dependency")
 
 PATTERNS={
