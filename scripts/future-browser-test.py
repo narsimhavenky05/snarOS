@@ -34,8 +34,13 @@ class Browser:
     def js(self,script,*args):return self.run('POST','/execute/sync',{'script':script,'args':args})
     def find(self,selector):
         return self.run('POST','/element',{'using':'css selector','value':selector})['element-6066-11e4-a52e-4f735466cecf']
-    def click(self,selector): self.run('POST','/element/'+self.find(selector)+'/click',{})
-    def type(self,selector,text):self.run('POST','/element/'+self.find(selector)+'/value',{'text':text})
+    def click(self,selector):
+        self.js('document.querySelector(arguments[0]).scrollIntoView({block:"center",inline:"nearest",behavior:"instant"})',selector)
+        time.sleep(.25)
+        self.run('POST','/element/'+self.find(selector)+'/click',{})
+    def type(self,selector,text):
+        self.js('document.querySelector(arguments[0]).scrollIntoView({block:"center",behavior:"instant"})',selector)
+        self.run('POST','/element/'+self.find(selector)+'/value',{'text':text})
     def go(self,url):self.run('POST','/url',{'url':url})
     def size(self,w,h):self.run('POST','/window/rect',{'width':w,'height':h})
     def text(self,selector):return self.js('return document.querySelector(arguments[0]).textContent',selector)
@@ -52,6 +57,8 @@ def test(b,base):
     wait(lambda:b.shown('.sim-window[data-app=files]'))
     assert 'Interactive Concept' in b.text('h1')
     # File system, navigation, preview.
+    b.js('document.querySelector("#desktop").scrollIntoView({block:"center",behavior:"instant"})')
+    time.sleep(.3)
     b.click('.file-row:first-of-type') # first item is Welcome.txt
     assert 'simulated desktop' in b.text('.file-preview')
     b.click('.file-sidebar button:nth-child(3)')
