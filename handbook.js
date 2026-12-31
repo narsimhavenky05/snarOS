@@ -13,15 +13,18 @@ function labs(){
 let n=$('bytes').valueAsNumber,s=Math.ceil(n/512);
 $('size').textContent=Number.isInteger(n)&&$('bytes').validity.valid?s+' payload sectors · '+(s+1)*512+' image bytes · '+(512*s-n)+' padding bytes'+(s>54?' · Overlaps loader at 0x7C00':''):'Enter 1 to 100,000,000 whole bytes.'
 let r=$('row').valueAsNumber,c=$('col').valueAsNumber,g=$('glyph').value.charCodeAt(0),i=r*80+c;
-$('address').textContent=Number.isInteger(i)&&$('row').validity.valid&&$('col').validity.valid&&g>=32&&g<=126?'Cell '+i+' · '+hex(0xb8000+i*2)+' · word 0x0F'+g.toString(16).toUpperCase():'Use row 0–24, column 0–79 and one printable ASCII character.'
+$('address').textContent=Number.isInteger(r)&&Number.isInteger(c)&&$('row').validity.valid&&$('col').validity.valid&&$('glyph').value.length===1&&g>=32&&g<=126?'Cell '+i+' · '+hex(0xb8000+i*2)+' · word 0x0F'+g.toString(16).toUpperCase():'Use row 0–24, column 0–79 and one printable ASCII character.'
 $('letter').textContent='Scan code 0x1E → '+($('shift').checked!==$('caps').checked?'A (0x41)':'a (0x61)')}
 $('handbook').addEventListener('input',labs);labs()
 
 $('menuBtn').addEventListener('click',()=>menu(false));
 const title=document.title;
+document.querySelector('.skip-link').addEventListener('click',e=>{const target=$(e.currentTarget.hash.slice(1));if(target&&!target.closest('[hidden]')){e.preventDefault();target.focus();target.scrollIntoView({block:'start'});}});
 function route(){
  const key=location.hash.slice(1),book=$('handbook'),target=$(key);
- const reading=!!target && (target===book||sections.includes(target));
+ const article=$('handbook-content');
+ const reading=!!target && (target===book||target===article||sections.includes(target));
+ document.querySelector('.skip-link').href=reading?'#handbook-content':'#main';
  if($('phaseDialog').open)$('phaseDialog').close();
  menu(false);
  $('portal').hidden=reading;
@@ -30,7 +33,7 @@ function route(){
  $('mobileNav').hidden=true;
  $('menuBtn').setAttribute('aria-expanded','false');
  document.querySelectorAll('.desktop-nav a, #mobileNav a').forEach(a=>a.classList.toggle('active',a.hash===(reading?'#handbook':location.hash||'#home')));
- document.title=reading?'snarOS · Engineering handbook — Phase 45':title;
+ document.title=reading?'snarOS · Engineering handbook — Phase '+window.SNAROS_DATA.projectMeta.latestPhase:title;
  const light=document.documentElement.classList.contains('light');
 
  $('themeBtn').textContent=light?'☀':'☾';

@@ -2,11 +2,11 @@
 window.SNAROS_DATA = {
   "projectMeta": {
     "repository": "https://github.com/narsimhavenky05/snarOS_operating_system",
-    "revision": "ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
-    "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214",
-    "checkpoint": "29 Dec 2026",
-    "latestPhase": 45,
-    "notice": "45 numbered implementation phases recorded: 17 historical i686 and 28 active x86-64. Not a percentage of production OS completion. Early phases 1–15 are reconstructed from commit chronology, not individual phase tags."
+    "revision": "65a5f9cb66f3f6ffbd8c4bb1361826196afd7172",
+    "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375",
+    "checkpoint": "30 Dec 2026",
+    "latestPhase": 55,
+    "notice": "55 numbered implementation phases recorded: 17 historical i686 and 38 active x86-64. Not a percentage of production OS completion. Early phases 1–15 are reconstructed from commit chronology, not individual phase tags."
   },
   "tracks": [
     {
@@ -36,6 +36,10 @@ window.SNAROS_DATA = {
     {
       "id": "storage",
       "label": "Storage & filesystems"
+    },
+    {
+      "id": "shell",
+      "label": "Shell & scripting"
     }
   ],
   "phases": [
@@ -362,8 +366,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/68be169f77f63abd0e6d4e7390d0292be6c31e84",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase18-x86-64-uefi.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 19,
@@ -381,8 +385,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/fae4d5e81e87060b2e1161cfc8638c1486ae9c98",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase19-x86-64-cpu-foundation.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 20,
@@ -400,8 +404,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/213812b4c2bfa46dd3d41adfaddb1d2a9ce48899",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase20-x86-64-physical-memory.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 21,
@@ -419,8 +423,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/a941abe1c0cf3860fc28a7b5446e8cdba212ab3d",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase21-x86-64-virtual-memory.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 22,
@@ -437,8 +441,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/320c7e506b53ea061ca12dec94f9606ca4e14899",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase22-23-x86-64-heap-local-apic.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 23,
@@ -455,8 +459,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/320c7e506b53ea061ca12dec94f9606ca4e14899",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase22-23-x86-64-heap-local-apic.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 24,
@@ -473,8 +477,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 25,
@@ -491,8 +495,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 26,
@@ -509,8 +513,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 27,
@@ -527,8 +531,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 28,
@@ -545,8 +549,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 29,
@@ -563,8 +567,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 30,
@@ -581,8 +585,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 31,
@@ -599,8 +603,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 32,
@@ -617,8 +621,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 33,
@@ -635,8 +639,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 34,
@@ -653,8 +657,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 35,
@@ -671,8 +675,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 36,
@@ -689,8 +693,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 37,
@@ -707,8 +711,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 38,
@@ -725,8 +729,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 39,
@@ -743,8 +747,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 40,
@@ -761,8 +765,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 41,
@@ -779,8 +783,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 42,
@@ -797,8 +801,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 43,
@@ -816,8 +820,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 44,
@@ -835,8 +839,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     },
     {
       "id": 45,
@@ -854,8 +858,188 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
-      "verification": "Implemented in source; the current x86-64 strict build, hosted checks and OVMF regression suite passed for the pinned revision.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52576107214"
+      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+    },
+    {
+      "id": 46,
+      "track": "storage",
+      "title": "Offline filesystem integrity checker",
+      "summary": "Validate the dedicated FAT32 image outside the kernel",
+      "items": [
+        "Inspect GPT and reserved sectors against the generated template",
+        "Verify FAT mirrors, flags, directory entries, exact chain lengths and VFAT checksums",
+        "Detect cycles, cross-links and orphaned allocated clusters"
+      ],
+      "limitation": "Known generated image layout only; no arbitrary FAT repair, content authentication or physical disk support.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3653070a6de7dc7dc6df7fe0014b3701e28af80b",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/3653070a6de7dc7dc6df7fe0014b3701e28af80b/docs/phase46-50-storage-reliability.md",
+      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+    },
+    {
+      "id": 47,
+      "track": "storage",
+      "title": "Pre-session recovery snapshots",
+      "summary": "Preserve a validated recoverable disk candidate",
+      "items": [
+        "Cooperative launcher lock and validated pre-launch snapshot",
+        "Flush temporary snapshot before replacing previous image",
+        "Separate recovered image without overwriting the original"
+      ],
+      "limitation": "One pre-session snapshot; changes since launch may be lost. Not per-operation journaling or automatic rollback.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3653070a6de7dc7dc6df7fe0014b3701e28af80b",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/3653070a6de7dc7dc6df7fe0014b3701e28af80b/docs/phase46-50-storage-reliability.md",
+      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+    },
+    {
+      "id": 48,
+      "track": "storage",
+      "title": "Long filenames and directory expansion",
+      "summary": "Extend the supported FAT32 directory subset",
+      "items": [
+        "Support bounded VFAT name records and deterministic short aliases",
+        "Validate ordinal, checksum, terminator and padding",
+        "Grow directory chains when contiguous slots are unavailable"
+      ],
+      "limitation": "Uppercase ASCII subset, up to 26 characters; no full Unicode or arbitrary external layouts. Paths: 120 bytes/eight components; files: 64 KiB.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3653070a6de7dc7dc6df7fe0014b3701e28af80b",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/3653070a6de7dc7dc6df7fe0014b3701e28af80b/docs/phase46-50-storage-reliability.md",
+      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+    },
+    {
+      "id": 49,
+      "track": "storage",
+      "title": "Bounded sector cache",
+      "summary": "Reuse completed device reads",
+      "items": [
+        "32 direct-mapped 512-byte cache lines (16 KiB payload)",
+        "Invalidate affected line after write and all lines after error",
+        "Expose hit and miss counters through disk command"
+      ],
+      "limitation": "Synchronous single-device/single-writer design; no asynchronous I/O, measured throughput claim or write-back cache.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3653070a6de7dc7dc6df7fe0014b3701e28af80b",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/3653070a6de7dc7dc6df7fe0014b3701e28af80b/docs/phase46-50-storage-reliability.md",
+      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+    },
+    {
+      "id": 50,
+      "track": "storage",
+      "title": "File copy and move",
+      "summary": "Copy and verify a regular file before removing its source",
+      "items": [
+        "cp copies a regular file to a new path",
+        "mv verifies copied data through VFS before deleting source",
+        "Regression covers conflicts and persistence across boots"
+      ],
+      "limitation": "Move is non-atomic; an error may leave both copies. No recursive directories or permission preservation.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3653070a6de7dc7dc6df7fe0014b3701e28af80b",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/3653070a6de7dc7dc6df7fe0014b3701e28af80b/docs/phase46-50-storage-reliability.md",
+      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+    },
+    {
+      "id": 51,
+      "track": "io",
+      "title": "Interactive startup and shell controls",
+      "summary": "Improve the prompt, history and QEMU session controls",
+      "items": [
+        "Single visible welcome after startup tests; early diagnostics remain serial",
+        "Blinking cursor and last 16 nonempty commands; bounded tree traversal",
+        "QEMU launcher shutdown, exit and reboot request after disk flush"
+      ],
+      "limitation": "QEMU launcher controls only; not physical ACPI power management. History is in memory, serial logs may contain typed input; never type secrets.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/a1d2bda2be4a57bdc442d8364e5704cc869f92c6",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/a1d2bda2be4a57bdc442d8364e5704cc869f92c6/docs/phase51-shell.md",
+      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+    },
+    {
+      "id": 52,
+      "track": "shell",
+      "title": "Command-line editing",
+      "summary": "Edit input at the cursor instead of only at the end",
+      "items": [
+        "Decode extended keyboard make codes",
+        "Maintain input cursor and length independently",
+        "Left/right, Home/End, Delete and Backspace; preserve history navigation"
+      ],
+      "limitation": "127 printable ASCII characters; assumes enough visible framebuffer rows; serial redraws are not cursor-aware.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172/docs/phase52-55-shell.md",
+      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+    },
+    {
+      "id": 53,
+      "track": "shell",
+      "title": "Tab completion",
+      "summary": "Complete built-in commands and mounted filesystem names",
+      "items": [
+        "Complete from command/path prefixes",
+        "Find common prefix for multiple matches",
+        "Append slash for directories; handle case-insensitive matching"
+      ],
+      "limitation": "At end of line only; no alternatives list or quoted-argument parsing.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172/docs/phase52-55-shell.md",
+      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+    },
+    {
+      "id": 54,
+      "track": "shell",
+      "title": "Command chaining and output redirection",
+      "summary": "Validate and execute bounded semicolon-separated commands",
+      "items": [
+        "Syntax pass before execution, up to eight commands per line",
+        "Single quotes preserve literal operators",
+        "Text redirection for echo, pwd and cat using > and >>"
+      ],
+      "limitation": "No rollback, pipes, conditional chains, input redirection or expansion. Redirection can overwrite files; cat reads at most 4096 bytes.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172/docs/phase52-55-shell.md",
+      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+    },
+    {
+      "id": 55,
+      "track": "shell",
+      "title": "Bounded script interpreter",
+      "summary": "Run an allowlisted text script from the mounted filesystem",
+      "items": [
+        "Read a snapshot of at most 4096 bytes and validate all lines before execution",
+        "Accept LF/CRLF, tabs and whole-line comments; 64 lines/127 characters each",
+        "Allowlist basic read/diagnostic commands; reject nested source, power and program launch"
+      ],
+      "limitation": "No loops, variables or POSIX compatibility; allowed redirection may overwrite files. Review scripts before running.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172/docs/phase52-55-shell.md",
+      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
     }
   ],
   "verified": [
@@ -892,13 +1076,13 @@ window.SNAROS_DATA = {
     {
       "icon": "DISK",
       "title": "Persistent storage",
-      "text": "PCI, VirtIO, VFS and bounded FAT32 reads/writes on a dedicated QEMU disk.",
+      "text": "PCI, VirtIO, bounded FAT32 persistence, offline checks, recovery snapshots, long filenames and read cache.",
       "status": "verified"
     },
     {
       "icon": "SHELL",
       "title": "Interactive shell",
-      "text": "Keyboard input, framebuffer text, disk navigation, file operations and executable launch.",
+      "text": "Keyboard and framebuffer text, history, tree, editing, Tab completion, chaining, text redirection and bounded scripts.",
       "status": "verified"
     },
     {
@@ -911,11 +1095,11 @@ window.SNAROS_DATA = {
   "nextTracks": [
     {
       "title": "Filesystem reliability",
-      "text": "Consistency checking, recovery, timestamps, long filenames and directory growth."
+      "text": "Per-operation crash consistency, full VFAT interoperability, timestamps, permissions, stronger recovery and integrity guarantees."
     },
     {
       "title": "Storage & devices",
-      "text": "Asynchronous I/O, block cache, physical storage controller drivers and hardware testing."
+      "text": "Asynchronous I/O, scalable/write-back caching, physical storage controller drivers and hardware validation."
     },
     {
       "title": "Userspace foundations",
@@ -944,6 +1128,11 @@ window.SNAROS_DATA = {
   ],
   "architecture": [
     {
+      "phase": 55,
+      "name": "Interactive kernel shell",
+      "detail": "Bounded command editing, autocomplete, chaining, redirection and scripts"
+    },
+    {
       "phase": 35,
       "name": "User programs",
       "detail": "Static ELF64 programs and isolated process lifecycle"
@@ -954,9 +1143,9 @@ window.SNAROS_DATA = {
       "detail": "Custom int 0x80 ABI and file descriptors"
     },
     {
-      "phase": 45,
+      "phase": 50,
       "name": "VFS & persistent filesystem",
-      "detail": "Bounded FAT32 mutations and disk commands"
+      "detail": "FAT32 persistence, directory growth, read cache and bounded copying"
     },
     {
       "phase": 42,
@@ -985,6 +1174,30 @@ window.SNAROS_DATA = {
     }
   ],
   "devlog": [
+    {
+      "date": "2026-12-30",
+      "kind": "x86-64",
+      "phase": 55,
+      "title": "Phases 52–55 · Advanced shell",
+      "description": "Cursor editing, completion, command chaining, redirection and bounded script interpreter.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "x86-64",
+      "phase": 51,
+      "title": "Phase 51 · Interactive startup",
+      "description": "Welcome screen, blinking cursor, history, tree traversal and QEMU-only power controls.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/a1d2bda2be4a57bdc442d8364e5704cc869f92c6"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "x86-64",
+      "phase": 50,
+      "title": "Phases 46–50 · Storage reliability",
+      "description": "Offline checker, pre-session snapshots, bounded long names, directory expansion, cache, copy and move.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3653070a6de7dc7dc6df7fe0014b3701e28af80b"
+    },
     {
       "date": "2026-12-29",
       "kind": "x86-64",
@@ -1186,8 +1399,12 @@ window.SNAROS_DATA = {
       "[  OK  ] Writable disk / file syscalls"
     ],
     [
+      "success",
+      "[  OK  ] Storage reliability / shell editing"
+    ],
+    [
       "dim",
-      "[ TEST ] Phase 41–45 regression passed"
+      "[ TEST ] Phase 52–55 regression passed"
     ],
     [
       "",
@@ -1195,7 +1412,7 @@ window.SNAROS_DATA = {
     ],
     [
       "success",
-      "snarOS · Phase 45 checkpoint"
+      "snarOS · Phase 55 checkpoint"
     ]
   ]
 };

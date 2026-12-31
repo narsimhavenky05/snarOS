@@ -5,7 +5,8 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 from hashlib import sha256
 from base64 import b64encode
-import re, sys, zipfile
+import re, sys, zipfile, json
+from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -25,8 +26,16 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=False)
         self.path=path; self.policies=[]; self.referrers=[]; self.inline_json=[]
         self.in_json=False; self.json_parts=[]; self.scripts=[]
+        self.ids=[]; self.anchors=[]; self.refs=[]; self.section_ids=[]
     def handle_starttag(self, tag, attrs):
         a=dict(attrs); p=self.path.name
+        if len(a)!=len(attrs): fail(p,"duplicate HTML attribute")
+        if a.get("id"):
+            self.ids.append(a["id"])
+            if tag=="section": self.section_ids.append(a["id"])
+        for key in ("aria-controls","aria-labelledby","aria-describedby","for"):
+            self.refs.extend((a.get(key) or "").split())
+        if tag=="a" and a.get("href"): self.anchors.append(a["href"])
         if any(k.startswith("on") for k in a): fail(p,"inline event handler")
         if "style" in a or tag=="style": fail(p,"inline style not allowed")
         if tag in {"base","iframe","frame","object","embed"}: fail(p,"disallowed element "+tag)
@@ -81,11 +90,51 @@ class Page(HTMLParser):
         if set(policy.get("script-src","").split())!=expected: fail(name,"script CSP/hash mismatch")
         if self.referrers!=["no-referrer"]: fail(name,"no-referrer policy missing")
         expected_src={"index.html":{"data.js","app.js","handbook.js"},"donate.html":{"donate.js"}}[name]
-        if {urlsplit(x).path for x in self.scripts}!=expected_src: fail(name,"unexpected runtime script list")
+        if Counter(urlsplit(x).path for x in self.scripts)!=Counter(expected_src): fail(name,"unexpected runtime script list")
         if self.path.read_text().lower().find("content-security-policy")>self.path.read_text().lower().find("<script"): fail(name,"CSP must precede scripts")
 
+pages={}
 for name in ("index.html","donate.html"):
-    p=Page(ROOT/name);p.feed((ROOT/name).read_text(encoding="utf-8"));p.checks()
+    p=Page(ROOT/name);p.feed((ROOT/name).read_text(encoding="utf-8"));p.close();p.checks()
+    pages[name]=p
+    for identifier,count in Counter(p.ids).items():
+        if count>1: fail(name,"duplicate ID "+identifier)
+    for identifier in sorted(set(p.refs)-set(p.ids)):
+        fail(name,"missing ARIA/label target "+identifier)
+for name,p in pages.items():
+    for href in p.anchors:
+        u=urlsplit(href)
+        if u.scheme or u.netloc: continue
+        target=(ROOT/unquote(u.path).lstrip("/")).resolve() if u.path else p.path
+        if not target.is_relative_to(ROOT) or not target.is_file():
+            fail(name,"missing/escaping local link "+href)
+        elif u.fragment and target.name in pages and unquote(u.fragment) not in pages[target.name].ids:
+            fail(name,"missing local fragment "+href)
+# The roadmap and handbook must describe the same verified source checkpoint.
+try:
+    raw=(ROOT/"data.js").read_text(encoding="utf-8")
+    snapshot=json.loads(raw[raw.index("{"):raw.rindex("}")+1])
+    phases=snapshot["phases"]; meta=snapshot["projectMeta"]
+    ids=[x["id"] for x in phases]
+    if ids!=list(range(1,len(ids)+1)) or not ids or meta["latestPhase"]!=ids[-1]:
+        fail("data.js","phase IDs/latest checkpoint are inconsistent")
+    chapters={x for x in pages["index.html"].section_ids if x.startswith("implementation-phase-")}
+    expected_chapters={f"implementation-phase-{i}" for i in ids}
+    if chapters!=expected_chapters:
+        fail("index.html","roadmap and implementation chapters differ")
+    links=set(pages["index.html"].anchors)
+    if not {"#"+x for x in expected_chapters}<=links:
+        fail("index.html","one or more implementation chapter links missing")
+    html=(ROOT/"index.html").read_text(encoding="utf-8")
+    active=sum(x["status"]=="complete" for x in phases)
+    for tag,value in [("metricPhases",len(ids)),("metricComplete",active),("metricActive",meta["latestPhase"]),("progressPct",len(ids))]:
+        if not re.search(r'id="'+tag+r'"[^>]*>\s*'+str(value)+r'\s*</',html):
+            fail("index.html","stale fallback metric "+tag)
+    if meta["repository"]+"/commit/"+meta["revision"] not in links or meta["ci"] not in links:
+        fail("index.html","latest source/CI evidence absent")
+except (ValueError,KeyError,TypeError,IndexError) as exc:
+    fail("data.js","invalid snapshot data: "+str(exc))
+
 for name in ("app.js","donate.js","handbook.js"):
     t=(ROOT/name).read_text()
     if re.search(r"\b(?:innerHTML|outerHTML|insertAdjacentHTML|eval)\s*[=(]|document\.write\s*\(",t): fail(name,"unsafe HTML or code evaluation sink")
@@ -115,5 +164,5 @@ if archive.exists():
                 if not i.is_dir(): scan(archive.name+":"+i.filename,z.read(i))
 if errors:
     print("\n".join(errors),file=sys.stderr);sys.exit(1)
-print("PASS: static CSP, resource/link policy, DOM sink checks and common credential patterns")
+print("PASS: static CSP, resource/link policy, DOM sink checks, credential patterns, anchors, ARIA targets and phase consistency")
 print("Scope: current public files and historical ZIP; not Git history, HTTP headers, account controls or a penetration-test guarantee.")
