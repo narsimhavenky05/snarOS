@@ -122,7 +122,7 @@ def test(b,base):
     # Fullscreen, application catalog and persistent cross-app workflows.
     b.click('#fullscreen-toggle')
     wait(lambda:b.js('return document.fullscreenElement!==null||document.body.classList.contains("immersive-fallback")'))
-    assert b.js('return document.querySelector("#fullscreen-toggle").getAttribute("aria-pressed")==="true"')
+    wait(lambda:b.js('return document.querySelector("#fullscreen-toggle").getAttribute("aria-pressed")==="true"'))
     b.click('#fullscreen-toggle')
     wait(lambda:b.js('return !document.fullscreenElement&&!document.body.classList.contains("immersive-fallback")'))
     # Create file in Atlas, edit in Draft, then read through Shell.
