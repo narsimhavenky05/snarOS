@@ -142,7 +142,8 @@ def test(b,base):
     assert b.js('return document.querySelectorAll("#launcher-apps button").length')==28
     b.type('#launcher-filter','Calculate');b.click('#launcher-apps button')
     b.assert_shown('.sim-window[data-app=calculator]')
-    b.js('document.querySelector("[aria-label=\"First number\"]").value="7";document.querySelector("[aria-label=\"Second number\"]").value="5"')
+    for field,value in [('[aria-label="First number"]','7'),('[aria-label="Second number"]','5')]:
+        b.run('POST','/element/'+b.find(field)+'/clear',{});b.type(field,value)
     b.click('.sim-window[data-app=calculator] .app-action')
     assert b.text('.calc-display')=='12'
     b.click('.sim-window[data-app=calculator] .close-window')
