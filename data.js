@@ -1179,7 +1179,7 @@ window.SNAROS_DATA = {
       "kind": "x86-64",
       "phase": 55,
       "title": "Phases 52–55 · Advanced shell",
-      "description": "Cursor editing, completion, command chaining, redirection and bounded script interpreter.",
+      "description": "Phase 52 lets you edit a line, 53 completes names with Tab, 54 chains commands and redirects output, and 55 runs short scripts.",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172"
     },
     {
@@ -1346,31 +1346,31 @@ window.SNAROS_DATA = {
   "bootSteps": [
     {
       "title": "UEFI firmware",
-      "description": "OVMF locates the EFI boot application on the system partition."
+      "description": "QEMU starts OVMF, the virtual computer’s firmware. OVMF finds the EFI application on the boot disk and starts it."
     },
     {
       "title": "ELF64 loader",
-      "description": "The loader validates and loads the kernel segments."
+      "description": "The loader checks the kernel file and copies its segments into memory. The ELF64 header tells it where to begin execution."
     },
     {
       "title": "Firmware information",
-      "description": "Obtain UEFI memory descriptors and GOP framebuffer information."
+      "description": "The loader collects a map of usable and reserved memory and the location of the screen’s pixel buffer. The kernel will need both after the handoff."
     },
     {
       "title": "Exit boot services",
-      "description": "Finalize memory-map handoff and leave firmware boot services."
+      "description": "The loader gets the final memory map and ends UEFI boot services. From here the kernel must manage memory itself."
     },
     {
       "title": "Kernel entry",
-      "description": "Enter the freestanding x86-64 kernel and establish CPU/interrupt state."
+      "description": "The 64-bit kernel sets up the processor and registers handlers so it can respond to faults and hardware events."
     },
     {
       "title": "Memory & devices",
-      "description": "Initialize memory management, APIC, timers, scheduler and storage."
+      "description": "The kernel sets up memory protection, timers and scheduling. It also connects the virtual disk to the filesystem so commands can find files by name."
     },
     {
       "title": "Kernel shell",
-      "description": "The interactive console can inspect and modify the supported test filesystem."
+      "description": "The shell is ready for keyboard input. In the QEMU guest, type pwd to display the current directory or ls to list its contents. This browser walkthrough ends here."
     }
   ],
   "bootLines": [
