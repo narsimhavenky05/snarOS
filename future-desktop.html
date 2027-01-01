@@ -15,39 +15,40 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=future1">
-<link rel="stylesheet" href="future-desktop.css?v=1">
-<script src="future-model.js?v=1" defer></script>
-<script src="future-desktop.js?v=1" defer></script>
+<link rel="stylesheet" href="future-desktop.css?v=2">
+<script src="future-model.js?v=2" defer></script>
+<script src="future-apps.js?v=2" defer></script>
+<script src="future-desktop.js?v=2" defer></script>
 </head>
 <body class="future-site">
 <a class="skip-link" href="#main">Skip to experience</a>
 <header class="future-header"><a class="brand" href="index.html"><span class="brand-icon">s_</span><span>snar<span class="brand-os">OS</span></span></a><a class="future-back" href="index.html">← Engineering journal</a></header>
 <main id="main">
-<section class="future-intro">
+<section class="future-intro simulator-intro">
 <div class="future-kicker"><span class="signal-dot"></span> LONG-TERM DESIGN VISION</div>
 <h1>snarOS — Future Desktop Experience <span>| Interactive Concept</span></h1>
 <p>Imagine an operating system built around clarity, control and an independent architecture. Explore a working desktop concept and follow the flow of computation beneath it.</p>
 <div class="future-disclaimer"><strong>Concept, not a released OS.</strong> Every desktop application, metric, permission and architecture animation below is simulated in your browser. <a href="index.html#progress">See verified development progress ↗</a></div>
 </section>
-<section class="future-section" aria-labelledby="desktop-title">
-<div class="future-section-head"><div><span class="future-kicker">DESKTOP ENVIRONMENT</span><h2 id="desktop-title">Your space. Your system.</h2></div><p>Open apps, arrange windows, search or switch spaces. All changes stay in this session.</p></div>
+<section class="future-section simulator-section" aria-labelledby="desktop-title">
+<div class="future-section-head"><div><span class="future-kicker">DESKTOP ENVIRONMENT</span><h2 id="desktop-title">Your space. Your system.</h2></div><p>Open apps, work with virtual files, install optional software and switch spaces. Saved concept files and app data are stored in this browser.</p></div>
 <div class="experience-frame">
-<div class="experience-toolbar"><span><i class="signal-dot"></i> Concept environment</span><div><button type="button" id="tour-toggle" aria-pressed="false">▶ Guided demo</button><button type="button" id="boot-toggle">↻ Replay boot</button><button type="button" id="reset-desktop">Reset</button></div></div>
+<div class="experience-toolbar"><span><i class="signal-dot"></i> Concept environment</span><div><button type="button" id="fullscreen-toggle" aria-pressed="false">⛶ Fullscreen</button><button type="button" id="architecture-toggle">Architecture ↓</button><button type="button" id="tour-toggle" aria-pressed="false">▶ Guided demo</button><button type="button" id="boot-toggle">↻ Replay boot</button><button type="button" id="reset-desktop">Reset</button></div></div>
 <div id="desktop" class="desktop-sim" data-wallpaper="fold" data-theme="dark">
 <div class="wallpaper" aria-hidden="true"><div class="wallpaper-shape shape-one"></div><div class="wallpaper-shape shape-two"></div><div class="wallpaper-shape shape-three"></div><div class="wallpaper-grid"></div></div>
 <div class="desk-top"><div class="desk-brand"><span class="desk-mark">s_</span><span>snarOS <small>CONCEPT</small></span></div><div class="workspace-switch" aria-label="Virtual workspaces"><button type="button" data-space="0" aria-pressed="true" aria-label="Workspace 1: Focus">01 <span>Focus</span></button><button type="button" data-space="1" aria-pressed="false" aria-label="Workspace 2: Build">02 <span>Build</span></button><button type="button" data-space="2" aria-pressed="false" aria-label="Workspace 3: Explore">03 <span>Explore</span></button></div><div class="desk-status"><span id="desk-clock">--:--</span><button type="button" data-panel="control" aria-label="Open control center" aria-expanded="false" aria-controls="control-panel">◉ <span>Control</span></button></div></div>
 <div class="desk-canvas" id="window-area" aria-label="Application windows">
-<div class="desk-idle"><span id="workspace-name">FOCUS SPACE</span><strong>Make room<br>for what matters.</strong><small>snarOS design vision</small></div>
-<div class="desk-windows" id="windows"></div>
+<div class="desk-idle"><span id="workspace-name">FOCUS SPACE</span><strong>Make room<br>for what matters.</strong><small>snarOS design vision</small><div class="desktop-widgets"><div><span>WORKSPACE</span><b id="widget-space">Focus</b></div><div><span>RUNNING APPS</span><b id="widget-processes">0</b></div><div><span>VIRTUAL STORAGE</span><b id="widget-files">0 files</b></div></div></div>
+<div class="desktop-shortcuts" id="desktop-shortcuts" aria-label="Desktop shortcuts"></div><div class="desk-windows" id="windows"></div>
 </div>
 <div class="desk-dock"><button type="button" class="dock-launch" data-panel="launcher" aria-label="Application launcher" aria-expanded="false" aria-controls="launcher-panel"><span>⠿</span><small>Apps</small></button><button type="button" data-panel="search" aria-label="Search the system" aria-expanded="false" aria-controls="search-panel"><span>⌕</span><small>Search</small></button><span class="dock-divider"></span><div id="dock-apps" class="dock-apps"></div><button type="button" data-panel="notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notifications-panel"><span>◌</span><small>Activity</small><i id="notice-dot"></i></button></div>
-<section id="launcher-panel" class="desk-panel" aria-labelledby="launcher-title" hidden><div class="panel-header"><h3 id="launcher-title">Applications</h3><button type="button" data-dismiss aria-label="Close launcher">×</button></div><div id="launcher-apps" class="launcher-grid"></div></section>
+<section id="launcher-panel" class="desk-panel" aria-labelledby="launcher-title" hidden><div class="panel-header"><h3 id="launcher-title">Applications</h3><button type="button" data-dismiss aria-label="Close launcher">×</button></div><label class="sr-only" for="launcher-filter">Find applications</label><input type="search" id="launcher-filter" placeholder="Find an application…" maxlength="80"><div id="launcher-categories" class="launcher-categories" aria-label="Application categories"></div><div id="launcher-apps" class="launcher-grid"></div></section>
 <section id="search-panel" class="desk-panel" aria-labelledby="search-title" hidden><div class="panel-header"><h3 id="search-title">System search</h3><button type="button" data-dismiss aria-label="Close search">×</button></div><label class="sr-only" for="system-search">Search applications and files</label><input id="system-search" type="search" placeholder="Search apps, files, settings…" maxlength="80" autocomplete="off"><div id="search-results" class="search-results"></div></section>
 <section id="control-panel" class="desk-panel right-panel" aria-labelledby="control-title" hidden><div class="panel-header"><h3 id="control-title">Control center</h3><button type="button" data-dismiss aria-label="Close controls">×</button></div><div id="control-content"></div></section>
 <section id="notifications-panel" class="desk-panel right-panel bottom-panel" aria-labelledby="notifications-title" hidden><div class="panel-header"><h3 id="notifications-title">Activity</h3><button type="button" data-dismiss aria-label="Close notifications">×</button></div><div id="notifications-content"></div></section>
 <div class="boot-overlay" id="boot-overlay" hidden><div class="boot-logo">s_</div><h3>snarOS</h3><p id="boot-stage" role="status">Concept initialization</p><progress id="boot-progress" max="6" value="0" aria-label="Simulated boot progress"></progress><button type="button" id="skip-boot">Skip animation</button></div>
 </div>
-<div class="experience-footer"><span id="desktop-message" role="status">Workspace 1 · Focus</span><span>Shortcuts: Alt + 1–3 spaces · Alt + K search · Esc close panel</span></div>
+<div class="experience-footer"><span id="desktop-message" role="status">Workspace 1 · Focus</span><span>Alt + 1–3 spaces · Alt + K search · Alt + W switch app · Esc close panel</span></div>
 </div>
 <noscript><p>JavaScript is required to interact with this simulator. The architecture descriptions and verified project journal remain available below.</p></noscript>
 </section>

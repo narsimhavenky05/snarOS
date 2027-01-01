@@ -1,8 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict');
 const M=require('../future-model.js').SnarConcept;
-assert.equal(M.apps.length,6);assert.equal(Object.keys(M.components).length,10);
-assert.equal(new Set(M.apps.map(a=>a.id)).size,6);
+assert.equal(M.apps.length,28);assert.equal(Object.keys(M.components).length,10);
+assert.equal(new Set(M.apps.map(a=>a.id)).size,28);
 assert.equal(M.command('cd /System','/Home').path,'/System');
 assert.equal(M.command('cd ../../../../','/Home').path,'/');
 assert.equal(M.command('cd missing','/Home').path,'/Home');
@@ -10,7 +10,7 @@ assert.match(M.command('ls','/Home').text,/Design/);
 assert.match(M.command('cat /Home/Welcome.txt','/').text,/simulated desktop/);
 assert.equal(M.command('echo <script>','/').text,'<script>');
 assert.equal(M.command('clear','/').clear,true);
-assert.match(M.command('rm -rf /','/').text,/Unknown/);
+assert.match(M.command('rm -rf /','/').text,/Protected|Not found/);
 assert.match(M.command('cat /etc/passwd','/').text,/not found/);
 assert.equal(M.search('kernel')[0].id,'/System/Kernel.txt');
 assert.equal(M.search('shell')[0].id,'terminal');
@@ -19,3 +19,13 @@ assert.deepEqual(M.geometry({x:-100,y:900,w:1000,h:10},{w:320,h:400}),{x:0,y:190
 assert.deepEqual(M.geometry({x:10,y:10,w:500,h:400},{w:220,h:180}),{x:0,y:0,w:220,h:180});
 for(const [dir,items] of Object.entries(M.fs))for(const name of items){const dest=M.join(dir,name.replace(/\/$/,''));assert.ok(name.endsWith('/')?M.fs[dest]:M.documents[dest],dest)}
 console.log('PASS: commands, search, file paths, window bounds, app and architecture model');
+
+assert.equal(M.create('/Home','Test.txt'),null);
+assert.equal(M.write('/Home/Test.txt','hello'),null);
+assert.equal(M.command('cat Test.txt','/Home').text,'hello');
+assert.equal(M.create('/System','No.txt'),'Invalid or protected path');
+assert.equal(M.create('/Home','../../bad'),'Invalid or protected path');
+const snap=M.snapshot();assert.equal(M.remove('/Home/Test.txt'),null);assert.equal(M.restore(snap),true);
+assert.equal(M.documents['/Home/Test.txt'],'hello');
+assert.equal(M.restore({fs:{'/':[]},documents:{}}),false);assert.equal(M.resetFiles(),true);
+console.log('PASS: writable virtual disk, protected paths and snapshots');
