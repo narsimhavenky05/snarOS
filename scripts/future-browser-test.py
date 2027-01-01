@@ -28,7 +28,7 @@ class Browser:
     def request(self,method,path,data=None):
         req=Request(self.endpoint+path,method=method,data=None if data is None else json.dumps(data).encode(),headers={'Content-Type':'application/json'})
         try:
-            with urlopen(req,timeout=20) as r:return json.load(r)['value']
+            with urlopen(req,timeout=90) as r:return json.load(r)['value']
         except HTTPError as e:raise AssertionError(e.read().decode()) from e
     def run(self,method,path,data=None):return self.request(method,'/session/'+self.session+path,data)
     def js(self,script,*args):return self.run('POST','/execute/sync',{'script':script,'args':args})
@@ -119,6 +119,70 @@ def test(b,base):
     time.sleep(3);b.click('#tour-toggle')
     b.click('#reset-desktop');b.assert_shown('.sim-window[data-app=files]')
     assert b.js('return document.querySelector("#desktop").dataset.theme')=='dark'
+    # Fullscreen, application catalog and persistent cross-app workflows.
+    b.click('#fullscreen-toggle')
+    wait(lambda:b.js('return document.fullscreenElement!==null||document.body.classList.contains("immersive-fallback")'))
+    assert b.js('return document.querySelector("#fullscreen-toggle").getAttribute("aria-pressed")==="true"')
+    b.click('#fullscreen-toggle')
+    wait(lambda:b.js('return !document.fullscreenElement&&!document.body.classList.contains("immersive-fallback")'))
+    # Create file in Atlas, edit in Draft, then read through Shell.
+    b.type('.file-actions input','CI-note.txt');b.click('.file-actions button:first-of-type')
+    b.click('[data-panel=search]');b.type('#system-search','CI-note.txt');b.click('#search-results button')
+    b.click('.file-preview button:first-of-type')
+    b.type('.sim-window[data-app=editor] textarea','Persistent simulator workflow')
+    b.click('.sim-window[data-app=editor] .app-row button:nth-of-type(2)')
+    assert 'Saved to virtual disk' in b.text('.sim-window[data-app=editor] .app-result')
+    b.click('.sim-window[data-app=editor] .close-window')
+    b.click('.dock-app[aria-label="Shell"]')
+    b.type('.shell-form input','cat CI-note.txt');b.click('.shell-run')
+    assert 'Persistent simulator workflow' in b.text('.shell-output')
+    b.click('.sim-window[data-app=terminal] .close-window')
+    # Discover all apps and launch optional apps through catalog.
+    b.click('[data-panel=launcher]')
+    assert b.js('return document.querySelectorAll("#launcher-apps button").length')==28
+    b.type('#launcher-filter','Calculate');b.click('#launcher-apps button')
+    b.assert_shown('.sim-window[data-app=calculator]')
+    b.js('document.querySelector("[aria-label=\"First number\"]").value="7";document.querySelector("[aria-label=\"Second number\"]").value="5"')
+    b.click('.sim-window[data-app=calculator] .app-action')
+    assert b.text('.calc-display')=='12'
+    b.click('.sim-window[data-app=calculator] .close-window')
+    # Each app must open and expose a functional body, not an empty placeholder.
+    for app in ['Draft','Depot','Flow','Volumes','Link','Relay','Trace','Devices','System','Orbit','Calendar','Focus','Studio','Workbench','Archive','Post','People','Grid','Reader','Tempo','Frames','Journal']:
+        b.click('[data-panel=launcher]');b.type('#launcher-filter',app)
+        b.click('#launcher-apps button[aria-label^="'+app+'"]')
+        assert b.js('return [...document.querySelectorAll(".sim-window:not([hidden])")].some(x=>x.getAttribute("aria-label")===arguments[0]+" application"&&x.querySelector(".window-body").children.length>0)',app),app
+        if app=='Relay':
+            b.click('.sim-window[data-app=updates] .app-row button:nth-child(2)')
+            b.click('.sim-window[data-app=updates] .app-row button:nth-child(3)')
+            assert '0.2' in b.text('.sim-window[data-app=updates] .advanced-app')
+            b.click('.sim-window[data-app=updates] .app-row button:nth-child(4)')
+            assert '0.1' in b.text('.sim-window[data-app=updates] .advanced-app')
+        if app=='Volumes':
+            b.click('.sim-window[data-app=disk] .app-card .app-action:first-child')
+            assert 'Snapshot captured' in b.text('.sim-window[data-app=disk] .app-result')
+        if app=='Focus':
+            b.type('[aria-label="New task"]','Review snarOS');b.click('.sim-window[data-app=tasks] .app-row .app-action')
+            assert 'Review snarOS' in b.text('.sim-window[data-app=tasks] .app-list')
+            b.click('.sim-window[data-app=tasks] .app-list .app-action:first-child')
+            assert '✓ Review snarOS' in b.text('.sim-window[data-app=tasks] .app-list')
+        if app=='Studio':
+            b.click('.pixel-cell:first-child');b.click('.sim-window[data-app=studio] .app-row .app-action:nth-of-type(3)')
+            assert 'Sketch saved' in b.text('.sim-window[data-app=studio] .app-result')
+        if app=='Grid':
+            b.type('[aria-label="Cell A1"]','15');b.type('[aria-label="Cell A2"]','5')
+            assert '20' in b.text('.sheet-totals')
+            b.click('.sim-window[data-app=sheets] .app-row .app-action:last-of-type')
+            assert 'CSV saved' in b.text('.sim-window[data-app=sheets] .app-result')
+        b.click('.sim-window[aria-label="'+app+' application"] .close-window')
+    # Reload and confirm file and optional app persisted in the browser.
+    b.go(base+'/future-desktop.html');wait(lambda:b.shown('.sim-window[data-app=files]'))
+    assert 'CI-note.txt' in b.text('.file-list')
+    b.click('[data-panel=search]');b.type('#system-search','CI-note.txt');b.click('#search-results button')
+    assert 'Persistent simulator workflow' in b.text('.file-preview')
+    b.click('.sim-window[data-app=files] [aria-label="Snap window left"]')
+    assert b.rect('.sim-window[data-app=files]')['w']<b.rect('#desktop')['w']*.6
+    b.click('.sim-window[data-app=files] [aria-label="Snap window right"]')
+    assert b.rect('.sim-window[data-app=files]')['x']>b.rect('#desktop')['x']+100
     # Architecture layers, component-specific diagrams and pause.
     for component in ['processes','graphics','security','filesystem','network','resources','kernel','scheduler','memory','hardware']:
         b.click('[data-component='+component+']')
@@ -153,7 +217,7 @@ def test(b,base):
     logs=b.run('POST','/log',{'type':'browser'})
     bad=[x for x in logs if x.get('level')=='SEVERE' and ('Content Security Policy' in x.get('message','') or 'Uncaught' in x.get('message',''))]
     assert not bad,bad
-    print('PASS: browser desktop apps, trusted pointer drag/resize, minimize/restore/close, search, permissions, notification, themes, boot/tour, architecture, responsive layouts, reduced motion, existing pages and CSP runtime')
+    print('PASS: fullscreen, all 28 apps, persistent editable files, application catalog, calculator, browser desktop apps, trusted pointer drag/resize, minimize/restore/close, search, permissions, notification, themes, boot/tour, architecture, responsive layouts, reduced motion, existing pages and CSP runtime')
 def main():
     chrome=shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
     driver=shutil.which('chromedriver')

@@ -23,6 +23,7 @@ jobs:
           node --check donate.js
           node --check handbook.js
           node --check future-model.js
+          node --check future-apps.js
           node --check future-desktop.js
       - name: Test concept model
         run: node scripts/future-model-test.cjs
