@@ -206,12 +206,18 @@ def test(b,base):
     b.click('#boot-toggle');b.click('#skip-boot');assert not b.shown('#boot-overlay')
     b.run('POST','/goog/cdp/execute',{'cmd':'Emulation.clearDeviceMetricsOverride','params':{}})
     b.size(1440,1050)
-    # Existing pages, footer-only links and existing main/handbook navigation.
+    # Homepage, shell examples, search and handbook navigation.
     b.go(base+'/index.html');wait(lambda:b.shown('#metricPhases'))
     assert b.js('return document.querySelectorAll("footer a[href=\\"future-desktop.html\\"]").length')==1
     assert b.js('return document.querySelectorAll("header a[href=\\"future-desktop.html\\"]").length')==0
     assert b.text('#metricPhases')=='100'
     assert b.text('#metricComplete')=='83'
+    b.js('document.querySelector("#termSamples button:last-child").click()')
+    assert "8192" in b.text('#bootOutput')
+    b.click('#openSearch')
+    b.type('#siteQuery','grep')
+    assert b.js('return document.querySelector("#siteResults a").hash')=='#implementation-phase-66'
+    b.click('#dismissSearch')
     assert b.js('return document.querySelector(".phase-row").dataset.phase')=='100'
     assert b.js('return document.querySelectorAll(".phase-example").length')==100
     assert b.js('return document.querySelectorAll(".pipe-stages button").length')==4

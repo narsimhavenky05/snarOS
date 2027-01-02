@@ -25,7 +25,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" id="siteStyle" href="styles.css?v=p100" />
+  <link rel="stylesheet" id="siteStyle" href="styles.css?v=explore100" />
   <link rel="stylesheet" id="bookStyle" href="handbook.css?v=chapter-columns-1" media="not all" />
 	<!-- Canonical URL -->
 <link rel="canonical" href="https://snaros.com/" />
@@ -47,27 +47,38 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <dialog id="discover" aria-labelledby="discoverTitle">
+    <div class="dialog-top"><h2 id="discoverTitle">Search snarOS</h2><button class="icon-btn" type="button" aria-label="Close search" id="dismissSearch">✕</button></div>
+    <input id="siteQuery" type="search" aria-label="Search pages and phases" placeholder="Try 62, scheduler or grep" autocomplete="off" maxlength="120">
+    <p id="resultCount" role="status"></p>
+    <div id="siteResults"></div>
+  </dialog>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="snarOS homepage"><span class="brand-icon">s<span class="brand-cursor">_</span></span><span>snar<span class="brand-os">OS</span></span><small>BUILD LOG / ALPHA</small></a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#home" data-nav="home">Overview</a><a href="#roadmap" data-nav="roadmap">Roadmap</a><a href="#handbook" data-nav="handbook">Handbook</a><a href="#architecture" data-nav="architecture">Architecture</a><a href="#devlog" data-nav="devlog">Devlog</a><a href="#lab" data-nav="lab">Kernel lab</a><a href="#about" data-nav="about">About</a><a href="donate.html" class="support-link">Donate</a>
     </nav>
-    <div class="header-actions"><span class="status-pill"><i></i> IN DEVELOPMENT</span><button id="menu" aria-expanded="false" aria-controls="chapters">Contents</button><button class="icon-btn" id="themeBtn" title="Switch color theme" aria-label="Switch color theme">☾</button><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">☰</button></div>
+    <div class="header-actions"><button type="button" id="openSearch" class="icon-btn" aria-label="Search site" aria-keyshortcuts="/" title="Search site (/)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search</span><kbd>/</kbd></button><button id="menu" aria-expanded="false" aria-controls="chapters">Contents</button><button class="icon-btn" id="themeBtn" title="Switch color theme" aria-label="Switch color theme">☾</button><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">☰</button></div>
 <div id="line"></div></header>
   <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#home">Overview</a><a href="#roadmap">Roadmap</a><a href="#handbook" data-nav="handbook">Handbook</a><a href="#architecture">Architecture</a><a href="#devlog">Devlog</a><a href="#lab">Kernel lab</a><a href="#about">About</a><a href="donate.html" class="support-link">Donate</a></nav>
   <div id="portal"><div class="page-glow" aria-hidden="true"></div><main id="main" tabindex="-1">
     <section id="home" class="hero section">
-      <div class="hero-copy"><div class="eyebrow"><span class="signal-dot"></span> SYSTEM ENGINEERING · OPEN DEVELOPMENT JOURNAL</div>
-        <h1 >Building an Independent Operating System.<br><span class="gradient-text">snarOS.</span><br>From zero. <br>In public.</h1>
-        <p class="hero-description"><strong>snarOS</strong> is an experimental 64-bit operating system. It boots in QEMU, saves files across restarts and runs programs in separate memory spaces. In Phase 100, four programs pass 8,192 bytes through three small pipes on one virtual CPU.</p>
-        <div class="hero-buttons"><a class="btn primary" href="#pipeline">Explore Phase 100 <span>↗</span></a><a class="btn secondary" href="#lab">Open kernel lab <span>⌘</span></a></div>
-        <div class="hero-meta"><a href="#handbook">Read the handbook ↗</a><a href="future-desktop.html">Preview the desktop concept ↗</a><span>◈ &nbsp;x86-64</span><span>◈ &nbsp;C + assembly</span><span>◈ &nbsp;UEFI / Long Mode</span><span>◈ &nbsp;QEMU</span></div>
+      <div class="hero-copy">
+        <a class="eyebrow" href="#implementation-phase-100"><span class="signal-dot"></span>snarOS &nbsp; / &nbsp; PHASE 100 &nbsp; · &nbsp; EXPERIMENTAL ↗</a>
+        <h1>Building an Independent <span class="gradient-text">Operating System.</span></h1>
+        <p class="hero-description">snarOS began with a 512-byte boot sector. Today its 64-bit kernel boots in QEMU, saves files across restarts and connects programs through pipes. Follow the build from the first instruction to a working shell.</p>
+        <div class="hero-buttons"><a class="btn primary" href="#pipeline">Explore Phase 100 ↘</a><a class="btn secondary" href="future-desktop.html">Desktop simulator ↗</a></div>
+        <div class="hero-meta"><a href="#current-overview">Read the handbook</a><a href="#current-build">Build in QEMU</a><a href="https://github.com/narsimhavenky05/snarOS_operating_system" target="_blank" rel="noopener noreferrer">Kernel source ↗</a></div>
       </div>
-      <div class="hero-visual"><div class="visual-topline"><span><i class="signal-dot"></i> BOOT CONSOLE</span><span class="mono">Phase 100 · experimental</span></div>
-        <div class="terminal-window"><div class="terminal-controls"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="terminal-title">qemu-system-x86_64 · OVMF</span></div>
-          <div class="boot-output" id="bootOutput" aria-label="Illustrative OS boot sequence"></div><div class="console-input"><span>snarOS&gt; </span><span class="cursor"></span></div>
-        </div><div class="visual-footer"><span>ILLUSTRATIVE CHECKPOINT TRACE</span><span>NOT A LIVE KERNEL SESSION</span></div>
-        <div class="visual-corner" aria-hidden="true"></div>
+      <div class="hero-visual" role="region" aria-label="Interactive shell examples">
+        <div class="visual-topline"><span><i class="signal-dot"></i> SHELL DEMO</span><span>Browser simulation</span></div>
+        <div class="terminal-window">
+          <div class="terminal-controls"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="terminal-title">snarOS / x86-64</span><button id="termReset" type="button">Reset ↻</button></div>
+          <div class="boot-output" id="bootOutput" role="log" tabindex="0" aria-label="Example output"></div>
+          <div class="console-input"><label for="termLine">snarOS&gt;</label><input id="termLine" aria-label="Try a sample command" placeholder="Type help" maxlength="127" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="go"><button id="termGo" type="button">Run ↵</button></div>
+        </div>
+        <div id="termSamples" aria-label="Run an example" role="group"></div>
+        <div class="visual-footer"><span>Choose an example or type help.</span><a id="termLearn" href="#implementation-phase-99">How pipes work ↗</a></div>
       </div>
     </section>
     <section class="section metrics-section"><div class="section-caption">PROJECT TELEMETRY <span>///</span> SNAPSHOT</div><div class="metric-grid">
@@ -3822,6 +3833,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre></details></article></main>
 </div><script src="data.js?v=p100"></script>
-<script src="app.js?v=p100"></script>
+<script src="app.js?v=explore100"></script>
 <script src="handbook.js?v=audit-20261231"></script>
 </body></html>

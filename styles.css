@@ -68,3 +68,76 @@
   .pipe-board small { font-size:10px }
   .pipe-stages strong { font-size:18px }
 }
+
+/* Homepage and interactive shell */
+#home { min-height:0; padding-block:clamp(46px,5vw,86px); grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,5vw,78px) }
+#home h1 { font-size:clamp(48px,5.45vw,82px); line-height:1.04; letter-spacing:-.068em; margin:24px 0; text-wrap:balance }
+.light #home .gradient-text { background:linear-gradient(110deg,#076445,#196696);background-clip:text }
+#home .hero-description { line-height:1.7; text-wrap:pretty }
+#home .hero-meta { margin-top:28px; font:600 13px var(--display); gap:12px 22px }
+#home .hero-buttons {margin-top:26px}
+#home .hero-visual { transform:none; box-shadow:0 24px 64px #0003; min-width:0; background:linear-gradient(135deg,#10302b,#101c2d 64%); width:100% }
+#home .visual-topline,#home .visual-footer {font:11px/1.5 var(--mono); color:#b1c6ce; gap:8px; flex-wrap:wrap}
+#home .visual-footer a {color:#91f5c4}
+#home .terminal-title {transform:none; font-size:11px;color:#a6bdc9}
+#home .terminal-window {min-height:0}
+#home .boot-output {min-height:0; height:238px; padding:16px 18px; overflow:auto; font:13px/1.72 var(--mono); overflow-wrap:anywhere; scrollbar-width:thin}
+#home .boot-output .dim {color:#96aebd}
+#home .transcript {margin-top:10px}
+#home .typed {color:#e3edfb}
+#home .console-input {display:flex; align-items:center; gap:8px; padding:9px 14px; font:13px var(--mono); border-top:1px solid #273b47}
+#termLine {font:inherit; color:#eef7ff; background:none; border:0; min-width:0; flex:1; padding:6px 2px; caret-color:#91ffcb}
+#termLine::placeholder {color:#92a6b9}
+#termGo,#termReset,#termSamples button {font:600 12px var(--display); color:#c5e9e0; border:1px solid #375050; background:#132931; padding:7px 10px; border-radius:7px}
+#termReset {font-size:11px; background:none; border:0; padding:6px 0}
+#termGo {background:#91f5c4; color:#061e19}
+#termSamples {display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+#termSamples button:hover,#termGo:hover {background:#d6fff0; color:#0b221d}
+#termReset:hover,.visual-footer a:hover {text-decoration:underline}
+#home .hero-visual :focus-visible {outline:2px solid #91f5c4;outline-offset:1px}
+#openSearch {display:inline-flex; align-items:center; justify-content:center; gap:8px; width:auto; padding:0 10px; font-size:13px}
+#openSearch kbd {border:1px solid var(--line); border-radius:4px; padding:1px 6px; color:var(--muted)}
+#discover {background:var(--panel); color:var(--text); width:min(600px,94vw); border:1px solid var(--line); padding:clamp(16px,3vw,26px);border-radius:16px;box-shadow:0 28px 120px #0006;max-height:90dvh}
+#discover::backdrop {background:#030710bc;backdrop-filter:blur(7px)}
+#discover h2 {font-size:24px; margin:0; color:var(--text)}
+#siteQuery {width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px;padding:14px;border-radius:8px;margin:16px 0 0}
+#siteQuery::placeholder {color:var(--muted)}
+#resultCount {font:12px var(--mono); margin:16px 0 8px; color:var(--muted)}
+#siteResults {max-height:48dvh; overflow:auto; overscroll-behavior:contain}
+#siteResults a {display:grid; grid-template-columns:80px 1fr 16px; align-items:center;gap:8px; border-radius:7px; padding:12px 8px; font-size:15px}
+#siteResults a:hover,#siteResults a:focus-visible {background:var(--mint-dark);outline-offset:-2px}
+#siteResults small {font:12px var(--mono);color:var(--mint)}
+@media(max-width:1360px){
+ #openSearch span,#openSearch kbd {display:none}
+ #openSearch {width:38px; padding:0}
+ .site-header .header-actions {gap:7px}
+}
+@media(max-width:1000px){
+ #home {grid-template-columns:1fr;max-width:750px;gap:38px}
+ #home h1 {font-size:clamp(44px,8vw,64px)}
+ #home .hero-description {max-width:none}
+}
+@media(max-width:600px){
+ #home {padding-block:38px}
+ #home h1 {font-size:clamp(36px,10.9vw,58px); margin:20px 0}
+ #home .hero-description {font-size:15px}
+ #home .eyebrow {letter-spacing:.06em;font-size:9px}
+ #home .hero-buttons {gap:8px}
+ #home .hero-buttons .btn {padding:13px 12px; font-size:12px}
+ #home .hero-meta {font-size:12px;gap:12px}
+ #home .boot-output {padding:12px; font-size:11px; height:214px}
+ #home .terminal-controls {padding-inline:10px}
+ #home .console-input {padding-inline:9px; font-size:11px}
+ #home .visual-footer,#home .visual-topline {font-size:10px}
+ #termSamples button {font-size:11px;padding:7px}
+ #termLine {font-size:16px}
+ #siteResults a {grid-template-columns:66px 1fr 12px; font-size:14px; padding:12px 4px}
+}
+@media(max-width:390px){
+ .site-header .header-actions {gap:4px}
+ .site-header .brand {font-size:19px;gap:5px}
+ .site-header .brand-icon {width:28px;height:28px;font-size:16px}
+ .site-header .icon-btn,#openSearch {width:32px;height:34px}
+ .site-header {padding-inline:10px;gap:4px}
+ #home .hero-buttons .btn {flex:1 0 auto}
+}

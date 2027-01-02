@@ -103,7 +103,137 @@ const glossary=[
 ['FAT32','The disk format used for the test volume. A file allocation table links the clusters holding a file.'],
 ['CI','Continuous integration. Automated checks build the kernel and run tests for a specific revision.'],
 ['GDT','Global Descriptor Table. Defines segmentation descriptors; needed for entering protected mode.'],['IDT','Interrupt Descriptor Table. Tells the CPU where exception and interrupt handlers live.'],['UEFI','Modern firmware interface used to load the 64-bit kernel.'],['APIC','Advanced Programmable Interrupt Controller, used for modern interrupt delivery.'],['HPET','High Precision Event Timer, used to calibrate the local APIC timer.'],['GOP','UEFI Graphics Output Protocol, which supplies framebuffer information.'],['VirtIO','Virtual device interface used for the emulated block disk.'],['Paging','Memory-management mechanism that maps virtual addresses to physical memory frames.'],['TSS','Task State Segment. In modern x86 software task switching, often used for privilege-stack information.'],['VFS','Virtual File System. A uniform interface for multiple file-system implementations.'],['Ring 3','Unprivileged x86 execution mode used for user applications.']];$('#glossary').replaceChildren(...glossary.map(([term,definition])=>group('details','',node('summary','',term),node('p','',definition))));
-const lines=data.bootLines;const bootEl=$('#bootOutput');bootEl.replaceChildren(...lines.map(([cls,text])=>node('div',['success','dim'].includes(cls)?cls:'',text||'\u00a0')));
+// A small transcript player. Only matching examples can produce a result.
+const samples = [
+  ['Read a file','cat /readme.txt','snarOS storage online.',63],
+  ['Find a file','find / chain','/DOCS/CHAIN.TXT',70],
+  ['Filter text','echo stream | upper','STREAM',81],
+  ['Run a pipe','run emit | run upper','HELLO FROM PIPE\nPipeline exit: 0',99],
+  ['Count bytes','run burst | run copy | run copy | run count','8192\nPipeline exit: 0',100]
+];
+const output=$('#bootOutput'), command=$('#termLine'), learn=$('#termLearn');
+let historyIndex=0;
+const recent=[];
+function showTranscript(raw) {
+  const value=raw.trim();
+  if(!value) return;
+  const match=samples.find(s=>s[1]===value);
+  if(value==='clear') {
+    output.replaceChildren();
+  } else {
+    const help=samples.map(s=>s[1]).concat(['clear','reset']).join('\n');
+    const result=value==='help'?help:match?match[2]:'Demo command unavailable. Type help for the list.';
+    output.append(group('div','transcript',node('div','typed','snarOS> '+value),node('div','success',result)));
+    while(output.childElementCount>25) output.firstElementChild.remove();
+    output.scrollTop=output.scrollHeight;
+  }
+  if(match){
+    learn.href='#implementation-phase-'+match[3];
+    learn.textContent='Read Phase '+match[3]+' ↗';
+  }
+}
+function resetTerminal(){
+  output.replaceChildren(...data.bootLines.slice(0,5).map(([cls,line])=>node('div',cls,line)));
+  recent.length=historyIndex=0;
+  command.value='';
+  showTranscript(samples[3][1]);
+  output.scrollTop=0;
+}
+function runSample(value){
+  value=value.trim();
+  if(!value)return;
+  if(value==='reset'){resetTerminal();return}
+  recent.push(value);
+  if(recent.length>16)recent.shift();
+  historyIndex=recent.length;
+  showTranscript(value);
+  command.value='';
+}
+samples.forEach(([label,line])=>{
+  const b=node('button','',label);
+  b.type='button';
+  b.title=line;
+  b.addEventListener('click',()=>runSample(line));
+  $('#termSamples').append(b);
+});
+command.addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(e.key==='Enter')runSample(command.value);
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+    e.preventDefault();
+    historyIndex=Math.max(0,Math.min(recent.length,historyIndex+(e.key==='ArrowUp'?-1:1)));
+    command.value=recent[historyIndex]||'';
+  }
+});
+$('#termGo').onclick=()=>runSample(command.value);
+$('#termReset').onclick=resetTerminal;
+resetTerminal();
+
+// Keep navigation independent of the roadmap filters.
+const finder=$('#discover'), query=$('#siteQuery'), results=$('#siteResults');
+const destinations=[
+  ['Latest pipeline walkthrough','#pipeline'],['Build and run in QEMU','#current-build'],
+  ['Desktop simulator','future-desktop.html'],['Engineering handbook','#handbook'],
+  ['Verified progress','#progress'],['Roadmap','#roadmap'],['Architecture','#architecture'],
+  ['Kernel lab and glossary','#lab'],['Development journal','#devlog'],['Regression checks','#current-verification'],
+  ['About snarOS','#about'],['Donate','donate.html']
+].map(([title,url])=>({title,url,tag:'Page',body:title.toLowerCase()}));
+const chapters=data.phases.slice().reverse().map(p=>({
+  title:p.title,url:'#implementation-phase-'+p.id,tag:'Phase '+p.id,
+  body:[p.title,p.summary,trackLabel(p),examples.get(p.id),...p.items].join(' ').toLowerCase()
+}));
+function searchSite(){
+  const q=query.value.trim().toLowerCase();
+  const exact=q.match(/^(?:phase\s*)?0*(\d+)$/);
+  const all=destinations.concat(chapters);
+  const list=exact?chapters.filter(x=>x.tag==='Phase '+Number(exact[1])):
+    q?all.filter(x=>q.split(/\s+/).every(w=>x.body.includes(w)))
+      .sort((a,b)=>Number(b.title.toLowerCase().includes(q))-Number(a.title.toLowerCase().includes(q))):
+    destinations.slice(0,4).concat(chapters.slice(0,3));
+  $('#resultCount').textContent=!q?'Quick links':list.length?list.length+' result'+(list.length===1?'':'s'):'No matches. Try a phase number from 1 to 100.';
+  results.replaceChildren(...list.map(x=>{
+    const a=group('a','',node('small','',x.tag),node('span','',x.title),node('span','','↗'));
+    a.href=x.url;
+    a.onclick=()=>{
+      finder.close();
+      if(a.hash && a.hash===location.hash)document.getElementById(a.hash.slice(1))?.scrollIntoView();
+    if(a.hash.startsWith('#implementation-phase-') && $('#find').value){
+      $('#find').value='';
+      $('#find').dispatchEvent(new Event('input'));
+    }
+    };
+    return a;
+  }));
+  results.scrollTop=0;
+}
+function openFinder(){
+  if(document.querySelector('dialog[open]'))return;
+  if($('#menuBtn').getAttribute('aria-expanded')==='true')$('#menuBtn').click();
+  if($('#menu').getAttribute('aria-expanded')==='true')$('#menu').click();
+  query.value='';
+  searchSite();
+  finder.showModal();
+  query.focus();
+}
+$('#openSearch').onclick=openFinder;
+$('#dismissSearch').onclick=()=>finder.close();
+query.oninput=searchSite;
+finder.addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(e.key==='Enter' && e.target===query){e.preventDefault();results.firstElementChild?.click()}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();
+    const down=e.key==='ArrowDown';
+    if(e.target===query)(down?results.firstElementChild:results.lastElementChild)?.focus();
+    else if(results.contains(e.target)) ((down?e.target.nextElementSibling:e.target.previousElementSibling)||query).focus();
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea,[contenteditable]')){
+    e.preventDefault();
+    openFinder();
+  }
+});
 function toast(message){const t=$('#toast');t.textContent=message;t.classList.add('show');clearTimeout(window._toastTimeout);window._toastTimeout=setTimeout(()=>t.classList.remove('show'),2700)}
 $('#exportBtn').addEventListener('click',()=>{const payload={exportedAt:new Date().toISOString(),project:'snarOS',sourceCheckpoint:data.projectMeta,phases:data.phases,futureTracks:data.nextTracks};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='snaros-roadmap-progress.json';a.click();URL.revokeObjectURL(url);toast('Roadmap snapshot exported')});
 $('#copySiteBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.querySelector('link[rel="canonical"]').href);toast('Website URL copied')}catch{toast('Copy unavailable in this browser')}});
