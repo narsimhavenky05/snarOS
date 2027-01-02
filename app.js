@@ -20,8 +20,55 @@ const select=$('#trackSelect');data.tracks.forEach(t=>{const o=node('option','',
 const examples = new Map(data.phases.map(({id}) => [
   id, document.querySelector('#implementation-phase-' + id + ' .phase-example')?.textContent || ''
 ]));
-function renderRoadmap(){const q=$('#searchInput').value.trim().slice(0,200).toLowerCase();const track=select.value;const matches=data.phases.filter(p=>phaseId(p.id)!==null&&(statusFilter==='all'||p.status===statusFilter)&&(track==='all'||p.track===track)&&(!q||['phase '+p.id,'phase '+String(p.id).padStart(2,'0'),p.title,p.summary,examples.get(p.id),p.stage,p.limitation,trackLabel(p),...p.items].join(' ').toLowerCase().includes(q)));
-const rows=matches.map(p=>{const b=group('button','phase-row',group('span','phase-title-wrap',node('span','phase-number',String(p.id).padStart(2,'0')),group('span','phase-text',node('b','',p.title),node('small','',p.summary),node('small','phase-mini-label',p.items.length+' implementation details · source linked'))),node('span','phase-track',trackLabel(p)),node('span','phase-status '+classStatus(p.status),statusLabel(p.status)),node('span','phase-arrow','↗'));b.type='button';b.dataset.phase=String(p.id);b.setAttribute('aria-label','Open phase '+p.id+': '+p.title);b.addEventListener('click',()=>openPhase(p.id));return b});$('#roadmapList').replaceChildren(...rows);$('#emptyRoadmap').hidden=matches.length!==0}
+const stages = [
+  ['Why the writer pauses', 'The first 256-byte block fills pipe 1. The writer waits until the reader frees enough room for another block. The same space gets reused for all 32 blocks.',94],
+  ['Moving data between two pipes', 'The first copy process reads from pipe 1 and writes to pipe 2. If pipe 2 fills up, the process waits. This can also slow the producer down.',93],
+  ['Passing on the last byte', 'The second copy process drains pipe 2. Once its input closes and the queue empties, it finishes and closes its output. The counter can now detect the end of the stream.',96],
+  ['Counting bytes across partial reads', 'The last process asks for at most 113 bytes at a time. It adds the bytes actually returned until it reaches end of file. The total is 8,192. Exit code 0 belongs to the last stage.',100]
+];
+const stageButtons = $$('.pipe-stages button');
+function showStage(index) {
+  const [title,detail,id] = stages[index];
+  stageButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
+  const chapter=node('a','inline-link','See Phase '+id+' ↗');
+  chapter.href='#implementation-phase-'+id;
+  $('#pipe-note').replaceChildren(node('h3','',title),node('p','',detail),chapter);
+}
+stageButtons.forEach((button,i)=>button.addEventListener('click',()=>showStage(i)));
+showStage(0);
+$('#copyPipe').addEventListener('click',async()=>{
+  const command=$('.pipe-line code');
+  try {
+    await navigator.clipboard.writeText(command.textContent);
+    toast('Command copied for the snarOS guest');
+  } catch {
+    const selection=window.getSelection();
+    selection.selectAllChildren(command);
+    toast('Command selected. Use Copy to save it.');
+  }
+});
+
+const pageSize=10;
+let page=0;
+function renderRoadmap(keepPage=false){
+if(keepPage!==true) page=0;
+const q=$('#searchInput').value.trim().slice(0,200).toLowerCase();const track=select.value;const exact=q.match(/^(?:phase\s*)?(\d+)$/);const matches=data.phases.filter(p=>phaseId(p.id)!==null&&(statusFilter==='all'||p.status===statusFilter)&&(track==='all'||p.track===track)&&(!q||(exact?p.id===Number(exact[1]):['phase '+p.id,'phase '+String(p.id).padStart(2,'0'),p.title,p.summary,examples.get(p.id),p.stage,p.limitation,trackLabel(p),...p.items].join(' ').toLowerCase().includes(q))));
+if($('#roadOrder').value==='new') matches.reverse();
+const start=page*pageSize;
+const end=Math.min(start+pageSize,matches.length);
+$('#backPage').disabled=page===0;
+$('#nextPage').disabled=end>=matches.length;
+$('#matchCount').textContent=matches.length?(start+1)+'–'+end+' of '+matches.length+' phases':'No matches';
+const rows=matches.slice(start,end).map(p=>{const b=group('button','phase-row',group('span','phase-title-wrap',node('span','phase-number',String(p.id).padStart(2,'0')),group('span','phase-text',node('b','',p.title),node('small','',p.summary),node('small','phase-mini-label',p.items.length+' implementation details · source linked'))),node('span','phase-track',trackLabel(p)),node('span','phase-status '+classStatus(p.status),statusLabel(p.status)),node('span','phase-arrow','↗'));b.type='button';b.dataset.phase=String(p.id);b.setAttribute('aria-label','Open phase '+p.id+': '+p.title);b.addEventListener('click',()=>openPhase(p.id));return b});$('#roadmapList').replaceChildren(...rows);$('#emptyRoadmap').hidden=matches.length!==0}
+$('#roadOrder').addEventListener('change',renderRoadmap);
+function changePage(delta){
+  page+=delta;
+  renderRoadmap(true);
+  $('#roadmapList').focus({preventScroll:true});
+  $('#roadmapList').scrollIntoView({block:'start',behavior:'instant'});
+}
+$('#backPage').addEventListener('click',()=>changePage(-1));
+$('#nextPage').addEventListener('click',()=>changePage(1));
 $('#searchInput').addEventListener('input',renderRoadmap);select.addEventListener('change',renderRoadmap);$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{if(!['all','complete','historical'].includes(b.dataset.filter))return;statusFilter=b.dataset.filter;$$('[data-filter]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});renderRoadmap()}));$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='all')));renderRoadmap();
 const dialog=$('#phaseDialog');
 function openPhase(id){if(phaseId(id)===null)return;const p=data.phases.find(x=>x.id===id);if(!p)return;$('#dialogNumber').textContent='PHASE '+String(p.id).padStart(2,'0')+' / '+p.stage.toUpperCase();
@@ -41,6 +88,11 @@ const steps=data.bootSteps;
 function renderStep(){$('#bootSteps').replaceChildren(node('span','boot-step-count','STEP '+String(bootIndex+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0')),node('h4','',steps[bootIndex].title),node('p','',steps[bootIndex].description));$('#prevBoot').disabled=bootIndex===0;$('#nextBoot').disabled=bootIndex===steps.length-1}$('#prevBoot').addEventListener('click',()=>{bootIndex=Math.max(0,bootIndex-1);renderStep()});$('#nextBoot').addEventListener('click',()=>{bootIndex=Math.min(steps.length-1,bootIndex+1);renderStep()});renderStep();
 const addresses={'0x00000000':'Legacy real-mode interrupt vector table starts at 0x00000. The BIOS Data Area is nearby, traditionally starting at 0x00400.','0x00007C00':'BIOS conventionally loads a boot sector at physical 0x7C00; the bootloader should not assume arbitrary RAM is unoccupied.','0x000B8000':'Color VGA text mode normally maps display cells to physical 0xB8000. Each character cell typically uses one character byte and one attribute byte.','0x00100000':'0x100000 marks the 1 MiB boundary, often relevant to high-memory kernel placement; real usable regions must be discovered from firmware.'};$$('.memory-segment').forEach(b=>b.addEventListener('click',()=>{$('#memoryExplanation').textContent=addresses[b.dataset.address]}));
 const glossary=[
+['IPC','Interprocess communication lets separate processes exchange information. A pipe is one example.'],
+['Pipe','A bounded queue connecting a writer and a reader. In snarOS each pipe holds up to 256 bytes at a time.'],
+['Backpressure','When a reader falls behind, the pipe fills. The kernel pauses the writer until there is enough free space.'],
+['File descriptor','A small number a process uses to refer to an open resource. Standard input, output and error use 0, 1 and 2.'],
+['EOF','End of file. A pipe reader reaches it after the last writer closes and all queued bytes have been read.'],
 ['Kernel','The part of the OS that manages memory, shares CPU time and controls devices.'],
 ['Shell','The command interpreter. For example, typing pwd asks it to print your current directory.'],
 ['QEMU','The virtual computer used to boot and test snarOS without installing it on your PC.'],

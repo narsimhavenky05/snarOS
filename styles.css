@@ -33,3 +33,38 @@
 
 /* Footer-only invitation to the separate future concept. */
 .future-footer-link{display:inline-flex;align-items:center;gap:12px;padding:11px 15px;border:1px solid var(--mint);border-radius:12px;background:linear-gradient(120deg,var(--mint-dark),var(--panel));color:var(--text);box-shadow:0 5px 22px #163c334d;transition:transform .2s,box-shadow .2s;max-width:100%}.future-footer-link:hover{transform:translateY(-2px);box-shadow:0 8px 28px #347b6055}.future-footer-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--mint);color:var(--bg);font-size:18px}.future-footer-link small{display:block;font:700 8px var(--mono);color:var(--mint);letter-spacing:.08em}.future-footer-link strong{display:block;font:700 13px var(--display);line-height:1.4}.future-footer-arrow{color:var(--mint);font-size:18px;margin-left:5px}@media(prefers-reduced-motion:reduce){.future-footer-link{transition:none}.future-footer-link:hover{transform:none}}
+
+/* Phase 100 walkthrough and roadmap navigation */
+#pipeline, #roadmapList { scroll-margin-top: 100px }
+.pipe-board { margin-top: 32px; padding: clamp(16px,3vw,40px); background: var(--bg2); border: 1px solid var(--line); border-radius: 16px }
+.pipe-line, .pipe-links, .phase-pages { display:flex; align-items:center; flex-wrap:wrap; gap:14px; justify-content:space-between }
+.pipe-line code { color:var(--mint); font: 600 clamp(13px,1.4vw,18px)/1.7 var(--mono); overflow-wrap:anywhere }
+.pipe-stages { display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin:28px 0 }
+.pipe-stages button { position:relative; color:var(--muted); border:1px solid var(--line); background:var(--panel); border-radius:10px; text-align:left; padding:18px; font-size:13px; line-height:1.6; cursor:pointer }
+.pipe-stages button[aria-pressed=true] { border-color:var(--mint); background:var(--mint-dark); color:var(--text) }
+.pipe-stages button:hover { border-color:var(--mint) }
+.pipe-stages button:not(:last-child)::after { content:'→'; position:absolute; right:-23px; top:50%; transform:translateY(-50%); color:var(--mint); font-size:18px }
+.pipe-stages strong { display:block; color:var(--text); font:700 23px var(--mono); margin:9px 0 }
+.pipe-board small { font:600 11px var(--mono); letter-spacing:.06em; color:var(--mint) }
+.pipe-detail { display:grid; grid-template-columns:1fr minmax(185px,25%); gap:22px; border-top:1px solid var(--line); padding-top:22px }
+#pipe-note h3 { font-size:19px; margin:0 }
+#pipe-note p { max-width:75ch; margin:8px 0; font-size:15px; color:var(--muted); line-height:1.65 }
+.pipe-result { background:var(--panel); padding:15px; border-radius:10px; align-self:start }
+.pipe-result pre { margin:7px 0 0; font:14px/1.6 var(--mono) }
+.pipe-links { justify-content:flex-start; gap:12px 26px; margin:18px 0 0; font:600 13px var(--display); color:var(--mint) }
+.pipe-links a:hover { text-decoration:underline }
+.phase-pages { margin:18px 0; font:12px var(--mono); color:var(--muted) }
+.phase-pages button:disabled { opacity:.45; cursor:default }
+.phase-number { min-width:3ch; white-space:nowrap }
+.audit-notes li { white-space:pre-wrap; overflow-wrap:anywhere }
+@media(max-width:900px){
+  .pipe-stages { grid-template-columns:repeat(2,1fr); gap:12px }
+  .pipe-stages button::after { display:none }
+  .pipe-stages button { padding:12px }
+}
+@media(max-width:600px){
+  .pipe-detail { grid-template-columns:1fr }
+  .pipe-stages button { padding:10px; font-size:12px }
+  .pipe-board small { font-size:10px }
+  .pipe-stages strong { font-size:18px }
+}

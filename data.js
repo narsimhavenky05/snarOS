@@ -2,11 +2,11 @@
 window.SNAROS_DATA = {
   "projectMeta": {
     "repository": "https://github.com/narsimhavenky05/snarOS_operating_system",
-    "revision": "65a5f9cb66f3f6ffbd8c4bb1361826196afd7172",
-    "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375",
-    "checkpoint": "30 Dec 2026",
-    "latestPhase": 55,
-    "notice": "55 numbered implementation phases recorded: 17 historical i686 and 38 active x86-64. Not a percentage of production OS completion. Early phases 1–15 are reconstructed from commit chronology, not individual phase tags."
+    "revision": "dbae3d48138021ca836ecb46dd3b565bf31a8e98",
+    "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305",
+    "checkpoint": "2 Jan 2027",
+    "latestPhase": 100,
+    "notice": "100 numbered phases across 17 historical i686 and 83 x86-64 milestones. Phase 62.1 adds verification to Phase 62. Counts describe development history, not production readiness. Phases 1–15 are reconstructed from commits."
   },
   "tracks": [
     {
@@ -40,6 +40,10 @@ window.SNAROS_DATA = {
     {
       "id": "shell",
       "label": "Shell & scripting"
+    },
+    {
+      "id": "ipc",
+      "label": "Process communication"
     }
   ],
   "phases": [
@@ -366,8 +370,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/68be169f77f63abd0e6d4e7390d0292be6c31e84",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase18-x86-64-uefi.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 19,
@@ -385,8 +389,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/fae4d5e81e87060b2e1161cfc8638c1486ae9c98",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase19-x86-64-cpu-foundation.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 20,
@@ -404,8 +408,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/213812b4c2bfa46dd3d41adfaddb1d2a9ce48899",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase20-x86-64-physical-memory.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 21,
@@ -423,8 +427,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/a941abe1c0cf3860fc28a7b5446e8cdba212ab3d",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase21-x86-64-virtual-memory.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 22,
@@ -441,8 +445,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/320c7e506b53ea061ca12dec94f9606ca4e14899",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase22-23-x86-64-heap-local-apic.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 23,
@@ -459,8 +463,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/320c7e506b53ea061ca12dec94f9606ca4e14899",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase22-23-x86-64-heap-local-apic.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 24,
@@ -477,8 +481,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 25,
@@ -495,8 +499,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 26,
@@ -513,8 +517,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 27,
@@ -531,8 +535,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 28,
@@ -549,8 +553,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 29,
@@ -567,8 +571,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 30,
@@ -585,8 +589,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ae5e3b028766586e4fd05a1a7ba9b72e83396720",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase24-30-x86-64-platform-scheduler-shell.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 31,
@@ -603,8 +607,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 32,
@@ -621,8 +625,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 33,
@@ -639,8 +643,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 34,
@@ -657,8 +661,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 35,
@@ -675,8 +679,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/d4914a7daf4ee6e4a114f5495887ad9531bf16e4",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase31-35-x86-64-user-processes.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 36,
@@ -693,8 +697,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 37,
@@ -711,8 +715,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 38,
@@ -729,8 +733,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 39,
@@ -747,8 +751,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 40,
@@ -765,8 +769,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c884de55eb96e792dd0e89ab4e6222f52aba5ff1",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase36-40-x86-64-storage-vfs-fat32.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 41,
@@ -783,8 +787,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 42,
@@ -801,8 +805,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 43,
@@ -820,8 +824,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 44,
@@ -839,8 +843,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 45,
@@ -858,8 +862,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/ec555b81347e6bad2e8cf65e0d00b5f1d597f1ea/docs/phase41-45-x86-64-writable-storage.md",
-      "verification": "Implemented in source; the integrated x86-64 strict build, hosted checks and OVMF regression suite passed at the Phase 55 checkpoint.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 46,
@@ -876,8 +880,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3653070a6de7dc7dc6df7fe0014b3701e28af80b",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/3653070a6de7dc7dc6df7fe0014b3701e28af80b/docs/phase46-50-storage-reliability.md",
-      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 47,
@@ -894,8 +898,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3653070a6de7dc7dc6df7fe0014b3701e28af80b",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/3653070a6de7dc7dc6df7fe0014b3701e28af80b/docs/phase46-50-storage-reliability.md",
-      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 48,
@@ -912,8 +916,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3653070a6de7dc7dc6df7fe0014b3701e28af80b",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/3653070a6de7dc7dc6df7fe0014b3701e28af80b/docs/phase46-50-storage-reliability.md",
-      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 49,
@@ -930,8 +934,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3653070a6de7dc7dc6df7fe0014b3701e28af80b",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/3653070a6de7dc7dc6df7fe0014b3701e28af80b/docs/phase46-50-storage-reliability.md",
-      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 50,
@@ -948,8 +952,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/3653070a6de7dc7dc6df7fe0014b3701e28af80b",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/3653070a6de7dc7dc6df7fe0014b3701e28af80b/docs/phase46-50-storage-reliability.md",
-      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 51,
@@ -966,8 +970,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/a1d2bda2be4a57bdc442d8364e5704cc869f92c6",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/a1d2bda2be4a57bdc442d8364e5704cc869f92c6/docs/phase51-shell.md",
-      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 52,
@@ -984,8 +988,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172/docs/phase52-55-shell.md",
-      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 53,
@@ -1002,8 +1006,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172/docs/phase52-55-shell.md",
-      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 54,
@@ -1020,8 +1024,8 @@ window.SNAROS_DATA = {
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172/docs/phase52-55-shell.md",
-      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     },
     {
       "id": 55,
@@ -1033,13 +1037,823 @@ window.SNAROS_DATA = {
         "Accept LF/CRLF, tabs and whole-line comments; 64 lines/127 characters each",
         "Allowlist basic read/diagnostic commands; reject nested source, power and program launch"
       ],
-      "limitation": "No loops, variables or POSIX compatibility; allowed redirection may overwrite files. Review scripts before running.",
+      "limitation": "Phase 55 began with a restricted command list. Phases 71–80 added variables, arithmetic and bounded loops. Review scripts before running them because redirection can replace files.",
       "status": "complete",
       "stage": "x86-64 UEFI",
       "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172",
       "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/65a5f9cb66f3f6ffbd8c4bb1361826196afd7172/docs/phase52-55-shell.md",
-      "verification": "Implementation is documented in the pinned source; integrated Phase 55 regression CI passed. Interactive behavior and real hardware are not independently certified.",
-      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/52795552375"
+      "verification": "The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 56,
+      "track": "shell",
+      "title": "Redirection checks",
+      "summary": "Validate the command before opening its destination.",
+      "items": [
+        "An empty echo still writes one newline. The parser stops at the redirect so the filename cannot become part of the message.",
+        "echo one; cat >",
+        "The missing operand invalidates the line before the first echo runs."
+      ],
+      "limitation": "Input is limited to 127 characters. Validation cannot undo an earlier successful line.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/c0261543f5f950ebf2a538b177f0d82b8f1a683d",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase56-shell-redirection.md",
+      "verification": "The hosted suite checks this milestone. The example illustrates the behaviour in the guest. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 57,
+      "track": "shell",
+      "title": "Double quotes and escapes",
+      "summary": "Keep punctuation inside an argument.",
+      "items": [
+        "The lexer tracks matching quotes. A backslash outside single quotes protects the following character from being read as an operator.",
+        "echo \"one; two\"",
+        "One line contains both words and the semicolon."
+      ],
+      "limitation": "An unclosed quote or trailing backslash rejects the entire line.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f51b008a07069eb39c26e5b807d514f497903961",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase57-shell-quoting.md",
+      "verification": "The hosted suite checks this milestone. The example illustrates the behaviour in the guest. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 58,
+      "track": "shell",
+      "title": "Ctrl shortcuts",
+      "summary": "Edit a command without retyping it.",
+      "items": [
+        "Left and right Ctrl have independent state. Ctrl+A and Ctrl+E move to the ends, Ctrl+K removes the suffix and Ctrl+U clears the line.",
+        "Type echo red blue, then press Ctrl+W",
+        "The previous word disappears while the earlier text remains editable."
+      ],
+      "limitation": "These shortcuts edit the line. They do not send signals to a running program.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/39e46861f3ba40ae6547e72a2b86f99e53f56958",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase58-keyboard-controls.md",
+      "verification": "The hosted suite checks this milestone. The example illustrates the behaviour in the guest. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 59,
+      "track": "storage",
+      "title": "File counts",
+      "summary": "Count newlines, words and bytes with wc.",
+      "items": [
+        "A final word can exist without a trailing newline. The command tracks whitespace boundaries separately from the number of newline bytes.",
+        "wc /readme.txt",
+        "The sample file has 1 newline, 3 words and 23 bytes."
+      ],
+      "limitation": "This accepts regular files up to 64 KiB. Directories are rejected.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/ad454106d8bd6bfe573061d93446280a2cbaf392",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase59-file-counts.md",
+      "verification": "The hosted suite checks this milestone. The example illustrates the behaviour in the guest. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 60,
+      "track": "storage",
+      "title": "File checksums",
+      "summary": "Detect accidental changes with CRC-32.",
+      "items": [
+        "The checksum uses the original bytes, including zero bytes that a terminal cannot display. A change in printed formatting alone does not change the input.",
+        "crc32 /readme.txt",
+        "Run twice without editing the file. The eight hexadecimal digits should match."
+      ],
+      "limitation": "CRC-32 cannot authenticate a file or establish who created it.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/229d11f10e0696b1618dc61639bd22cbed77c638",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase60-file-checksum.md",
+      "verification": "The hosted suite checks this milestone. The example illustrates the behaviour in the guest. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 61,
+      "track": "storage",
+      "title": "FAT32 range reads",
+      "summary": "Read a specific portion of a regular file.",
+      "items": [
+        "The filesystem validates the complete cluster chain first. It then reads only the data sectors overlapping the requested range, even when that range crosses a cluster boundary.",
+        "SNAROS P61 FAT32 RANGE READ OK",
+        "Look for this marker in both QEMU serial logs. It records the guest check for range reads."
+      ],
+      "limitation": "Checking the chain still costs work. The 64 KiB file limit remains.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/71be136e1f39b69c924a5fcaf7ea3e5ee6dffd8a",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase61-vfs-range-reads.md",
+      "verification": "The regression requires hosted evidence and the guest marker in serial-128M.log and serial-512M.log. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 62,
+      "track": "storage",
+      "title": "Buffered file streams",
+      "summary": "Keep a cursor and a 1,024-byte window for each open stream.",
+      "items": [
+        "Seeking outside the current window triggers a refill on the next read. A failed refill invalidates the cache so a retry cannot return stale bytes. Phase 62.1 added guest checks and evidence reporting.",
+        "SNAROS P62 BUFFERED STREAM OK",
+        "Check both serial logs. End of file is a successful short read, whereas a failed read reports only the bytes already delivered."
+      ],
+      "limitation": "Each stream uses its own buffer. This does not increase the underlying file size limit.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/e79a8d36374bffda36d3c604a3df83f26ea601ca",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/arch/x86_64/storage/stream64.c",
+      "verification": "The regression requires hosted evidence and the guest marker in serial-128M.log and serial-512M.log. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 63,
+      "track": "storage",
+      "title": "Streaming file commands",
+      "summary": "Process files that span multiple buffer windows.",
+      "items": [
+        "The sample file is 1,301 bytes long. A word begins in the first 1,024 bytes and continues in the next window. The counter must remember that the word has already started.",
+        "wc /docs/chain.txt",
+        "Expect 0 newlines, 1 word and 1301 bytes on the sample volume."
+      ],
+      "limitation": "Raw counts and checksums preserve binary data. Terminal output may replace nonprinting bytes.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/8c2a78ef03561737f8dae81457925bae805b8813",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase63-70-file-operations.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 64,
+      "track": "storage",
+      "title": "First lines with head",
+      "summary": "Read just the beginning of a file.",
+      "items": [
+        "The scanner can stop after the requested number of lines. This makes the first line easy to inspect without printing the whole file.",
+        "head 1 /readme.txt",
+        "The sample starts with snarOS storage online."
+      ],
+      "limitation": "The default is ten lines. Put the decimal count before the path.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/8c2a78ef03561737f8dae81457925bae805b8813",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase63-70-file-operations.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 65,
+      "track": "storage",
+      "title": "Last lines with tail",
+      "summary": "Locate the end of a file without saving all earlier lines.",
+      "items": [
+        "The stream moves backward to locate the starting line, then prints forward. A final newline terminates the last line without adding an extra blank record.",
+        "tail 1 /readme.txt",
+        "Compare with head on the one-line sample. Both display the same line."
+      ],
+      "limitation": "Counts range from 0 to 65536. Long lines can span several buffers.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/8c2a78ef03561737f8dae81457925bae805b8813",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase63-70-file-operations.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 66,
+      "track": "storage",
+      "title": "Literal search with grep",
+      "summary": "Find text across a stream refill.",
+      "items": [
+        "A prefix table keeps track of how much of the search term already matched. The reader can find a word split across two buffers, then seek back to print the line once.",
+        "grep storage /readme.txt",
+        "The sample line appears once. Searching for a missing word produces no matching line."
+      ],
+      "limitation": "The pattern is a case-sensitive literal token. Regular expressions are unsupported.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/8c2a78ef03561737f8dae81457925bae805b8813",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase63-70-file-operations.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 67,
+      "track": "storage",
+      "title": "Byte comparison with cmp",
+      "summary": "Find the first difference between two files.",
+      "items": [
+        "Two streams advance together. When one ends earlier, its length is also the offset of the first missing byte.",
+        "cmp /readme.txt /docs/empty.txt",
+        "The sample files differ at offset 0. Comparing a file with itself reports Identical."
+      ],
+      "limitation": "Offsets start at zero. The command stops at the first difference.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/8c2a78ef03561737f8dae81457925bae805b8813",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase63-70-file-operations.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 68,
+      "track": "storage",
+      "title": "Hexadecimal view",
+      "summary": "Inspect bytes that have no printable character.",
+      "items": [
+        "Each row begins with a byte offset and contains up to 16 bytes. The first two digits in each byte describe its value in base 16.",
+        "hexdump /readme.txt",
+        "The first bytes 73 6e 61 72 4f 53 spell snarOS in ASCII."
+      ],
+      "limitation": "A byte dump shows stored values without interpreting the file format.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/8c2a78ef03561737f8dae81457925bae805b8813",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase63-70-file-operations.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 69,
+      "track": "storage",
+      "title": "Printable strings",
+      "summary": "Extract readable fragments from binary input.",
+      "items": [
+        "The scanner holds the first four printable bytes. Only when the fourth arrives does it emit the run, avoiding isolated characters in binary data.",
+        "strings /readme.txt",
+        "The sample greeting appears as a printable run."
+      ],
+      "limitation": "Runs shorter than four bytes are skipped. This is an ASCII scan.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/8c2a78ef03561737f8dae81457925bae805b8813",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase63-70-file-operations.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 70,
+      "track": "storage",
+      "title": "Recursive file discovery",
+      "summary": "Find names below a starting directory.",
+      "items": [
+        "The walker compares the search fragment with each name and prints its path. It ignores ASCII case, so a lowercase query can find an uppercase disk entry.",
+        "find / chain",
+        "Look for /DOCS/CHAIN.TXT on the sample disk."
+      ],
+      "limitation": "The walk stops at 64 directories, depth 8 or 256 visited entries. Narrow the starting path if truncated.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/8c2a78ef03561737f8dae81457925bae805b8813",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase63-70-file-operations.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 71,
+      "track": "shell",
+      "title": "Session variables",
+      "summary": "Keep a named value in the foreground shell.",
+      "items": [
+        "The shell stores a name and its value in one of 16 slots. A later command can retrieve it without reopening a file.",
+        "set name Nani; get name",
+        "The shell prints Nani."
+      ],
+      "limitation": "Names are at most 15 characters and values at most 95 bytes. Reboot clears them.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/50d67783301f71c06c41793bb8185a6d2669dd05",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase71-80-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 72,
+      "track": "shell",
+      "title": "Inspect and remove variables",
+      "summary": "List the session and release an unused slot.",
+      "items": [
+        "The env command shows the current bindings. Removing a name frees its slot for another variable.",
+        "set name Nani; env; unset name",
+        "The list includes name=Nani. Run env again to check that the entry is gone."
+      ],
+      "limitation": "The variables belong to the foreground shell and are not exported to user programs.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/50d67783301f71c06c41793bb8185a6d2669dd05",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase71-80-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 73,
+      "track": "shell",
+      "title": "Variable expansion",
+      "summary": "Insert a saved value into a command argument.",
+      "items": [
+        "The parser recognises operators before substituting values. A semicolon stored in a variable cannot introduce another command.",
+        "set os snarOS; echo \"Hello $os\"",
+        "The greeting reads Hello snarOS. Single quotes would keep the dollar expression literal."
+      ],
+      "limitation": "Spaces can still separate operands in the shell grammar.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/50d67783301f71c06c41793bb8185a6d2669dd05",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase71-80-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 74,
+      "track": "shell",
+      "title": "Integer arithmetic",
+      "summary": "Evaluate an expression with two operands.",
+      "items": [
+        "The calculator accepts signed decimal numbers or names holding numbers. It checks the operation before returning a result.",
+        "calc 7 * 6",
+        "The shell prints 42."
+      ],
+      "limitation": "Use spaces between tokens. Signed 32-bit overflow and division by zero stop the chain.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/50d67783301f71c06c41793bb8185a6d2669dd05",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase71-80-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 75,
+      "track": "shell",
+      "title": "Store a calculation",
+      "summary": "Save an arithmetic result for another command.",
+      "items": [
+        "The calculation finishes before the destination changes. If arithmetic fails, the previous value stays available.",
+        "let n 1 + 2",
+        "The shell prints 3. Enter get n to read it back."
+      ],
+      "limitation": "The right side takes two operands and one operator.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/50d67783301f71c06c41793bb8185a6d2669dd05",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase71-80-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 76,
+      "track": "shell",
+      "title": "Conditions with test",
+      "summary": "Compare a value with a threshold.",
+      "items": [
+        "Numeric comparisons resolve a variable name as a number. Equality compares text, so use dollar expansion when comparing the stored text itself.",
+        "set n 3; test n ge 3",
+        "The result is true because the value equals the threshold."
+      ],
+      "limitation": "Use ge, gt, le and lt for numbers. The eq and ne operators compare strings.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/50d67783301f71c06c41793bb8185a6d2669dd05",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase71-80-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 77,
+      "track": "shell",
+      "title": "Conditional commands",
+      "summary": "Run a command only when its condition holds.",
+      "items": [
+        "The shell evaluates the comparison first. If it succeeds, the following command runs once. Changing the value lets you check both paths.",
+        "set n 3; if n gt 2 echo ready",
+        "The shell prints ready. Setting n to 2 skips the greeting."
+      ],
+      "limitation": "This form accepts one command and has no else branch.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/50d67783301f71c06c41793bb8185a6d2669dd05",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase71-80-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 78,
+      "track": "shell",
+      "title": "Bounded repetition",
+      "summary": "Repeat a small operation a fixed number of times.",
+      "items": [
+        "Using the bare name n makes arithmetic read the updated value on each iteration. A dollar expression would expand just once before the loop.",
+        "set n 3; repeat 3 let n n + 1",
+        "The three results are 4, 5 and 6."
+      ],
+      "limitation": "The count is limited to 32. Nested loops are rejected.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/50d67783301f71c06c41793bb8185a6d2669dd05",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase71-80-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 79,
+      "track": "shell",
+      "title": "Assertions",
+      "summary": "Stop a command chain when an assumption fails.",
+      "items": [
+        "An assertion makes a condition mandatory. This is useful when a later step depends on the result of a calculation.",
+        "set n 6; assert $n eq 6; echo passed",
+        "The shell prints passed. Change the expected 6 to 7 to skip the final echo."
+      ],
+      "limitation": "An assertion failure leaves earlier changes in place.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/50d67783301f71c06c41793bb8185a6d2669dd05",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase71-80-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 80,
+      "track": "shell",
+      "title": "Script diagnostics",
+      "summary": "Locate the line that stops a script.",
+      "items": [
+        "Create a fresh script on a disposable guest volume. The first line sets a value and the second deliberately checks for a different value. Inspect the file before running it.",
+        "echo 'set n 1' > /check80.sh\necho 'assert $n eq 2' >> /check80.sh\nsource /check80.sh",
+        "Expect Script error at line 2. The first assignment has already run."
+      ],
+      "limitation": "Use an unused filename because > overwrites it. Scripts allow 4096 bytes, 64 lines and 127 characters per line.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/50d67783301f71c06c41793bb8185a6d2669dd05",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase71-80-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 81,
+      "track": "shell",
+      "title": "Text pipelines",
+      "summary": "Send a built-in command’s output to a filter.",
+      "items": [
+        "The first stage produces text. The shell passes that text to the next stage in a shared buffer, so no intermediate disk file is needed.",
+        "echo stream | upper",
+        "The result is STREAM."
+      ],
+      "limitation": "These stages run sequentially with a 4096-byte text limit. Phase 99 introduces scheduled ELF pipelines.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/2aa7637d0497a15148664cf8a95416ac9f4bd4dc",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase81-90-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 82,
+      "track": "shell",
+      "title": "Multiple text filters",
+      "summary": "Combine several small operations in order.",
+      "items": [
+        "The first stage adds a newline. Uppercase conversion preserves it and the final counter includes that byte in the total.",
+        "echo a b | upper | wc",
+        "Expect 1 newline, 2 words and 4 bytes."
+      ],
+      "limitation": "Up to four built-in stages can run together in a chain. A failed filter stops it.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/2aa7637d0497a15148664cf8a95416ac9f4bd4dc",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase81-90-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 83,
+      "track": "shell",
+      "title": "Input redirection",
+      "summary": "Feed a file directly to the first filter.",
+      "items": [
+        "The less-than operator tells the shell where to read the input. The counter receives text instead of opening the path itself.",
+        "wc < /readme.txt",
+        "Expect 1 3 23 on the original sample disk."
+      ],
+      "limitation": "The first stage must accept filter input. Only the last stage can redirect output.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/2aa7637d0497a15148664cf8a95416ac9f4bd4dc",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase81-90-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 84,
+      "track": "shell",
+      "title": "Exit status",
+      "summary": "Read the result of the preceding command.",
+      "items": [
+        "The status code lets the next command distinguish success from failure. A false comparison sets 1 even though the comparison itself ran correctly.",
+        "test a eq b; status",
+        "The output is false followed by 1. The expression $? also reads the previous result."
+      ],
+      "limitation": "Some older commands only print diagnostics. Check output before relying on a status code.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/2aa7637d0497a15148664cf8a95416ac9f4bd4dc",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase81-90-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 85,
+      "track": "shell",
+      "title": "Conditional chaining",
+      "summary": "Choose the next command using the last exit code.",
+      "items": [
+        "The shell runs the right side of && on success and the right side of || on failure. This avoids running both branches for a simple fallback.",
+        "test a eq b || echo fallback",
+        "The failed comparison causes fallback to print."
+      ],
+      "limitation": "Operators are evaluated left to right within the limit of eight command groups.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/2aa7637d0497a15148664cf8a95416ac9f4bd4dc",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase81-90-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 86,
+      "track": "user",
+      "title": "Background programs",
+      "summary": "Launch a user program and return to the prompt.",
+      "items": [
+        "The ampersand gives the shell a job to track. The program can finish while you are entering another command.",
+        "run /bin/hello.elf &",
+        "Note the job ID. Use jobs to inspect it and wait with that ID to collect it."
+      ],
+      "limitation": "Job control is interactive. Six user task slots are shared with foreground programs.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/2aa7637d0497a15148664cf8a95416ac9f4bd4dc",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase81-90-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 87,
+      "track": "user",
+      "title": "Inspect jobs and tasks",
+      "summary": "Distinguish shell jobs from other scheduled work.",
+      "items": [
+        "A job is a task the shell manages. The process listing also includes other task types, so the lists serve different purposes.",
+        "jobs\nps",
+        "Compare the job IDs with the task listing while a job is present."
+      ],
+      "limitation": "Completed jobs occupy slots until collected. IDs can be reused.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/2aa7637d0497a15148664cf8a95416ac9f4bd4dc",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase81-90-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 88,
+      "track": "user",
+      "title": "Wait and terminate",
+      "summary": "Collect a finished job or stop a paused one.",
+      "items": [
+        "Wait retrieves the exit result and frees the job slot. For a separate test, start creates a paused job that cannot finish before you inspect it.",
+        "run /bin/hello.elf &\njobs",
+        "Use wait with the displayed ID. The sample program exits with 42. For a paused test job, kill followed by its verified ID removes it."
+      ],
+      "limitation": "Check the ID immediately before acting. Only shell-owned jobs are eligible.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/2aa7637d0497a15148664cf8a95416ac9f4bd4dc",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase81-90-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 89,
+      "track": "user",
+      "title": "Foreground resume",
+      "summary": "Bring a stopped job back to the foreground.",
+      "items": [
+        "The fg command resumes a paused program, waits for it, prints buffered output and releases the slot. The bg command resumes it without waiting.",
+        "start /bin/hello.elf\njobs",
+        "Type fg followed by the new ID. Expect the greeting and exit code 42."
+      ],
+      "limitation": "The job stores the first 1024 output bytes and reports truncation beyond that.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/2aa7637d0497a15148664cf8a95416ac9f4bd4dc",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase81-90-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 90,
+      "track": "shell",
+      "title": "Shell integration checks",
+      "summary": "Combine input, filtering and status in one test.",
+      "items": [
+        "A sample file flows through a literal search and a counter. The trailing success condition checks whether the chain completed before printing confirmation.",
+        "cat < /readme.txt | grep storage | wc && echo verified\necho $?",
+        "Expect 1 3 23, then verified, then 0 on the sample disk."
+      ],
+      "limitation": "This checks the sequential text path. A separate scheduler test covers job transitions.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/2aa7637d0497a15148664cf8a95416ac9f4bd4dc",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase81-90-shell.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 91,
+      "track": "ipc",
+      "title": "Per-task standard handles",
+      "summary": "Give each task independent input, output and error slots.",
+      "items": [
+        "A child can close its own input without changing the descriptor table of another child. Each task keeps the three standard slots alongside four ordinary file slots.",
+        "run err | run count",
+        "The greeting appears separately. The counter receives zero bytes on the normal output path."
+      ],
+      "limitation": "The standard slots are private to each task. General descriptor duplication is unavailable.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f118ae7930d9517ff6d82dd417320cefc58eb419",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase91-100-ipc.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 92,
+      "track": "ipc",
+      "title": "Standard stream calls",
+      "summary": "Read, write and close descriptors 0, 1 and 2.",
+      "items": [
+        "Descriptor 0 carries input, 1 carries ordinary output and 2 carries diagnostics. The older write call also follows standard output, allowing older programs to feed a pipe.",
+        "run /bin/hello.elf | run upper",
+        "The greeting appears in uppercase after the filter reads the original program’s output."
+      ],
+      "limitation": "Unconnected standard input returns end of file. It does not read keyboard input.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f118ae7930d9517ff6d82dd417320cefc58eb419",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase91-100-ipc.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 93,
+      "track": "ipc",
+      "title": "Circular pipe buffers",
+      "summary": "Move binary data through a fixed amount of memory.",
+      "items": [
+        "Each adjacent pair shares a 256-byte queue. As the reader consumes bytes the writer can reuse the freed space, including after the queue wraps back to the beginning.",
+        "run burst | run count",
+        "The producer sends 32 blocks of 256 bytes. The reader counts 8192 bytes through one small queue."
+      ],
+      "limitation": "Each transfer is capped at 256 bytes. The queue never holds the whole burst.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f118ae7930d9517ff6d82dd417320cefc58eb419",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase91-100-ipc.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 94,
+      "track": "ipc",
+      "title": "Blocking and wakeup",
+      "summary": "Pause a stage when the pipe cannot progress.",
+      "items": [
+        "A reader waits when the queue is empty and a writer is still open. A writer waits for enough free space. On wakeup the saved system call retries without consuming data twice.",
+        "run burst | run copy | run count",
+        "The last stage still receives 8192 bytes even when reads and writes have different sizes."
+      ],
+      "limitation": "The scheduler switches tasks on one CPU. The total alone does not measure how often a stage blocked.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f118ae7930d9517ff6d82dd417320cefc58eb419",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase91-100-ipc.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 95,
+      "track": "ipc",
+      "title": "Pipeline inheritance",
+      "summary": "Connect each process to the correct pipe ends.",
+      "items": [
+        "The launcher builds a chain before starting any stage. The middle task reads the first pipe and writes to the second. Its private address space stays separate.",
+        "run emit | run copy | run upper",
+        "The middle stage forwards the greeting unchanged and the final stage prints HELLO FROM PIPE."
+      ],
+      "limitation": "Ordinary open files and unrelated pipe endpoints are excluded from inheritance.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f118ae7930d9517ff6d82dd417320cefc58eb419",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase91-100-ipc.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 96,
+      "track": "ipc",
+      "title": "End of file and broken pipes",
+      "summary": "Wake the other end when a handle closes.",
+      "items": [
+        "When the last writer closes, a reader can drain the remaining bytes and then finish. When the reader leaves first, a writer receives an error instead of waiting forever.",
+        "run emit | run count",
+        "The count ends at 16 because the reader sees end of file after the queued greeting."
+      ],
+      "limitation": "A write with no reader returns -32. The greeting test exercises the normal close path.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f118ae7930d9517ff6d82dd417320cefc58eb419",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase91-100-ipc.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 97,
+      "track": "ipc",
+      "title": "Parent process identity",
+      "summary": "Record which task launched each child.",
+      "items": [
+        "The kernel stores the parent task ID. System call 11 lets a child identify its parent, while another child cannot collect that sibling’s exit result.",
+        "run emit | run upper\nps",
+        "The pipeline completes under the launching shell. The ownership check itself is covered by the hosted tests."
+      ],
+      "limitation": "Users cannot yet create arbitrary child processes from their own programs.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f118ae7930d9517ff6d82dd417320cefc58eb419",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase91-100-ipc.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 98,
+      "track": "ipc",
+      "title": "Exit and collection",
+      "summary": "Release pipe endpoints before the parent collects a child.",
+      "items": [
+        "If the writer kept the pipe open until collection, the reader might wait forever. Closing handles at exit lets the reader finish and leaves the parent free to collect the result.",
+        "run burst | run count\nps",
+        "Look for 8192 and check that the finished pipeline leaves no child tasks behind."
+      ],
+      "limitation": "Only the parent can collect a child. Background ELF pipelines are outside this implementation.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f118ae7930d9517ff6d82dd417320cefc58eb419",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase91-100-ipc.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 99,
+      "track": "ipc",
+      "title": "Concurrent ELF pipelines",
+      "summary": "Schedule two to four user programs connected by pipes.",
+      "items": [
+        "The launcher prepares every stage first. If a file cannot load as an executable it rolls back the tasks already created. After a normal run the last stage determines the exit status.",
+        "run emit | run /readme.txt\necho $?\nrun emit | run count",
+        "The text file deliberately fails to load. Expect 125 followed by a working count of 16 on retry."
+      ],
+      "limitation": "Use the interactive foreground shell. A chain cannot mix built-in filters with ELF stages.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f118ae7930d9517ff6d82dd417320cefc58eb419",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase91-100-ipc.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
+    },
+    {
+      "id": 100,
+      "track": "ipc",
+      "title": "Pipeline regression and cleanup",
+      "summary": "Verify the full four-stage transfer and check for leftover tasks.",
+      "items": [
+        "The first process writes 8192 bytes. Two copy processes forward the data through three separate 256-byte pipes. The counter reads at most 113 bytes at once, so the boundaries of reads and writes differ.",
+        "run burst | run copy | run copy | run count\nps",
+        "Expect 8192 and Pipeline exit: 0. Check the task list for leftover children. CI also checks repeated launches and failure cleanup at 128 MiB and 512 MiB."
+      ],
+      "limitation": "The kernel schedules these processes on one virtual CPU. Physical hardware, multicore execution and general POSIX compatibility remain unverified.",
+      "status": "complete",
+      "stage": "x86-64 UEFI",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/f118ae7930d9517ff6d82dd417320cefc58eb419",
+      "documentation": "https://github.com/narsimhavenky05/snarOS_operating_system/blob/dbae3d48138021ca836ecb46dd3b565bf31a8e98/docs/phase91-100-ipc.md",
+      "verification": "The test runner checks hosted results and expected console output on both 128 MiB and 512 MiB QEMU boots. The example above may use different inputs. The Phase 100 regression passed on the merged x86-64 revision. This is integrated QEMU and host evidence, not independent hardware certification.",
+      "ci": "https://github.com/narsimhavenky05/snarOS_operating_system/actions/runs/53275946305"
     }
   ],
   "verified": [
@@ -1082,13 +1896,25 @@ window.SNAROS_DATA = {
     {
       "icon": "SHELL",
       "title": "Interactive shell",
-      "text": "Keyboard and framebuffer text, history, tree, editing, Tab completion, chaining, text redirection and bounded scripts.",
+      "text": "Session variables, checked arithmetic, bounded loops, filters, exit codes and interactive job control.",
+      "status": "verified"
+    },
+    {
+      "icon": "VFS",
+      "title": "Streaming file tools",
+      "text": "Read by offset, search across 1 KiB windows, compare bytes and locate files by name.",
+      "status": "verified"
+    },
+    {
+      "icon": "IPC",
+      "title": "Process pipelines",
+      "text": "Two to four ELF programs exchange bytes through blocking pipes. Each process has private standard handles.",
       "status": "verified"
     },
     {
       "icon": "CI",
       "title": "Regression evidence",
-      "text": "Strict build, binary audit, hosted tests and OVMF QEMU regression passed on the pinned commit.",
+      "text": "Binary audit, hosted checks and QEMU boots with 128 MiB and 512 MiB passed at the Phase 100 revision.",
       "status": "verified"
     }
   ],
@@ -1103,7 +1929,7 @@ window.SNAROS_DATA = {
     },
     {
       "title": "Userspace foundations",
-      "text": "C runtime, user utilities, process APIs, credentials and file permissions."
+      "text": "General process creation, descriptor duplication, a C runtime, credentials and file permissions."
     },
     {
       "title": "Multiprocessor support",
@@ -1128,9 +1954,14 @@ window.SNAROS_DATA = {
   ],
   "architecture": [
     {
-      "phase": 55,
+      "phase": 90,
       "name": "Interactive kernel shell",
-      "detail": "Bounded command editing, autocomplete, chaining, redirection and scripts"
+      "detail": "Variables, filters, conditional chains and shell jobs"
+    },
+    {
+      "phase": 99,
+      "name": "Process pipelines",
+      "detail": "ELF stages, per-process handles, blocking pipes and cleanup"
     },
     {
       "phase": 35,
@@ -1143,9 +1974,9 @@ window.SNAROS_DATA = {
       "detail": "Custom int 0x80 ABI and file descriptors"
     },
     {
-      "phase": 50,
+      "phase": 62,
       "name": "VFS & persistent filesystem",
-      "detail": "FAT32 persistence, directory growth, read cache and bounded copying"
+      "detail": "Persistent FAT32, byte ranges and buffered streams"
     },
     {
       "phase": 42,
@@ -1174,6 +2005,54 @@ window.SNAROS_DATA = {
     }
   ],
   "devlog": [
+    {
+      "date": "2027-01-02",
+      "kind": "x86-64",
+      "phase": 100,
+      "title": "Phases 91–100 · Processes connected by pipes",
+      "description": "Four separately scheduled programs move 8192 bytes through three small queues. Regression checks cover failed launches, resource cleanup and repeat runs.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/dbae3d48138021ca836ecb46dd3b565bf31a8e98"
+    },
+    {
+      "date": "2027-01-02",
+      "kind": "x86-64",
+      "phase": 90,
+      "title": "Phases 81–90 · Text filters and job control",
+      "description": "Connect built-in filters, check exit codes and pause or resume individual user programs from the shell.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/fb817b0824f64c597a125e8986f2b042b33d47a7"
+    },
+    {
+      "date": "2027-01-02",
+      "kind": "x86-64",
+      "phase": 80,
+      "title": "Phases 71–80 · A small scripting language",
+      "description": "Session variables, checked arithmetic, conditions and bounded loops let scripts keep state. Failures now identify the affected line.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/359f93bef20295c8fe36e2f0753d3faa0ff7a07e"
+    },
+    {
+      "date": "2027-01-01",
+      "kind": "x86-64",
+      "phase": 70,
+      "title": "Phases 63–70 · Streaming file tools",
+      "description": "Search across buffer boundaries, compare files byte by byte and find nested paths on the sample FAT32 volume.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/6a98a0b8ffa442308d3a74cc030894fec8413ab7"
+    },
+    {
+      "date": "2027-01-01",
+      "kind": "x86-64",
+      "phase": 62,
+      "title": "Phases 61–62 · Reading files in pieces",
+      "description": "Range reads and a 1 KiB buffer let callers seek through a file. Phase 62.1 ties the report to actual guest and host logs.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/0215779da7915554398f05966fbafa2061d712ed"
+    },
+    {
+      "date": "2027-01-01",
+      "kind": "x86-64",
+      "phase": 60,
+      "title": "Phases 56–60 · Shell input and file checks",
+      "description": "Commands reject malformed redirects, handle quoted operators and support Ctrl editing. File counts and CRC-32 make changes easier to spot.",
+      "commit": "https://github.com/narsimhavenky05/snarOS_operating_system/commit/b54dab759f7af42d8444a516e748f2c07cd1d099"
+    },
     {
       "date": "2026-12-30",
       "kind": "x86-64",
@@ -1370,7 +2249,7 @@ window.SNAROS_DATA = {
     },
     {
       "title": "Kernel shell",
-      "description": "The shell is ready for keyboard input. In the QEMU guest, type pwd to display the current directory or ls to list its contents. This browser walkthrough ends here."
+      "description": "Type run emit | run upper at the QEMU prompt. Two programs exchange a greeting through a pipe. The uppercase result appears on the console."
     }
   ],
   "bootLines": [
@@ -1400,11 +2279,11 @@ window.SNAROS_DATA = {
     ],
     [
       "success",
-      "[  OK  ] Storage reliability / shell editing"
+      "[  OK  ] Shell / jobs / pipes"
     ],
     [
       "dim",
-      "[ TEST ] Phase 52–55 regression passed"
+      "[ TEST ] 128 MiB + 512 MiB"
     ],
     [
       "",
@@ -1412,7 +2291,7 @@ window.SNAROS_DATA = {
     ],
     [
       "success",
-      "snarOS · Phase 55 checkpoint"
+      "snarOS · Phase 100 checkpoint"
     ]
   ]
 };

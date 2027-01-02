@@ -210,7 +210,16 @@ def test(b,base):
     b.go(base+'/index.html');wait(lambda:b.shown('#metricPhases'))
     assert b.js('return document.querySelectorAll("footer a[href=\\"future-desktop.html\\"]").length')==1
     assert b.js('return document.querySelectorAll("header a[href=\\"future-desktop.html\\"]").length')==0
-    assert b.text('#metricPhases')=='55'
+    assert b.text('#metricPhases')=='100'
+    assert b.text('#metricComplete')=='83'
+    assert b.js('return document.querySelector(".phase-row").dataset.phase')=='100'
+    assert b.js('return document.querySelectorAll(".phase-example").length')==100
+    assert b.js('return document.querySelectorAll(".pipe-stages button").length')==4
+    b.js('document.querySelector(".pipe-stages button:last-child").click()')
+    assert '113' in b.text('#pipe-note')
+    b.js('document.getElementById("nextPage").click()')
+    assert b.js('return document.querySelector(".phase-row").dataset.phase')=='90'
+    b.js('document.getElementById("backPage").click()')
     b.click('#themeBtn')
     b.go(base+'/index.html#handbook');wait(lambda:b.js('return location.hash==="#handbook"'))
     b.go(base+'/donate.html');assert b.js('return document.querySelectorAll("footer a[href=\\"future-desktop.html\\"]").length')==1
