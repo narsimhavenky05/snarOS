@@ -15,10 +15,10 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=menu1">
-<link rel="stylesheet" href="future-desktop.css?v=2">
-<script src="future-model.js?v=2" defer></script>
+<link rel="stylesheet" href="future-desktop.css?v=power1">
+<script src="future-model.js?v=power1" defer></script>
 <script src="future-apps.js?v=2" defer></script>
-<script src="future-desktop.js?v=2" defer></script>
+<script src="future-desktop.js?v=power1" defer></script>
 <script defer src="site-menu.js?v=1"></script>
 </head>
 <body class="future-site">
@@ -34,13 +34,32 @@
 <section class="future-intro simulator-intro">
 <div class="future-kicker"><span class="signal-dot"></span> LONG-TERM DESIGN VISION</div>
 <h1>snarOS — Future Desktop Experience <span>| Interactive Concept</span></h1>
-<p>Choose Fullscreen for more room or Guided demo for a tour. Open Settings to change the wallpaper, then switch between numbered workspaces to organise your windows.</p>
+<p>Select Power On to start. Use Settings to change the wallpaper and clock, or choose Sleep to hide the desktop without closing windows.</p>
 <div class="future-disclaimer"><strong>Concept, not a released OS.</strong> Every desktop application, metric, permission and architecture animation below is simulated in your browser. <a href="index.html#progress">See verified development progress ↗</a></div>
 </section>
 <section class="future-section simulator-section" aria-labelledby="desktop-title">
-<div class="future-section-head"><div><span class="future-kicker">DESKTOP ENVIRONMENT</span><h2 id="desktop-title">Your space. Your system.</h2></div><p>Saved virtual files stay in this browser when local storage is available. Reset closes windows and restores the layout while keeping saved files. Clearing site data can erase them. Use sample data only.</p></div>
+<div class="future-section-head"><div><span class="future-kicker">DESKTOP ENVIRONMENT</span><h2 id="desktop-title">Your space. Your system.</h2></div><p>Saved virtual files stay in this browser when local storage is available. Save your work before rebooting or shutting down. Clearing site data can erase them. Use sample data only.</p></div>
 <div class="experience-frame">
-<div class="experience-toolbar"><span><i class="signal-dot"></i> Concept environment</span><div><button type="button" id="fullscreen-toggle" aria-pressed="false">⛶ Fullscreen</button><button type="button" id="architecture-toggle">Architecture ↓</button><button type="button" id="tour-toggle" aria-pressed="false">▶ Guided demo</button><button type="button" id="boot-toggle">↻ Replay boot</button><button type="button" id="reset-desktop">Reset</button></div></div>
+<div class="experience-toolbar">
+  <div class="session-actions" role="group" aria-label="Desktop controls" hidden>
+    <button type="button" id="open-settings">⚙ Settings</button>
+    <button type="button" id="sleep-desktop">☾ Sleep</button>
+    <button type="button" id="reboot-desktop">↻ Reboot</button>
+    <button type="button" id="shutdown-desktop">⏻ Shut Down</button>
+  </div>
+  <div class="view-actions">
+    <button type="button" id="fullscreen-toggle" aria-pressed="false">⛶ Fullscreen</button>
+    <button type="button" id="architecture-toggle">Architecture ↓</button>
+    <button type="button" id="tour-toggle" aria-pressed="false">▶ Guided demo</button>
+    <button type="button" id="boot-toggle">Replay boot</button>
+    <button type="button" id="reset-desktop">Reset</button>
+  </div>
+</div>
+<dialog id="power-confirm" aria-labelledby="confirm-title" aria-describedby="confirm-note">
+  <h3 id="confirm-title"></h3>
+  <p id="confirm-note">This closes all simulator windows. Save any edits first. Saved virtual files and installed apps stay in this browser.</p>
+  <div><button type="button" id="power-cancel" autofocus>Cancel</button><button type="button" id="power-accept">Continue</button></div>
+</dialog>
 <div id="desktop" class="desktop-sim" data-wallpaper="fold" data-theme="dark">
 <div class="wallpaper" aria-hidden="true"><div class="wallpaper-shape shape-one"></div><div class="wallpaper-shape shape-two"></div><div class="wallpaper-shape shape-three"></div><div class="wallpaper-grid"></div></div>
 <div class="desk-top"><div class="desk-brand"><span class="desk-mark">s_</span><span>snarOS <small>CONCEPT</small></span></div><div class="workspace-switch" aria-label="Virtual workspaces"><button type="button" data-space="0" aria-pressed="true" aria-label="Workspace 1: Focus">01 <span>Focus</span></button><button type="button" data-space="1" aria-pressed="false" aria-label="Workspace 2: Build">02 <span>Build</span></button><button type="button" data-space="2" aria-pressed="false" aria-label="Workspace 3: Explore">03 <span>Explore</span></button></div><div class="desk-status"><span id="desk-clock">--:--</span><button type="button" data-panel="control" aria-label="Open control center" aria-expanded="false" aria-controls="control-panel">◉ <span>Control</span></button></div></div>
@@ -53,6 +72,15 @@
 <section id="search-panel" class="desk-panel" aria-labelledby="search-title" hidden><div class="panel-header"><h3 id="search-title">System search</h3><button type="button" data-dismiss aria-label="Close search">×</button></div><label class="sr-only" for="system-search">Search applications and files</label><input id="system-search" type="search" placeholder="Search apps, files, settings…" maxlength="80" autocomplete="off"><div id="search-results" class="search-results"></div></section>
 <section id="control-panel" class="desk-panel right-panel" aria-labelledby="control-title" hidden><div class="panel-header"><h3 id="control-title">Control center</h3><button type="button" data-dismiss aria-label="Close controls">×</button></div><div id="control-content"></div></section>
 <section id="notifications-panel" class="desk-panel right-panel bottom-panel" aria-labelledby="notifications-title" hidden><div class="panel-header"><h3 id="notifications-title">Activity</h3><button type="button" data-dismiss aria-label="Close notifications">×</button></div><div id="notifications-content"></div></section>
+<div id="power-screen" class="power-screen">
+  <div class="power-card">
+    <div class="power-mark" aria-hidden="true">s_</div>
+    <h3 id="power-title">snarOS</h3>
+    <p id="power-note">Start the virtual desktop in this browser.</p>
+    <button id="power-on" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg><span>Power On</span></button>
+    <small>SIMULATOR ONLY · YOUR DEVICE IS UNAFFECTED</small>
+  </div>
+</div>
 <div class="boot-overlay" id="boot-overlay" hidden><div class="boot-logo">s_</div><h3>snarOS</h3><p id="boot-stage" role="status">Concept initialization</p><progress id="boot-progress" max="6" value="0" aria-label="Simulated boot progress"></progress><button type="button" id="skip-boot">Skip animation</button></div>
 </div>
 <div class="experience-footer"><span id="desktop-message" role="status">Workspace 1 · Focus</span><span>Alt + 1–3 spaces · Alt + K search · Alt + W switch app · Esc close panel</span></div>

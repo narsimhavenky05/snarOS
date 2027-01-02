@@ -5,7 +5,7 @@ const apps=[
 {id:'files',name:'Atlas',description:'Browse simulated files',icon:'▱',tone:'sage'},
 {id:'terminal',name:'Shell',description:'Explore safe demo commands',icon:'>_',tone:'violet'},
 {id:'monitor',name:'Pulse',description:'Simulated resource monitor',icon:'∿',tone:'blue'},
-{id:'settings',name:'Canvas',description:'Appearance & workspace settings',icon:'◈',tone:'amber'},
+{id:'settings',name:'Settings',description:'Appearance, clock and system controls',icon:'⚙',tone:'amber'},
 {id:'security',name:'Vault',description:'Privacy & isolation controls',icon:'◇',tone:'rose'},
 {id:'notes',name:'Journal',description:'Read the design vision',icon:'≡',tone:'sage'},
 {id:'editor',name:'Draft',description:'Edit and save text files',icon:'✎',tone:'violet',category:'Productivity'},

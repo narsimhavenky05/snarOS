@@ -21,8 +21,8 @@ const fullscreenButton=$('#fullscreen-toggle'),frame=$('.experience-frame');
 function syncFullscreen(){const active=document.fullscreenElement===frame||document.body.classList.contains('immersive-fallback');fullscreenButton.textContent=active?'⛶ Exit fullscreen':'⛶ Fullscreen';fullscreenButton.setAttribute('aria-pressed',String(active))}
 async function fullscreen(){if(document.fullscreenElement===frame){await document.exitFullscreen();return}if(document.body.classList.contains('immersive-fallback')){document.body.classList.remove('immersive-fallback');syncFullscreen();return}try{if(!frame.requestFullscreen)throw Error();await frame.requestFullscreen()}catch{document.body.classList.add('immersive-fallback');syncFullscreen()}}
 fullscreenButton.addEventListener('click',()=>fullscreen().catch(()=>message('Fullscreen unavailable')));document.addEventListener('fullscreenchange',syncFullscreen);$('#architecture-toggle').addEventListener('click',showArchitecture);
-const clock=()=>$('#desk-clock').textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit'}).format(new Date());
-clock();setInterval(clock,30000);
+const clock=()=>$('#desk-clock').textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hour12:!clock24}).format(new Date());
+setInterval(clock,30000);
 function message(s){$('#desktop-message').textContent=s}
 function notify(s){data.logs.unshift(new Date().toLocaleTimeString()+' · '+s);data.logs=data.logs.slice(0,100);persist();state.notices.unshift(s);state.notices=state.notices.slice(0,8);$('#notice-dot').hidden=false;if(state.panel==='notifications')renderNotifications()}
 const key=(app,space=state.space)=>space+':'+app;
@@ -72,9 +72,47 @@ w.body.replaceChildren(group('file-layout',side,list));}
 function renderTerminal(w){let path='/Home',history=[],index=0;const output=el('pre','shell-output','snarOS concept shell\nWritable virtual file system. Type help.\n');const form=el('form','shell-form'),prompt=el('label','shell-prompt',path+' ›'),input=el('input');input.id='shell-'+w.space;prompt.htmlFor=input.id;input.setAttribute('aria-label','Terminal command');input.autocomplete='off';input.spellcheck=false;input.maxLength=200;form.append(prompt,input,button('Run',()=>run(),'shell-run'));function run(){const line=input.value, result=M.command(line,path);history.push(line);if(history.length>40)history.shift();index=history.length;output.textContent=result.clear?'':(output.textContent+'\n'+path+' › '+line+'\n'+result.text+'\n').slice(-12000);if(result.changed){persist();refreshFiles();notify('Shell modified virtual files')}path=result.path;prompt.textContent=path+' ›';input.value='';output.scrollTop=output.scrollHeight;input.focus()}
 form.addEventListener('submit',e=>{e.preventDefault();run()});input.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();index=M.clamp(index+(e.key==='ArrowUp'?-1:1),0,history.length);input.value=history[index]||''}});w.body.replaceChildren(group('shell',output,form));}
 function toggle(text,on,fn){const b=button('',()=>fn(!on),'toggle');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',text);b.append(el('span','',text),el('span','switch',on?'On':'Off'));return b}
-function appearance(theme){state.theme=theme;desktop.dataset.theme=theme;refreshSettings()}
-function wallpaper(value){state.wallpaper=value;desktop.dataset.wallpaper=value;refreshSettings()}
-function prefs(w){const wrap=group('settings-view',el('h4','','Appearance'));const themes=group('choice-row',...['dark','light'].map(t=>{const b=button(t[0].toUpperCase()+t.slice(1),()=>appearance(t));b.setAttribute('aria-pressed',String(state.theme===t));return b}));const papers=group('wallpaper-options',...['fold','horizon','stone'].map(p=>{const b=button('',()=>wallpaper(p),'paper-choice');b.dataset.paper=p;b.setAttribute('aria-pressed',String(state.wallpaper===p));b.append(el('i'),el('span','',p));return b}));wrap.append(themes,el('h4','','Wallpaper'),papers,el('p','muted','Preferences affect only this browser simulation.'));w.body.replaceChildren(wrap)}
+const preferencesKey='snarOS.future.appearance.v1';
+let clock24=false;
+function restoreAppearance(){
+  let prefs={};
+  try { prefs=JSON.parse(localStorage.getItem(preferencesKey))||{} } catch {}
+  state.theme=prefs.theme==='light'?'light':'dark';
+  state.wallpaper=['fold','horizon','stone','aurora','sunset','ocean'].includes(prefs.wallpaper)?prefs.wallpaper:'fold';
+  clock24=prefs.clock24===true;
+  desktop.dataset.theme=state.theme;
+  desktop.dataset.wallpaper=state.wallpaper;
+  clock();
+}
+function saveAppearance(){
+  try {
+    localStorage.setItem(preferencesKey,JSON.stringify({theme:state.theme,wallpaper:state.wallpaper,clock24}));
+  } catch {message('Appearance is saved for this session only.')}
+  refreshSettings();
+}
+function appearance(theme){state.theme=theme;desktop.dataset.theme=theme;saveAppearance()}
+function wallpaper(value){state.wallpaper=value;desktop.dataset.wallpaper=value;saveAppearance()}
+function prefs(w){
+  const wrap=group('settings-view',el('h4','','Appearance'));
+  const themes=group('choice-row',...['dark','light'].map(t=>{
+    const b=button(t==='dark'?'Dark':'Light',()=>appearance(t));
+    b.setAttribute('aria-pressed',String(state.theme===t));
+    return b;
+  }));
+  const papers=group('wallpaper-options',...['fold','horizon','stone','aurora','sunset','ocean'].map(p=>{
+    const b=button('',()=>wallpaper(p),'paper-choice');
+    b.dataset.paper=p;
+    b.setAttribute('aria-pressed',String(state.wallpaper===p));
+    b.append(el('i'),el('span','',p));
+    return b;
+  }));
+  const shortcuts=[['Privacy','security'],['Network','network'],['Storage','disk'],['Updates','updates'],['Task manager','processes'],['System info','info']];
+  wrap.append(themes,el('h4','','Wallpaper'),papers,
+    toggle('24-hour clock',clock24,v=>{clock24=v;clock();saveAppearance()}),
+    el('h4','','System'),group('settings-shortcuts',...shortcuts.map(([title,id])=>button(title+' ↗',()=>open(id)))),
+    el('p','muted','These settings apply to the simulated desktop. Appearance is saved locally when browser storage is available.'));
+  w.body.replaceChildren(wrap);
+}
 function security(w){const content=group('settings-view',group('security-banner',el('strong','','◇  Concept isolation'),el('p','','Illustrative permission model. These toggles do not request real browser or device access.')),el('h4','','Application permissions'));for(const [name,on] of Object.entries(state.permissions))content.append(toggle(name,on,v=>{state.permissions[name]=v;notify(name+' concept permission '+(v?'enabled':'disabled'));refreshSettings()}));w.body.replaceChildren(content)}
 function refreshSettings(){const active=document.activeElement;const container=active?.closest('.window-body,#control-content');const name=active?.getAttribute('aria-label')||active?.textContent;for(const w of state.windows.values()){if(w.app==='settings')prefs(w);if(w.app==='security')security(w)}if(state.panel==='control')renderControl();if(container&&name){const target=[...container.querySelectorAll('button')].find(b=>(b.getAttribute('aria-label')||b.textContent)===name);target?.focus()}}
 function renderControl(){const c=$('#control-content');c.replaceChildren(group('control-grid',toggle('Simulated network',state.network,v=>{state.network=v;notify('Concept network '+(v?'online':'offline'));renderControl();updateMetrics()}),toggle('Focus mode',state.focus,v=>{state.focus=v;renderControl();message('Focus mode '+(v?'on':'off'))}),toggle('Light appearance',state.theme==='light',v=>appearance(v?'light':'dark'))),button('Open privacy settings ↗',()=>open('security'),'panel-action'),el('p','muted','Controls affect the simulation only.'))}
@@ -84,21 +122,133 @@ let tick=0;
 function updateMetrics(){tick++;for(const w of state.windows.values()){if(w.app!=='monitor'||w.node.hidden)continue;const vals=[Math.round(19+8*Math.sin(tick*.61)+state.windows.size*4),+(5.1+state.windows.size*.19+.25*Math.sin(tick*.48)).toFixed(1),146,state.network?+(4+3*Math.sin(tick*.77)).toFixed(1):0];const units=['%',' GiB',' GB',' MB/s'];w.body.querySelectorAll('.resource-card').forEach((c,i)=>{c.querySelector('strong').textContent=vals[i]+units[i];c.querySelector('progress').value=vals[i]});w.body.querySelectorAll('.core progress').forEach((p,i)=>p.value=15+Math.round(22*(1+Math.sin(tick*.7+i*.9))))}}
 function renderApp(w){switch(w.app){case 'files':renderFiles(w);break;case 'terminal':renderTerminal(w);break;case 'monitor':monitor(w);break;case 'settings':prefs(w);break;case 'security':security(w);break;case 'notes':w.body.replaceChildren(group('journal-view',el('h3','','An independent computing future'),el('p','','A calm desktop, explicit permissions, reliable services and transparent engineering. The concept explores design directions without claiming these capabilities exist in the current kernel.'),el('h4','','Explore the architecture'),button('Go to system architecture ↓',showArchitecture,'panel-action')));break;default:window.SnarApps.render(w,{el,group,button,toggle,open,close,state,data,persist,notify,refreshFiles,refreshLauncher,setSpace,showArchitecture});break;}}
 $$('[data-space]').forEach(b=>b.addEventListener('click',()=>setSpace(+b.dataset.space)));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){dismiss();if(document.body.classList.contains('immersive-fallback')){document.body.classList.remove('immersive-fallback');syncFullscreen()}return}if(e.altKey&&e.shiftKey&&['ArrowLeft','ArrowRight'].includes(e.key)){const w=[...state.windows.values()].find(x=>x.space===state.space&&x.node.classList.contains('active-window'));if(w){e.preventDefault();snap(w,e.key==='ArrowLeft'?'left':'right')}return}if(e.altKey&&e.key.toLowerCase()==='w'){e.preventDefault();const active=[...state.windows.values()].filter(w=>w.space===state.space);if(active.length){const top=active.findIndex(w=>w.node.classList.contains('active-window'));open(active[(top+1)%active.length].app)}}if(e.altKey&&['1','2','3'].includes(e.key)){e.preventDefault();setSpace(+e.key-1)}if(e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();showPanel('search',$('[data-panel="search"]'))}});
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'){dismiss();if(document.body.classList.contains('immersive-fallback')){document.body.classList.remove('immersive-fallback');syncFullscreen()}return}if(power!=='running')return;if(e.altKey&&e.shiftKey&&['ArrowLeft','ArrowRight'].includes(e.key)){const w=[...state.windows.values()].find(x=>x.space===state.space&&x.node.classList.contains('active-window'));if(w){e.preventDefault();snap(w,e.key==='ArrowLeft'?'left':'right')}return}if(e.altKey&&e.key.toLowerCase()==='w'){e.preventDefault();const active=[...state.windows.values()].filter(w=>w.space===state.space);if(active.length){const top=active.findIndex(w=>w.node.classList.contains('active-window'));open(active[(top+1)%active.length].app)}}if(e.altKey&&['1','2','3'].includes(e.key)){e.preventDefault();setSpace(+e.key-1)}if(e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();showPanel('search',$('[data-panel="search"]'))}});
 new ResizeObserver(()=>{for(const w of state.windows.values()){if(w.restore)w.rect={x:0,y:0,...bounds()};place(w)}}).observe(area);
 let visible=true;new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;desktop.classList.toggle('offscreen',!visible)},{threshold:.05}).observe(desktop);
-setInterval(()=>{if(visible&&!document.hidden)updateMetrics()},1100);
+setInterval(()=>{if(power==='running'&&visible&&!document.hidden)updateMetrics()},1100);
 function stopTour(){clearInterval(state.tour);state.tour=null;$('#tour-toggle').setAttribute('aria-pressed','false');$('#tour-toggle').textContent='▶ Guided demo'}
-function boot(){stopTour();dismiss(false);clearInterval(state.boot);const overlay=$('#boot-overlay');overlay.hidden=false;let i=0;const stages=['Discover platform','Initialize memory','Start scheduler','Mount concept file system','Start system services','Prepare desktop'];$('#boot-progress').value=0;$('#boot-stage').textContent=stages[0];$('#skip-boot').focus();if(reduced.matches){$('#boot-progress').value=6;$('#boot-stage').textContent='Concept ready — select Skip animation to continue';return}state.boot=setInterval(()=>{i++;$('#boot-progress').value=i;$('#boot-stage').textContent=stages[Math.min(i,5)];if(i>=6)finishBoot()},560)}
-function finishBoot(){clearInterval(state.boot);state.boot=null;$('#boot-overlay').hidden=true;notify('Simulated boot completed');$('#boot-toggle').focus()}
-$('#boot-toggle').addEventListener('click',boot);$('#skip-boot').addEventListener('click',finishBoot);
+const screen=$('#power-screen'), powerButton=$('#power-on'), confirmPower=$('#power-confirm');
+let power='off', pending='', startSession=false;
+function setPower(mode){
+  power=mode;
+  desktop.dataset.power=mode;
+  const running=mode==='running';
+  for(const element of desktop.children){
+    if(element!==screen && element.id!=='boot-overlay') element.inert=!running;
+  }
+  $('.session-actions').hidden=!running;
+  for(const id of ['tour-toggle','boot-toggle','reset-desktop']) $('#'+id).hidden=!running;
+  $('#boot-overlay').hidden=mode!=='booting';
+  screen.hidden=running||mode==='booting';
+  const asleep=mode==='sleep';
+  $('#power-title').textContent=asleep?'Desktop asleep':'snarOS';
+  $('#power-note').textContent=asleep?'Your windows are still open.':'Start the virtual desktop in this browser.';
+  powerButton.querySelector('span').textContent=asleep?'Wake Up':'Power On';
+  if(!running) message(asleep?'Sleeping · session retained':mode==='booting'?'Starting simulator…':'Simulator powered off');
+}
+function closeSession(){
+  stopTour();
+  dismiss(false);
+  for(const w of state.windows.values())w.cleanup?.();
+  windows.replaceChildren();
+  state.windows.clear();
+  state.z=0;
+  state.network=true;
+  state.focus=false;
+  for(const name in state.permissions)state.permissions[name]=name==='Network access';
+  state.notices=['Concept environment ready.'];
+  setSpace(0);
+  $('#notice-dot').hidden=false;
+}
+function boot(fresh=false){
+  stopTour();
+  dismiss(false);
+  startSession=fresh;
+  clearInterval(state.boot);
+  setPower('booting');
+  const stages=['Discover platform','Initialize memory','Start scheduler','Mount virtual files','Start system services','Prepare desktop'];
+  let i=0;
+  $('#boot-progress').value=0;
+  $('#boot-stage').textContent=stages[0];
+  $('#skip-boot').focus({preventScroll:true});
+  if(reduced.matches){
+    $('#boot-progress').value=6;
+    $('#boot-stage').textContent='Desktop ready';
+    state.boot=setTimeout(finishBoot,1200);
+    return;
+  }
+  state.boot=setInterval(()=>{
+    i++;
+    $('#boot-progress').value=i;
+    $('#boot-stage').textContent=stages[Math.min(i,5)];
+    if(i===6)finishBoot();
+  },480);
+}
+function finishBoot(){
+  if(power!=='booting')return;
+  clearInterval(state.boot);
+  state.boot=null;
+  setPower('running');
+  if(startSession){
+    setSpace(0);
+    open('files',false);
+  }
+  message('Desktop ready · '+M.workspaces[state.space]);
+  notify('Simulated boot completed');
+  $('#open-settings').focus({preventScroll:true});
+}
+function askPower(action){
+  if(power!=='running'||confirmPower.open)return;
+  stopTour();
+  dismiss(false);
+  pending=action;
+  const names={reboot:'Reboot',shutdown:'Shut Down',reset:'Reset'};
+  $('#confirm-title').textContent=names[action]+' the simulator?';
+  $('#power-accept').textContent=names[action];
+  $('#confirm-note').textContent='All open windows will close and unsaved edits will be lost. Saved virtual files and installed apps stay available. '+(action==='reset'?'Theme, wallpaper and clock will return to defaults.':'Your appearance settings will be kept.');
+  confirmPower.showModal();
+}
+$('#power-cancel').onclick=()=>confirmPower.close();
+$('#power-accept').onclick=()=>{
+  confirmPower.close();
+  closeSession();
+  if(pending==='shutdown'){
+    setPower('off');
+    powerButton.focus({preventScroll:true});
+  }else if(pending==='reboot'){
+    boot(true);
+  }else{
+    state.theme=desktop.dataset.theme='dark';
+    state.wallpaper=desktop.dataset.wallpaper='fold';
+    clock24=false;
+    clock();
+    saveAppearance();
+    open('files',false);
+    message('Desktop reset · saved virtual files retained');
+  }
+};
+powerButton.onclick=()=>{
+  if(power==='sleep'){
+    setPower('running');
+    message('Welcome back · '+M.workspaces[state.space]);
+    $('#sleep-desktop').focus({preventScroll:true});
+  }else if(power==='off')boot(true);
+};
+$('#sleep-desktop').onclick=()=>{
+  stopTour();
+  dismiss(false);
+  setPower('sleep');
+  powerButton.focus({preventScroll:true});
+};
+$('#open-settings').onclick=()=>{stopTour();open('settings')};
+for (const action of ['reboot','shutdown','reset']) $('#'+action+'-desktop').onclick=()=>askPower(action);
+$('#boot-toggle').onclick=()=>boot(false);
+$('#skip-boot').onclick=finishBoot;
 $('#tour-toggle').addEventListener('click',()=>{if(state.tour){stopTour();return}if(reduced.matches){setSpace(1);open('monitor',false);message('Reduced motion: demo opened Pulse in Build workspace');return}let step=0;const actions=[()=>{setSpace(0);open('files',false)},()=>open('editor',false),()=>{setSpace(1);open('monitor',false);open('processes',false)},()=>{setSpace(2);open('packages',false)},()=>{setSpace(0);const w=open('files',false);w.rect={...w.rect,x:20,y:15};place(w)}];$('#tour-toggle').setAttribute('aria-pressed','true');$('#tour-toggle').textContent='Ⅱ Stop demo';actions[step++]();state.tour=setInterval(()=>{if(visible&&!document.hidden)actions[step++%actions.length]()},2700)});
-function reset(){stopTour();clearInterval(state.boot);state.boot=null;$('#boot-overlay').hidden=true;dismiss(false);for(const w of state.windows.values())w.cleanup?.();windows.replaceChildren();state.windows.clear();state.z=0;state.network=true;state.focus=false;for(const name in state.permissions)state.permissions[name]=name==='Network access';state.notices=['Concept environment ready.'];appearance('dark');wallpaper('fold');setSpace(0);open('files',false);$('#notice-dot').hidden=false;message('Desktop reset · saved virtual files retained')}
-$('#reset-desktop').addEventListener('click',reset);
 reduced.addEventListener('change',e=>{if(e.matches){stopTour();if(state.boot)finishBoot();setFlow(false)}});
 function component(id){const c=M.components[id];if(!c)return;$$('[data-component]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.component===id)));$('#component-title').textContent=c[0];$('#component-description').textContent=c[1];$('#component-responsibilities').replaceChildren(...c[2].map(v=>el('li','',v)));$('#component-validation').textContent=c[3];const g=$('#component-graphic');g.dataset.component=id;g.replaceChildren(...c[4].map((v,i)=>group('mini-node',el('span','mini-dot',String(i+1).padStart(2,'0')),el('span','',v))))}
 $$('[data-component]').forEach(b=>b.addEventListener('click',()=>component(b.dataset.component)));
 function setFlow(on){$('.arch-shell').classList.toggle('flow-paused',!on);const b=$('#flow-toggle');b.setAttribute('aria-pressed',String(on));b.textContent=on?'Ⅱ Pause flow':'▶ Play flow'}
 $('#flow-toggle').addEventListener('click',()=>setFlow($('#flow-toggle').getAttribute('aria-pressed')!=='true'));new IntersectionObserver(entries=>$('.arch-shell').classList.toggle('flow-offscreen',!entries[0].isIntersecting)).observe($('.arch-shell'));
-setFlow(!reduced.matches);component('kernel');reset();
+setFlow(!reduced.matches);component('kernel');restoreAppearance();setPower('off');
 })();

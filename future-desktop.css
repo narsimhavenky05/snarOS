@@ -27,3 +27,55 @@
 @media(max-width:1000px){.launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.desktop-widgets{gap:5px}.desktop-widgets>div{min-width:85px;padding:8px}.desktop-widgets b{font-size:14px}}
 @media(max-width:680px){.experience-frame{height:calc(100dvh - 145px);min-height:495px}.simulator-intro h1 span{display:block;margin-top:4px}.experience-toolbar{gap:4px;padding:7px 8px}.experience-toolbar>div{width:auto;gap:4px}.experience-toolbar button{font-size:10px;padding:5px 6px}.experience-footer>span:last-child{display:none}.desktop-widgets{display:none}.desktop-shortcuts{left:5px;top:8px;grid-template-columns:repeat(2,45px);gap:3px}.desktop-shortcut{width:45px;padding:3px}.desktop-shortcut .app-icon{width:30px;height:30px;font-size:15px}.desktop-shortcut span:last-child{font-size:8px}.desk-idle{align-items:flex-end;text-align:right}.desk-idle strong{font-size:29px}.launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.launcher-item{min-height:95px;padding:7px 3px}.launcher-item .app-icon{width:30px;height:30px;font-size:17px}.launcher-item small{font-size:9px}.category-chip{padding:4px 6px;font-size:10px}.advanced-app{padding:10px}.app-heading h3{font-size:20px}.app-row input,.app-row select{min-width:80px}.sim-window{backdrop-filter:none}.app-card{padding:8px}.system-specs{grid-template-columns:1fr}.editor-text{min-height:130px}.desk-dock{margin-bottom:6px}}
 .sheet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}.sheet-grid input{width:100%;padding:6px!important;font:11px var(--mono)}.sheet-grid strong{background:var(--soft);padding:5px;border-radius:5px}.sheet-totals{color:var(--accent)}.reader-paper{white-space:pre-wrap;line-height:1.75;overflow-wrap:anywhere;padding:20px;border:1px solid var(--border);background:var(--soft);border-radius:9px;min-height:180px}.media-frame{height:190px;border-radius:12px;overflow:hidden;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 65% 40%,#3d7168,#0b2230 65%);color:white}.media-frame strong{z-index:1;font-size:20px}.media-orb{width:100px;height:100px;border-radius:50%;background:#9bd9b7;box-shadow:0 0 50px #9bd9b766;position:absolute;transition:transform .3s,border-radius .3s,background .3s}.media-frame[data-scene="1"] .media-orb{transform:scale(.65) rotate(45deg);border-radius:15%;background:#8ea8e2}.media-frame[data-scene="2"] .media-orb{transform:scale(1.4) rotate(20deg);border-radius:24%;background:#507f73}.media-frame[data-scene="3"] .media-orb{transform:scale(.8);background:#d1e9c1}.media-frame strong{text-shadow:0 2px 8px #10282e}.advanced-app input[type=range]{width:100%;accent-color:var(--accent)}@media(max-width:480px){.window-controls .snap-control{display:none}.media-frame{height:130px}}
+
+/* Simulator power states and quick actions */
+.experience-frame [hidden] {display:none!important}
+.experience-toolbar .view-actions {margin-left:auto}
+.experience-toolbar .session-actions button {font-weight:650;color:#f0f8ff;background:#22354a;border-color:#42546a}
+#shutdown-desktop {color:#ffcbc4;background:#392732;border-color:#79444b}
+#open-settings {color:#b3f9db;border-color:#447b70;background:#17393c}
+.experience-toolbar button:hover {border-color:#a7edc9}
+.power-screen {position:absolute;inset:0;z-index:220;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 50% 5%,#29554f,#102a34 45%,#080f20 100%);color:#fff;text-align:center;padding:16px}
+.power-screen::before {content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at center,transparent 0 46px,#aeffef0b 47px 48px);pointer-events:none}
+.power-card {position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.power-mark {display:grid;place-items:center;font:700 33px var(--mono);letter-spacing:-.15em;padding-right:6px;border-radius:20px;width:70px;height:70px;color:#0c2e2c;background:linear-gradient(135deg,#afffd4,#72d9c1);box-shadow:0 0 60px #70fed830}
+.power-card h3 {font-size:clamp(30px,4vw,48px);letter-spacing:-.06em;margin:0}
+.power-card p {color:#c7dce2;font-size:15px;line-height:1.5;margin:0}
+.power-card small {font:10px/1.6 var(--mono);color:#aac0ca;letter-spacing:.08em}
+#power-on {display:inline-flex;align-items:center;gap:10px;margin:12px 0;padding:15px 32px;border-radius:30px;background:#adf9d4;color:#092d29;font-size:16px;font-weight:700;box-shadow:0 8px 30px #03091759}
+#power-on:hover {background:#dbffed}
+#power-on:focus-visible {outline:2px solid white;outline-offset:4px}
+#desktop[data-power=sleep] .power-screen {background:linear-gradient(150deg,#111e34,#0c1221)}
+#desktop:not([data-power=running]) .wallpaper-shape {animation-play-state:paused}
+#power-confirm {width:min(390px,92vw);background:#102333;color:#eefaff;padding:24px;border:1px solid #385768;border-radius:16px}
+#power-confirm::backdrop {background:#030c19bb;backdrop-filter:blur(5px)}
+#power-confirm h3 {font-size:23px;margin:0}
+#power-confirm p {font:14px/1.65 var(--display);color:#c7dce2;margin:14px 0 20px}
+#power-confirm div {display:flex;gap:8px;justify-content:flex-end}
+#power-confirm button {padding:11px 16px;color:white;background:#223c50}
+#power-confirm #power-accept {background:#ffcbc4;color:#351120;font-weight:700}
+.desktop-sim[data-wallpaper=aurora] .wallpaper,.paper-choice[data-paper=aurora] i {background:radial-gradient(ellipse at 75% 75%,#48c2b8,transparent 55%),linear-gradient(130deg,#252049,#704497 53%,#132646)}
+.desktop-sim[data-wallpaper=sunset] .wallpaper,.paper-choice[data-paper=sunset] i {background:radial-gradient(ellipse at 70% 25%,#ffcd90,transparent 45%),linear-gradient(155deg,#873963,#ce6658 50%,#342544)}
+.desktop-sim[data-wallpaper=ocean] .wallpaper,.paper-choice[data-paper=ocean] i {background:linear-gradient(120deg,#051934,#154d9e 44%,#28a9b9 75%,#193453)}
+.settings-shortcuts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.settings-shortcuts button {padding:10px;text-align:left;background:var(--soft);border-color:var(--border)}
+@media(max-width:800px) {
+ .experience-toolbar .session-actions,.experience-toolbar .view-actions {width:100%;justify-content:center}
+ .experience-toolbar .session-actions button {flex:auto;min-height:32px;padding:5px 3px;font-size:11px}
+ .experience-toolbar .view-actions button {font-size:10px;padding:5px}
+ .experience-toolbar .view-actions {flex-wrap:wrap;justify-content:center}
+ .experience-toolbar .view-actions button {flex:none}
+}
+@media(max-height:490px) {
+ .power-card {gap:6px}
+ .power-mark,.power-card small {display:none}
+ #power-on {margin:4px}
+ .boot-overlay {gap:6px;overflow:auto}
+}
+.desktop-sim:is([data-wallpaper=aurora],[data-wallpaper=sunset],[data-wallpaper=ocean]) .wallpaper-shape {background:linear-gradient(145deg,#ffffff36,#ffffff08 46%,#05041957);mix-blend-mode:soft-light}
+#desktop:not([data-power=running]) .desk-canvas * {animation-play-state:paused}
+@media(max-height:440px) and (orientation:landscape) {
+ .experience-toolbar .view-actions,.experience-toolbar .session-actions {width:auto}
+ .experience-toolbar {max-height:82px;overflow:auto}
+ .experience-footer {display:none}
+}

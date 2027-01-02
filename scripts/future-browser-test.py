@@ -53,7 +53,7 @@ class Browser:
         self.run('DELETE','/actions')
 def test(b,base):
     b.size(1440,1050)
-    b.go(base+'/future-desktop.html')
+    b.go(base+'/future-desktop.html');b.click('#power-on');b.click('#skip-boot')
     wait(lambda:b.shown('.sim-window[data-app=files]'))
     assert 'Interactive Concept' in b.text('h1')
     # File system, navigation, preview.
@@ -108,7 +108,7 @@ def test(b,base):
     b.click('#notifications-content .panel-action');assert 'Camera' not in b.text('#notifications-content')
     b.click('#notifications-panel [data-dismiss]')
     b.click('[data-space="2"]')
-    b.click('.dock-app[aria-label="Canvas"]')
+    b.click('.dock-app[aria-label="Settings"]')
     b.click('.choice-row button:nth-child(2)')
     assert b.js('return document.querySelector("#desktop").dataset.theme')=='light'
     b.click('[data-paper=horizon]')
@@ -117,7 +117,15 @@ def test(b,base):
     wait(lambda:not b.shown('#boot-overlay'))
     b.click('#tour-toggle');wait(lambda:b.js('return document.querySelector("#tour-toggle").getAttribute("aria-pressed")==="true"'))
     time.sleep(3);b.click('#tour-toggle')
-    b.click('#reset-desktop');b.assert_shown('.sim-window[data-app=files]')
+    b.click('#sleep-desktop');b.assert_shown('#power-on')
+    b.click('#power-on');b.assert_shown('#open-settings')
+    b.click('#reboot-desktop');b.click('#power-cancel')
+    b.click('#reboot-desktop');b.click('#power-accept');b.click('#skip-boot')
+    assert b.js('return document.querySelector("#desktop").dataset.wallpaper')=='horizon'
+    b.click('#shutdown-desktop');b.click('#power-accept');b.assert_shown('#power-on')
+    b.click('#power-on');b.click('#skip-boot')
+    b.click('#open-settings');b.assert_shown('.sim-window[data-app=settings]')
+    b.click('#reset-desktop');b.click('#power-accept');b.assert_shown('.sim-window[data-app=files]')
     assert b.js('return document.querySelector("#desktop").dataset.theme')=='dark'
     # Fullscreen, application catalog and persistent cross-app workflows.
     b.click('#fullscreen-toggle')
@@ -176,7 +184,7 @@ def test(b,base):
             assert 'CSV saved' in b.text('.sim-window[data-app=sheets] .app-result')
         b.click('.sim-window[aria-label="'+app+' application"] .close-window')
     # Reload and confirm file and optional app persisted in the browser.
-    b.go(base+'/future-desktop.html');wait(lambda:b.shown('.sim-window[data-app=files]'))
+    b.go(base+'/future-desktop.html');b.click('#power-on');b.click('#skip-boot');wait(lambda:b.shown('.sim-window[data-app=files]'))
     assert 'CI-note.txt' in b.text('.file-list')
     b.click('[data-panel=search]');b.type('#system-search','CI-note.txt');b.click('#search-results button')
     assert 'Persistent simulator workflow' in b.text('.file-preview')
