@@ -14,15 +14,22 @@
 <meta property="og:url" content="https://snaros.com/future-desktop.html">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=future1">
+<link rel="stylesheet" href="styles.css?v=menu1">
 <link rel="stylesheet" href="future-desktop.css?v=2">
 <script src="future-model.js?v=2" defer></script>
 <script src="future-apps.js?v=2" defer></script>
 <script src="future-desktop.js?v=2" defer></script>
+<script defer src="site-menu.js?v=1"></script>
 </head>
 <body class="future-site">
 <a class="skip-link" href="#main">Skip to experience</a>
-<header class="future-header"><a class="brand" href="index.html"><span class="brand-icon">s_</span><span>snar<span class="brand-os">OS</span></span></a><a class="future-back" href="index.html">← Engineering journal</a></header>
+<dialog id="siteMenu" aria-labelledby="menuTitle">
+  <div class="menu-heading"><h2 id="menuTitle">Explore snarOS</h2><button type="button" id="menuClose" aria-label="Close menu" class="icon-btn" autofocus>✕</button></div>
+  <input id="menuFilter" type="search" aria-label="Filter menu links" placeholder="Find a page, demo or topic" maxlength="80" autocomplete="off">
+  <p role="status" id="menuCount"></p>
+  <nav id="menuGroups" aria-label="All site links"></nav>
+</dialog>
+<header class="future-header"><a class="brand" href="index.html"><span class="brand-icon">s_</span><span>snar<span class="brand-os">OS</span></span></a><a class="future-back" href="index.html">← Engineering journal</a><button id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteMenu"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg>Menu</button></header>
 <main id="main">
 <section class="future-intro simulator-intro">
 <div class="future-kicker"><span class="signal-dot"></span> LONG-TERM DESIGN VISION</div>

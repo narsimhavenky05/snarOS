@@ -25,7 +25,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" id="siteStyle" href="styles.css?v=heading50" />
+  <link rel="stylesheet" id="siteStyle" href="styles.css?v=menu1" />
   <link rel="stylesheet" id="bookStyle" href="handbook.css?v=chapter-columns-1" media="not all" />
 	<!-- Canonical URL -->
 <link rel="canonical" href="https://snaros.com/" />
@@ -43,6 +43,7 @@
 }
 </script>
 
+<script defer src="site-menu.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,14 +54,20 @@
     <p id="resultCount" role="status"></p>
     <div id="siteResults"></div>
   </dialog>
-  <header class="site-header">
+  <dialog id="siteMenu" aria-labelledby="menuTitle">
+  <div class="menu-heading"><h2 id="menuTitle">Explore snarOS</h2><button type="button" id="menuClose" aria-label="Close menu" class="icon-btn" autofocus>✕</button></div>
+  <input id="menuFilter" type="search" aria-label="Filter menu links" placeholder="Find a page, demo or topic" maxlength="80" autocomplete="off">
+  <p role="status" id="menuCount"></p>
+  <nav id="menuGroups" aria-label="All site links"></nav>
+</dialog>
+<header class="site-header">
     <a class="brand" href="#home" aria-label="snarOS homepage"><span class="brand-icon">s<span class="brand-cursor">_</span></span><span>snar<span class="brand-os">OS</span></span><small>BUILD LOG / ALPHA</small></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#home" data-nav="home">Overview</a><a href="#roadmap" data-nav="roadmap">Roadmap</a><a href="#handbook" data-nav="handbook">Handbook</a><a href="#architecture" data-nav="architecture">Architecture</a><a href="#devlog" data-nav="devlog">Devlog</a><a href="#lab" data-nav="lab">Kernel lab</a><a href="#about" data-nav="about">About</a><a href="donate.html" class="support-link">Donate</a>
+      <a href="#home" data-nav="home">Overview</a><a href="#roadmap" data-nav="roadmap">Roadmap</a><a href="#handbook" data-nav="handbook">Handbook</a><a href="#architecture" data-nav="architecture">Architecture</a><a href="#lab" data-nav="lab">Kernel lab</a><a href="donate.html" class="support-link">Donate</a>
     </nav>
-    <div class="header-actions"><button type="button" id="openSearch" class="icon-btn" aria-label="Search site" aria-keyshortcuts="/" title="Search site (/)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search</span><kbd>/</kbd></button><button id="menu" aria-expanded="false" aria-controls="chapters">Contents</button><button class="icon-btn" id="themeBtn" title="Switch color theme" aria-label="Switch color theme">☾</button><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">☰</button></div>
+    <div class="header-actions"><button type="button" id="openSearch" class="icon-btn" aria-label="Search site" aria-keyshortcuts="/" title="Search site (/)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search</span><kbd>/</kbd></button><button id="menu" aria-expanded="false" aria-controls="chapters">Contents</button><button class="icon-btn" id="themeBtn" title="Switch color theme" aria-label="Switch color theme">☾</button><button id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteMenu"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg>Menu</button></div>
 <div id="line"></div></header>
-  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#home">Overview</a><a href="#roadmap">Roadmap</a><a href="#handbook" data-nav="handbook">Handbook</a><a href="#architecture">Architecture</a><a href="#devlog">Devlog</a><a href="#lab">Kernel lab</a><a href="#about">About</a><a href="donate.html" class="support-link">Donate</a></nav>
+
   <div id="portal"><div class="page-glow" aria-hidden="true"></div><main id="main" tabindex="-1">
     <section id="home" class="hero section">
       <div class="hero-copy">
@@ -70,7 +77,7 @@
         <div class="hero-buttons"><a class="btn primary" href="#pipeline">Explore Phase 100 ↘</a><a class="btn secondary" href="future-desktop.html">Desktop simulator ↗</a></div>
         <div class="hero-meta"><a href="#current-overview">Read the handbook</a><a href="#current-build">Build in QEMU</a><a href="https://github.com/narsimhavenky05/snarOS_operating_system" target="_blank" rel="noopener noreferrer">Kernel source ↗</a></div>
       </div>
-      <div class="hero-visual" role="region" aria-label="Interactive shell examples">
+      <div id="shell-demo" class="hero-visual" role="region" aria-label="Interactive shell examples">
         <div class="visual-topline"><span><i class="signal-dot"></i> SHELL DEMO</span><span>Browser simulation</span></div>
         <div class="terminal-window">
           <div class="terminal-controls"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="terminal-title">snarOS / x86-64</span><button id="termReset" type="button">Reset ↻</button></div>
@@ -122,8 +129,8 @@ Pipeline exit: 0</pre></div>
     <section class="section section-boundary" id="devlog"><div class="section-head"><div><div class="section-caption">04 / DEVELOPMENT JOURNAL</div><h2>Every byte has <em>a story.</em></h2><p>Read the latest changes first. When an entry covers several phases, its phase link opens the last one in the group. The commit link shows the code changes.</p></div><span class="small-tag">PUBLIC ENGINEERING LOG</span></div><div class="devlog-layout"><div class="timeline" id="timeline"></div><aside class="log-aside"><span class="log-index">BUILD PRINCIPLES / 001</span><h3>Evidence over claims.</h3><p>The goal isn't to make the dashboard look complete. It's to show what was built, how it was tested, what failed, and what comes next.</p><div class="divider"></div><p class="mono subtle">BUILD → BOOT → VERIFY → DOCUMENT → REPEAT_</p></aside></div></section>
     <section class="section section-boundary" id="lab"><div class="section-head"><div><div class="section-caption">05 / INTERACTIVE EXPLORER</div><h2>The <em>kernel lab.</em></h2><p>Explore a conceptual boot trace, hardware memory layout and the OS engineering vocabulary. These tools are educational simulations, not executable snarOS.</p></div><span class="small-tag">INTERACTIVE / SIMULATION</span></div>
       <div class="lab-grid"><article class="lab-card"><div class="lab-card-head"><span>◈ BOOT SEQUENCE EXPLORER</span><span>01 / 03</span></div><h3>Walk through startup.</h3><p>Select Next step to follow the handoff from firmware to the kernel. The final step explains when you can type a command.</p><div id="bootSteps" aria-live="polite" class="boot-steps"></div><div class="lab-actions"><button id="prevBoot" class="btn secondary compact">← Previous</button><button id="nextBoot" class="btn primary compact">Next step →</button></div></article>
-      <article class="lab-card"><div class="lab-card-head"><span>◈ PHYSICAL ADDRESS EXPLORER</span><span>02 / 03</span></div><h3>Understand memory.</h3><p>Historical i686 memory lab, retained for learning. Current x86-64 RAM and reserved ranges come from the UEFI memory map.</p><div class="memory-map"><button data-address="0x00000000" class="memory-segment mem-1">0x00000 — IVT / BDA</button><button data-address="0x00007C00" class="memory-segment mem-2">0x07C00 — boot sector</button><button data-address="0x000B8000" class="memory-segment mem-3">0xB8000 — VGA text memory</button><button data-address="0x00100000" class="memory-segment mem-4">0x100000 — 1 MiB boundary</button></div><div id="memoryExplanation" aria-live="polite" class="memory-explanation">Select a region to examine its purpose.</div></article>
-      <article class="lab-card glossary-card"><div class="lab-card-head"><span>◈ ENGINEERING GLOSSARY</span><span>03 / 03</span></div><h3>Decode the low level.</h3><p>Open a term to see what it means and where it fits in the system.</p><div id="glossary" class="glossary"></div></article></div>
+      <article id="memory-lab" class="lab-card"><div class="lab-card-head"><span>◈ PHYSICAL ADDRESS EXPLORER</span><span>02 / 03</span></div><h3>Understand memory.</h3><p>Historical i686 memory lab, retained for learning. Current x86-64 RAM and reserved ranges come from the UEFI memory map.</p><div class="memory-map"><button data-address="0x00000000" class="memory-segment mem-1">0x00000 — IVT / BDA</button><button data-address="0x00007C00" class="memory-segment mem-2">0x07C00 — boot sector</button><button data-address="0x000B8000" class="memory-segment mem-3">0xB8000 — VGA text memory</button><button data-address="0x00100000" class="memory-segment mem-4">0x100000 — 1 MiB boundary</button></div><div id="memoryExplanation" aria-live="polite" class="memory-explanation">Select a region to examine its purpose.</div></article>
+      <article id="terms" class="lab-card glossary-card"><div class="lab-card-head"><span>◈ ENGINEERING GLOSSARY</span><span>03 / 03</span></div><h3>Decode the low level.</h3><p>Open a term to see what it means and where it fits in the system.</p><div id="glossary" class="glossary"></div></article></div>
     </section>
     <section class="section section-boundary" id="about"><div class="about-grid"><div><div class="section-caption">06 / ABOUT THIS PROJECT</div><h2>Built from curiosity.<br><em>Documented with rigor.</em></h2><p>snarOS is a long-term independent operating system engineering project. It began with legacy BIOS and 32-bit x86, then migrated to x86-64 UEFI. The current experimental kernel implements memory protection, preemptive scheduling, user processes, custom syscalls and writable storage in QEMU. Networking, desktop graphics and production hardening remain planned.</p><p>The project is intentionally experimental. This website is both the public roadmap and a transparent record of what has — and has not — been implemented.</p><div class="about-actions"><button id="copySiteBtn" class="btn secondary">Copy website URL ↗</button><a href="#roadmap" class="inline-link">Explore all phases ↗</a></div></div><div class="about-panel"><div class="panel-title">PROJECT MANIFEST</div><dl><dt>PROJECT</dt><dd>snarOS</dd><dt>TYPE</dt><dd>Independent operating system · experimental</dd><dt>TARGET</dt><dd>x86-64 (active)</dd><dt>BOOT</dt><dd>UEFI · 64-bit Long Mode</dd><dt>LANGUAGES</dt><dd>C and assembly (active GNU assembler; NASM in historical i686)</dd><dt>EMU / DEBUG</dt><dd>QEMU / GDB</dd><dt>CURRENT STATE</dt><dd>Phase 100 · process pipelines &amp; job control</dd><dt>PUBLIC CODE</dt><dd id="repoStatus"><a href="https://github.com/narsimhavenky05/snarOS_operating_system"
      target="_blank"
@@ -3833,6 +3840,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre></details></article></main>
 </div><script src="data.js?v=p100"></script>
-<script src="app.js?v=explore100"></script>
-<script src="handbook.js?v=audit-20261231"></script>
+<script src="app.js?v=menu1"></script>
+<script src="handbook.js?v=menu1"></script>
 </body></html>

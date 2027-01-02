@@ -89,14 +89,5 @@
   }
   try { setTheme(localStorage.getItem('snaros-theme') || 'dark'); } catch { setTheme('dark'); }
   $('themeBtn').addEventListener('click', () => setTheme(root.classList.contains('light') ? 'dark' : 'light'));
-  const menu = $('mobileNav');
-  const trigger = $('menuBtn');
-  function closeMenu() { menu.hidden = true; trigger.setAttribute('aria-expanded','false'); }
-  trigger.addEventListener('click', () => {
-    menu.hidden = !menu.hidden;
-    trigger.setAttribute('aria-expanded', String(!menu.hidden));
-  });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', event => {if (event.key === 'Escape' && !menu.hidden) { closeMenu(); trigger.focus(); }});
   $('year').textContent = new Date().getFullYear();
 })();

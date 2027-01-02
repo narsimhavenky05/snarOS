@@ -218,6 +218,12 @@ def test(b,base):
     b.type('#siteQuery','grep')
     assert b.js('return document.querySelector("#siteResults a").hash')=='#implementation-phase-66'
     b.click('#dismissSearch')
+    b.click('#menuBtn')
+    b.assert_shown('#siteMenu')
+    assert b.js('return [...document.querySelectorAll("#menuGroups a")].every(a => !a.getAttribute("href").startsWith("#") || document.getElementById(a.hash.slice(1)))')
+    b.type('#menuFilter','build')
+    assert b.js('return document.querySelectorAll("#menuGroups a:not([hidden])").length') == 2
+    b.click('#menuClose')
     assert b.js('return document.querySelector(".phase-row").dataset.phase')=='100'
     assert b.js('return document.querySelectorAll(".phase-example").length')==100
     assert b.js('return document.querySelectorAll(".pipe-stages button").length')==4

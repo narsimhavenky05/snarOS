@@ -89,7 +89,7 @@ class Page(HTMLParser):
         expected={"'self'"}|{"'sha256-"+b64encode(sha256(x.encode()).digest()).decode()+"'" for x in self.inline_json}
         if set(policy.get("script-src","").split())!=expected: fail(name,"script CSP/hash mismatch")
         if self.referrers!=["no-referrer"]: fail(name,"no-referrer policy missing")
-        expected_src={"index.html":{"data.js","app.js","handbook.js"},"donate.html":{"donate.js"},"future-desktop.html":{"future-model.js","future-apps.js","future-desktop.js"}}[name]
+        expected_src={"index.html":{"data.js","app.js","handbook.js"},"donate.html":{"donate.js"},"future-desktop.html":{"future-model.js","future-apps.js","future-desktop.js"}}[name] | {"site-menu.js"}
         if Counter(urlsplit(x).path for x in self.scripts)!=Counter(expected_src): fail(name,"unexpected runtime script list")
         if self.path.read_text().lower().find("content-security-policy")>self.path.read_text().lower().find("<script"): fail(name,"CSP must precede scripts")
 
@@ -135,7 +135,7 @@ try:
 except (ValueError,KeyError,TypeError,IndexError) as exc:
     fail("data.js","invalid snapshot data: "+str(exc))
 
-for name in ("app.js","donate.js","handbook.js","future-model.js","future-apps.js","future-desktop.js"):
+for name in ("site-menu.js","app.js","donate.js","handbook.js","future-model.js","future-apps.js","future-desktop.js"):
     t=(ROOT/name).read_text()
     if re.search(r"\b(?:innerHTML|outerHTML|insertAdjacentHTML|eval)\s*[=(]|document\.write\s*\(",t): fail(name,"unsafe HTML or code evaluation sink")
 for name in ("styles.css","handbook.css","donate.css","future-desktop.css"):

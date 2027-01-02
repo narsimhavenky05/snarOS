@@ -1,8 +1,8 @@
 (()=>{
 const $=id=>document.getElementById(id),nav=document.querySelector('#handbook nav'),links=[...nav.querySelectorAll('a')],sections=[...document.querySelectorAll('#handbook section')];
-function menu(on){if(on){$('mobileNav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')}nav.classList.toggle('open',on);$('menu').setAttribute('aria-expanded',on);if(on)$('find').focus()}
+function menu(on){nav.classList.toggle('open',on);$('menu').setAttribute('aria-expanded',on);if(on)$('find').focus()}
 $('menu').onclick=()=>menu(!nav.classList.contains('open'));links.forEach(a=>a.onclick=()=>menu(false));
-document.onkeydown=e=>{if(e.key==='Escape'){menu(false);$('mobileNav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 const archive=$('legacyNav');const sectionFor=a=>$(a.hash.slice(1));const corpus=links.map(a=>((sectionFor(a)?.textContent||'')+' '+a.textContent+' '+a.hash.replaceAll('-',' ')).toLowerCase());
 function search(){const q=$('find').value.trim().slice(0,200).toLowerCase();let n=0;links.forEach((a,i)=>{a.hidden=!corpus[i].includes(q);if(!a.hidden)n++});if(q&&[...archive.querySelectorAll('a')].some(a=>!a.hidden))archive.open=true;$('count').textContent=n+' of '+links.length+' chapters'}
 $('find').oninput=search;search();
@@ -30,9 +30,7 @@ function route(){
  $('portal').hidden=reading;
  book.hidden=!reading;
  $('bookStyle').media=reading?'all':'not all';
- $('mobileNav').hidden=true;
- $('menuBtn').setAttribute('aria-expanded','false');
- document.querySelectorAll('.desktop-nav a, #mobileNav a').forEach(a=>a.classList.toggle('active',a.hash===(reading?'#handbook':location.hash||'#home')));
+ document.querySelectorAll('.desktop-nav a').forEach(a=>a.classList.toggle('active',a.hash===(reading?'#handbook':location.hash||'#home')));
  document.title=reading?'snarOS · Engineering handbook — Phase '+window.SNAROS_DATA.projectMeta.latestPhase:title;
  const light=document.documentElement.classList.contains('light');
 

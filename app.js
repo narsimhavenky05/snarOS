@@ -208,7 +208,6 @@ function searchSite(){
 }
 function openFinder(){
   if(document.querySelector('dialog[open]'))return;
-  if($('#menuBtn').getAttribute('aria-expanded')==='true')$('#menuBtn').click();
   if($('#menu').getAttribute('aria-expanded')==='true')$('#menu').click();
   query.value='';
   searchSite();
@@ -239,6 +238,5 @@ $('#exportBtn').addEventListener('click',()=>{const payload={exportedAt:new Date
 $('#copySiteBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.querySelector('link[rel="canonical"]').href);toast('Website URL copied')}catch{toast('Copy unavailable in this browser')}});
 const repo=data.projectMeta.repository;if(safeSourceUrl(repo))$('#repoStatus').replaceChildren(link(repo,'View repository'));
 const root=document.documentElement;function setTheme(theme){root.classList.toggle('light',theme==='light');$('#themeBtn').textContent=theme==='light'?'☀':'☾';try{localStorage.setItem('snaros-theme',theme)}catch{}}try{setTheme(localStorage.getItem('snaros-theme')||'dark')}catch{setTheme('dark')}$('#themeBtn').addEventListener('click',()=>setTheme(root.classList.contains('light')?'dark':'light'));
-const mobileNav=$('#mobileNav');$('#menuBtn').addEventListener('click',()=>{mobileNav.hidden=!mobileNav.hidden;$('#menuBtn').setAttribute('aria-expanded',String(!mobileNav.hidden))});$$('#mobileNav a').forEach(a=>a.addEventListener('click',()=>{mobileNav.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}));
 if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>{entries.filter(e=>e.isIntersecting&&!$('#portal').hidden).forEach(e=>{$$('[data-nav]').forEach(n=>n.classList.toggle('active',n.dataset.nav===e.target.id))})},{rootMargin:'-25% 0px -60% 0px'});$$('#portal main section[id]').forEach(s=>obs.observe(s));}
 })();
